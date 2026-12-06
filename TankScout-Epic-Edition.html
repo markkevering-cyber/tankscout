@@ -7631,7 +7631,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   const rep=(t,x,y)=>{t.wrapS=t.wrapT=Hs;t.repeat.set(x,y);return t};
   const col=(x0,z0,x1,z1)=>{try{mn(Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1))}catch(_){}};
   const MAPX=window.__tsMapExtra=window.__tsMapExtra||[];const lm=(x,z,ic,lb,txt,era)=>MAPX.push({x,z,ic,lb,txt,era});
-  const CLR=[];const clear=(x0,x1,z0,z1)=>CLR.push([x0,x1,z0,z1]);
+  const CLR=[];const _ydM=new dt();const clear=(x0,x1,z0,z1)=>CLR.push([x0,x1,z0,z1]);
   const build=()=>{try{
   const g=new nt();Ee.add(g);Q.g=g;const g51=new nt();g.add(g51);Q.g51=g51;
   const A=(geo,m,x,y,z,par)=>{const o=new Y(geo,m);o.position.set(x,y,z);(par||g).add(o);return o};
@@ -7723,6 +7723,47 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    const mk=()=>{const T_=new nt();for(let c=0;c<4;c++){const b=new Y(new Je(3,2.8,10),SM('#f4f6f8',{metalness:.5,roughness:.25}));b.position.z=-c*10.6;T_.add(b);const s=new Y(new Je(3.05,.45,10),GL('#ff8a1e'));s.position.set(0,-.6,-c*10.6);T_.add(s);const w=new Y(new Je(3.1,.9,8.6),SM('#0b1a24',{emissive:'#36a8c8',emissiveIntensity:.9}));w.position.set(0,.55,-c*10.6);T_.add(w)}const n=new Y(new kn(1.5,12,8),SM('#f4f6f8',{metalness:.5,roughness:.25}));n.scale.set(1,.9,2.2);n.position.z=4.6;T_.add(n);const ug=Ci('#ff8a1e',8,.5);ug.position.y=-1.6;T_.add(ug);g.add(T_);return T_};
    Q.olT=[{o:mk(),u:.05,d:1},{o:mk(),u:.6,d:-1}]}
   // clear city blocks under everything placed
+  // ---------- FUTURISTIC YORKDALE (Dufferin & 401 · seen from the 401 Tube Expressway + Barrie Line) ----------
+  try{const X=-1060,Z=-298,W=200,D=72,H=22;clear(X-W/2-8,X+W/2+8,Z-D/2-8,Z+D/2+34);col(X-W/2,Z-D/2,X+W/2,Z+D/2);
+   const clad=new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#5c6470';c.fillRect(0,0,w,h);c.fillStyle='#4a515c';for(let x=0;x<w;x+=16)c.fillRect(x,0,2,h);c.fillStyle='#7d8794';c.fillRect(0,0,w,3)}),W/12,2),roughness:.55,metalness:.35});
+   const glassF=new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#bfe6ff';c.fillRect(0,0,w,h);c.fillStyle='#fff2c8';c.fillRect(0,34,w,30);c.fillStyle='#6a8aa6';for(let x=0;x<w;x+=16)c.fillRect(x,0,3,h);c.fillRect(0,30,w,4)}),1,1),emissive:'#ffd89a',emissiveIntensity:.55,metalness:.4,roughness:.12});
+   const dark=SM('#2a2f38',{metalness:.5,roughness:.4});
+   A(new Je(W,H,D),clad,X,H/2,Z);A(new Je(W+2,.8,D+2),SM('#8a95a2',{metalness:.6}),X,H+.4,Z);
+   // south & north glass storefront bands with warm interiors
+   for(const sz of[-1,1]){const f=A(new Je(W-30,8,.4),glassF,X,4.5,Z+sz*(D/2+.25));f.material=glassF}
+   // grand entrance pavilion (north side, facing the 401) — glass box + swooping canopy
+   {const EX=X-30,EZ=Z-D/2-7;const gb=A(new Je(38,26,14),new $t({color:'#d8f2ff',transparent:true,opacity:.42,metalness:.5,roughness:.05,emissive:'#7ac8ff',emissiveIntensity:.25}),EX,13,EZ);
+    const cv=new Nr([new C(EX-26,12,EZ-6),new C(EX,15,EZ-16),new C(EX+26,12,EZ-6)]);A(new zr(cv,40,.6,8,false),GL('#eaf6ff'),0,0,0);
+    const can=A(new Je(54,.5,14),new $t({color:'#c8d2dc',metalness:.8,roughness:.2,emissive:'#5FF7FF',emissiveIntensity:.15}),EX,12,EZ-10);
+    for(let i=-2;i<=2;i++)A(new st(.4,.4,12,8),SM('#9aa6b2',{metalness:.8}),EX+i*12,6,EZ-16);
+    const lt=Ci('#fff0c8',30,.55);lt.position.set(EX,8,EZ-4);g.add(lt)}
+   // glowing sign — plain futuristic lettering, not the real logo
+   {const cv=document.createElement('canvas');cv.width=1024;cv.height=200;const c=cv.getContext('2d');c.shadowColor='#bff6ff';c.shadowBlur=26;c.fillStyle='#ffffff';c.font='italic 800 150px system-ui,Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('YORKDALE',512,104);c.shadowBlur=0;c.fillStyle='#5FF7FF';c.fillRect(170,176,684,6);
+    const t=new Do(cv);t.colorSpace=Cn;const sg=A(new Yt(56,11),new Fe({map:t,transparent:true,toneMapped:false,depthWrite:false}),X-30,32,Z-D/2-14.6);sg.rotation.y=Math.PI;Q.ydSign=sg;
+    const sg2=A(new Yt(56,11),new Fe({map:t,transparent:true,toneMapped:false,depthWrite:false}),X+40,H+9,Z-D/2+1);sg2.rotation.y=Math.PI;
+    const py=A(new Je(3,64,3),SM('#cfd8e2',{metalness:.8,roughness:.2}),X+W/2+10,32,Z-D/2-6);const bc=A(new kn(4,16,12),GL('#5FF7FF'),X+W/2+10,66,Z-D/2-6);Q.ydBeacon=bc;const sg3=A(new Yt(34,7),new Fe({map:t,transparent:true,toneMapped:false,depthWrite:false,side:Bt}),X+W/2+10,56,Z-D/2-8);sg3.rotation.y=Math.PI}
+   // glass barrel-vault skylights along the galleria roof + green roof + solar
+   for(let i=0;i<6;i++){const v=A(new st(6,6,D-14,16,1,true,0,Math.PI),new $t({color:'#cfefff',transparent:true,opacity:.5,metalness:.5,roughness:.05,emissive:'#9adfff',emissiveIntensity:.35,side:Bt}),X-64+i*32,H+.8,Z);v.rotation.z=Math.PI/2;v.rotation.y=Math.PI/2}
+   for(const[dx,w]of[[-48,22],[48,22]]){const gr=A(new Yt(w,D-12),SM('#5f8f3a',{roughness:1}),X+dx+14,H+.85,Z);gr.rotation.x=-Math.PI/2}
+   {const pv=[];for(let i=0;i<10;i++)for(let j=0;j<3;j++)pv.push([X+52+(i%5)*5.4-6+(i>4?0:0),Z-14+j*9+(i>4?4.5:0)]);pv.forEach(([x,z])=>{const pnl=A(new Je(4.6,.2,3.4),SM('#1a3a8a',{metalness:.7,roughness:.2,emissive:'#06123a'}),x,H+2,z);pnl.rotation.x=-.3})}
+   // department-store anchor block (east) with a light-panel facade
+   A(new Je(36,24,44),new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#e9ecef';c.fillRect(0,0,w,h);c.fillStyle='#b8c2cc';for(let y=0;y<h;y+=10)c.fillRect(0,y,w,2)}),3,2),roughness:.4,emissive:'#3a4048',emissiveIntensity:.2}),X+W/2-14,12,Z+2);
+   // holographic ad ribbon wrapping the west end + drone delivery pad
+   {const rb=A(new Qt(16,.5,6,48),GL('#ff4fd8'),X-W/2+20,H+9,Z);rb.rotation.x=Math.PI/2;Q.ydRing=rb;const rb2=A(new Qt(12,.35,6,48),GL('#5FF7FF'),X-W/2+20,H+12,Z);rb2.rotation.x=Math.PI/2;Q.ydRing2=rb2;
+    const pad=A(new st(8,8,.5,24),dark,X+10,H+1.2,Z+14);A(new Qt(7,.25,6,40),GL('#8EE02A'),X+10,H+1.6,Z+14).rotation.x=Math.PI/2}
+   // LED roofline strip
+   for(const sz of[-1,1])A(new Je(W,.35,.35),GL('#5FF7FF'),X,H+.9,Z+sz*(D/2+1));
+   // parking deck south with parked cars
+   {const pk=A(new Yt(W,28),SM('#3a3d42',{roughness:.95}),X,.05,Z+D/2+16);pk.rotation.x=-Math.PI/2;
+    const cars=[];for(let i=0;i<34;i++)cars.push([X-W/2+8+(i%17)*9.6,Z+D/2+9+(i/17|0)*13]);const cm=new qt(new Je(2.2,1.4,4.4),SM('#ffffff',{metalness:.6,roughness:.3}),cars.length);const cc=new Ue();cars.forEach(([x,z],i)=>{_ydM.compose(new C(x,.75,z),new fn,new C(1,1,1));cm.setMatrixAt(i,_ydM);cm.setColorAt(i,cc.set(['#c8ccd2','#1a1c20','#8a1a1a','#2a4a8a','#eeeeee','#5a5a60'][i%6]))});g.add(cm)}
+   // 2051: floating hologram dome over the galleria
+   {const hd=A(new kn(30,24,12,0,Math.PI*2,0,Math.PI/2),new Fe({color:'#5FF7FF',transparent:true,opacity:.1,wireframe:true,toneMapped:false,depthWrite:false}),X-10,H+2,Z,g51);hd.scale.set(2.2,.55,.8)}
+   V4.label('🛍 YORKDALE · FUTURE MALL',X-30,40,Z-D/2-10,{bg:'#5FF7FF'});lm(X,Z,'🛍','YORKDALE','Futuristic Yorkdale · Dufferin & 401 · glass galleria, green roof, drone pad');
+   Ji.push(n=>{const t=n*.001;if(Q.ydRing){Q.ydRing.rotation.z=t*.6;Q.ydRing.position.y=H+9+Math.sin(t)*.8;Q.ydRing2.rotation.z=-t*.9}if(Q.ydBeacon)Q.ydBeacon.scale.setScalar(1+.25*Math.sin(t*3))});
+   const B_=V4.rides&&V4.rides.barrie;if(B_){B_.zones=[{test:p=>Math.hypot(p.x-X,p.z-Z)<170&&p.z>-480,cap:'<b>YORKDALE · FUTURE MALL</b>Glass galleria · green roof · drone deliveries · on the 401',focus:()=>new C(X-20,10,Z),dist:24,up:9,fov:58,lookMix:.5}].concat(B_.zones||[])}
+   Q.yd={x:X,z:Z};
+   let toasted=0;Ji.push(()=>{const ride=V4.active&&V4.active.ride;if(!ride||toasted>performance.now())return;if(Math.hypot(He.position.x-X,He.position.z-Z)<260&&/401|tube/i.test(ride.name||'')){toasted=performance.now()+60000;try{wn('🛍 YORKDALE · Toronto\'s future mall · look south of the 401')}catch(_){}}})
+  }catch(e){console.warn('[V5q] yorkdale',e)}
   // ---------- TOURIST LOOP · LANDMARK ROUTE (Front → Bay → Queen → Yonge · Bloor past the ROM · Spadina swing past the AGO) ----------
   try{clear(-800,-690,574,594);clear(-824,-798,450,586);clear(-812,-700,438,460);clear(-712,-694,410,450);clear(-880,-740,262,288);clear(-986,-956,300,380);
    const R_=V4.rides&&V4.rides.tourist;if(R_){const near=(x,z,r)=>p=>Math.hypot(p.x-x,p.z-z)<r&&p.y>20&&p.y<90;
