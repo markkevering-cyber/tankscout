@@ -7223,6 +7223,42 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    if(P5.bFoam)P5.bFoam.material.opacity=.45+.3*Math.sin(t*1.7);if(P5.jFoam)P5.jFoam.material.opacity=.45+.3*Math.sin(t*1.5+1)}catch(err){if(!P5.err){P5.err=1;console.warn('[V5p] frame',err)}}});
  })()}catch(err){console.warn('[V5p] world upgrade',err)}
 
+ // ================= V5p · slim ride strip (tube HUD no longer blocks the view; tap to expand) =================
+ try{(()=>{const R='body.ts-riding #tsfhV4Hud',N=R+':not(.open)';const css=document.createElement('style');css.textContent=
+  'body.ts-riding #objw,body.ts-riding #lifew,body.ts-riding #subbar,body.ts-riding #mname{display:none!important}'+
+  R+'{left:auto!important;right:6px!important;transform:none!important;top:calc(54px + env(safe-area-inset-top))!important;transition:width .2s}'+
+  N+'{width:min(214px,54vw)!important;padding:5px 9px 6px!important;border-radius:10px!important;background:#03101bc4!important;box-shadow:none!important;cursor:pointer}'+
+  N+' #v4Line{font-size:8.5px!important;letter-spacing:.06em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  N+'>div:nth-child(2){font-size:9.5px;margin-top:2px!important;gap:6px}'+N+' #v4Next{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;display:inline-block}'+
+  N+'>div:nth-child(3){height:3px!important;margin-top:4px!important}'+N+'>div:nth-child(4){display:none!important}'+
+  N+' #v5Xfer{padding:4px 4px!important;font-size:8.5px!important;margin-top:5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  N+':after{content:"▾ tap for controls";display:block;text-align:right;font:700 7.5px system-ui;letter-spacing:.1em;color:#5FF7FF99;margin-top:2px}'+
+  'body.ts-riding #tsfhV4Hud.open{width:min(300px,calc(100vw - 154px))!important;padding:7px 9px!important}body.ts-riding #tsfhV4Hud.open button{font-size:9px!important;padding:7px 3px!important}'+
+  'body.ts-riding #tsfhV4Hud.min #v4Next,body.ts-riding #tsfhV4Hud.min #v4Dist{display:inline!important}body.ts-riding #tsfhV4Hud.min>div:nth-child(2){display:flex!important}';
+  document.head.appendChild(css);
+  const hud=document.getElementById('tsfhV4Hud');if(!hud)return;let tmr=0;
+  const arm=()=>{clearTimeout(tmr);tmr=setTimeout(()=>hud.classList.remove('open'),7000)};
+  hud.addEventListener('click',e=>{if(e.target.closest('button')){if(hud.classList.contains('open'))arm();return}e.stopPropagation();e.preventDefault();hud.classList.toggle('open');if(hud.classList.contains('open'))arm()},true);
+ })()}catch(err){console.warn('[V5p] ride strip',err)}
+
+ // ================= V5p · photo button follows the Golden Rules (no file download) + Kardashev rise after every submitted price =================
+ try{(()=>{const pb=document.getElementById('tsfhPhoto');if(pb)pb.textContent='📸 SNAP PRICE SIGN';
+  window.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#tsfhPhoto');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+   try{__G.openPhone()}catch(_){}setTimeout(()=>{const ph=document.getElementById('phone');if(ph&&ph.classList.contains('show'))return;
+    try{const f=document.getElementById('phflash');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}Wt('snap')}catch(_){}
+    wn('📸 GOLDEN RULES · 1 STOP in view of a glowing price sign · 2 SNAP when the box turns green · 3 SUBMIT the report')},80)},true);
+  // Kardashev pop-up after each submitted report
+  const kc=document.createElement('div');kc.id='tsKPop';kc.style.cssText='position:fixed;left:50%;top:calc(120px + env(safe-area-inset-top));transform:translateX(-50%) scale(.9);z-index:10020;width:min(300px,86vw);padding:10px 14px;border:1px solid #ffd24d;border-radius:14px;background:#120d02ee;color:#fff5d6;font:12px system-ui;text-align:center;box-shadow:0 0 30px #ffd24d55;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s';
+  kc.innerHTML='<div style="font:800 10px system-ui;letter-spacing:.28em;color:#ffd24d">⚡ KARDASHEV SCALE</div><div id="tsKPv" style="font:900 26px system-ui;margin:2px 0">1.04</div><div style="height:8px;border-radius:5px;background:#3a2c08;overflow:hidden"><div id="tsKPf" style="height:100%;width:0;background:linear-gradient(90deg,#ff8a1e,#ffd24d,#fff5d6);transition:width 1.4s ease-out"></div></div><div id="tsKPs" style="margin-top:6px;font-size:11px;opacity:.9"></div>';
+  document.body.appendChild(kc);let last=I.snaps||0,hideT=0,prevK=1.04;const kv=()=>{try{return kDisp()}catch(_){return Math.max(V5.k||1.04,1.04+.96*Math.min(1,(I.snaps||0)/100))}};
+  Ji.push(()=>{try{const n=I.snaps||0;if(n>last){const goal=(typeof GOAL!=='undefined'?GOAL:100),k1=kv(),k0=Math.min(k1-.005,prevK),pct=Math.max(1,(k1-1)*100),fill=document.getElementById('tsKPf'),val=document.getElementById('tsKPv');
+    val.textContent=k0.toFixed(2);fill.style.transition='none';fill.style.width=((k0-1)*100)+'%';void fill.offsetWidth;fill.style.transition='width 1.4s ease-out';fill.style.width=pct+'%';
+    let t0=performance.now();const tick=()=>{const u=Math.min(1,(performance.now()-t0)/1400);val.textContent=(k0+(k1-k0)*u).toFixed(2);if(u<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+    document.getElementById('tsKPs').innerHTML='⛽ '+n+' / '+goal+' prices reported · <b>Type II</b> at 2.00<br>'+(n>=goal?'🛰 Dyson Swarm ready · the VIP showdown awaits':(goal-n)+' more to power the Dyson Swarm');
+    kc.style.opacity=1;kc.style.transform='translateX(-50%) scale(1)';clearTimeout(hideT);hideT=setTimeout(()=>{kc.style.opacity=0;kc.style.transform='translateX(-50%) scale(.9)'},4200);
+    try{const m=document.getElementById('tsKMeter');m.animate([{filter:'drop-shadow(0 0 0 #ffd24d)'},{filter:'drop-shadow(0 0 14px #ffd24d)'},{filter:'drop-shadow(0 0 0 #ffd24d)'}],{duration:1400,iterations:2})}catch(_){}}last=n;prevK=kv()}catch(_){}});
+ })()}catch(err){console.warn('[V5p] golden photo',err)}
+
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
  // Add TankScout network spokes linking each city fuel stop to the glowing lake-loop backbone.
