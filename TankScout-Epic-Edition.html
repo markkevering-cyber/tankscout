@@ -7350,6 +7350,62 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     if(h){holoM.uniforms.uT.value=t;CH.rings.forEach((r,i)=>{r.rotation.z=t*(.2+i*.1)*(i%2?-1:1);r.position.y=18+i*20+Math.sin(t+i)*2})}
     if(tour&&!CH.toured&&Math.hypot(He.position.x-CX,He.position.z-CZ)<420){CH.toured=true;wn('🏛 NATHAN PHILLIPS SQUARE · Toronto City Hall as a 2051 hologram · look left')}if(!tour)CH.toured=false}catch(_){}});
    console.log('[V5p] City Hall built')}catch(err){console.warn('[V5p] city hall',err)}
+
+  // =================================== SCARBOROUGH BLUFFS (real cliff face, tube tunnel portals) + TED'S RESTAURANT ===================================
+  try{const BL={};P5.bluffs=BL;const g=new nt();Ee.add(g);BL.g=g;
+   // retire the old spike cones along the shore
+   let hid=0;Ee.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='ConeGeometry'&&o.position.x>470&&o.position.x<1120&&o.position.z>590&&o.position.z<640&&o.geometry.parameters.radius>12){o.visible=false;hid++}});
+   const XA=440,XB=1075,ZA=592,ZB=662;
+   const Hx=x=>(40+16*fbm(x*.008+2.3)+6*vn(x*.05))*ss(XA,XA+70,x)*ss(XB,XB-60,x);
+   const gul=x=>{const r=1-Math.abs(n2(x*.09,1.7)*2-1);return 4+8*r*r+3*vn(x*.4)};
+   const prof=(x,z)=>{const H=Hx(x),zf=618+gul(x)*.35,zb=648+gul(x)*.6;if(z<600)return 0;if(z<zf){const u=ss(600,zf-1,z);return H*u*(1+.04*vn(x*.3+z*.2))}const u=(z-zf)/(zb-zf);if(u<1){const face=1-Math.pow(Math.max(0,u),1.6);return H*face*(.96+.06*n2(x*.6,z*.6))}return Math.max(-.6,1.2-(z-zb)*.12)};
+   BL.h=prof;
+   const NX=230,NZ=46,pos=[],cl=[],idx=[],c0=new Ue,top=new Ue('#4f7a34'),face1=new Ue('#e0d1ad'),face2=new Ue('#b9a681'),talus=new Ue('#a8987a'),beach=new Ue('#e6d8b6');
+   for(let i=0;i<=NX;i++){const x=XA+(XB-XA)*i/NX;for(let j=0;j<=NZ;j++){const z=ZA+(ZB-ZA)*j/NZ;const y=prof(x,z),H=Math.max(1,Hx(x)),zf=618+gul(x)*.35;pos.push(x,y,z);
+     if(z<zf+1&&y>H*.55){c0.copy(top);const a=n2(x*.12,z*.2);if(a>.62)c0.set('#c8762a');else if(a<.22)c0.set('#3a6a2a')}else if(y>1.4){const str=n2(x*.5,y*.08),band=.5+.5*Math.sin(y*.55+n2(x*.02,1)*4);c0.copy(face1).lerp(face2,Math.min(1,str*.7+(1-y/H)*.3+band*.18));if(band>.93)c0.lerp(new Ue('#8a7a5e'),.35);if(y<H*.18)c0.lerp(talus,.6)}else c0.copy(beach);
+     cl.push(c0.r,c0.g,c0.b)}}
+   for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){const a=i*(NZ+1)+j,b=a+NZ+1;idx.push(a,a+1,b,b,a+1,b+1)}
+   const geo=new Mt;geo.setAttribute('position',new Ze(pos,3));geo.setAttribute('color',new Ze(cl,3));geo.setIndex(idx);geo.computeVertexNormals();
+   const cliff=new Y(geo,new $t({vertexColors:true,roughness:.95,metalness:0,side:Bt}));g.add(cliff);BL.cliff=cliff;
+   // autumn tree crowns along the top
+   const trees=[];for(let i=0;i<220;i++){const x=rr(XA+60,XB-40),z=rr(600,617),y=prof(x,z);if(y<8)continue;trees.push({x,z,y,s:rr(2.4,4.6),c:pick(['#3f6a2a','#4f7a34','#c8762a','#b84a2a','#d8a23a','#2f5a2a','#5a8a3a'])})}
+   inst(g,sphG,SM('#ffffff',{roughness:1}),trees,t=>put(t.x,t.y+t.s*.7,t.z,0,t.s,t.s*.85,t.s));
+   const wl=new Y(new Yt(XB-XA,3),new Fe({color:'#ffffff',transparent:true,opacity:.55}));wl.rotation.x=-Math.PI/2;wl.position.set((XA+XB)/2,.12,ZB-6);g.add(wl);BL.foam=wl;
+   V4.label('SCARBOROUGH BLUFFS',760,92,628,{bg:'#ffd24d'});
+   // tube tunnel portals where the Lakeshore Tube enters and leaves the cliff
+   let curve=null;Ee.traverse(o=>{const gg=o.geometry;if(!curve&&o.isMesh&&gg&&gg.type==='TubeGeometry'&&gg.parameters.radius>9&&gg.parameters.radius<11&&gg.parameters.path){const P=gg.parameters.path,q=P.getPointAt(.5);try{for(let k=0;k<=60;k++){const pp=P.getPointAt(k/60);if(Math.abs(pp.x-804)<30&&Math.abs(pp.z-620)<12){curve=P;break}}}catch(_){}}});
+   BL.portals=0;if(curve){const N=900,stoneM=SM('#c9b994',{roughness:.9}),ledC=GL('#5FF7FF'),ledG=GL('#2bff7a');let inside=false,lastIn=-99;
+    const portal=(p,tg,kind)=>{(BL.pp=BL.pp||[]).push([p.x|0,p.y|0,p.z|0]);const P=new nt();P.position.copy(p);P.quaternion.setFromUnitVectors(new C(0,0,1),tg.clone().normalize());g.add(P);const fr=new Y(new Qt(12.4,1.9,10,40),stoneM);P.add(fr);const l1=new Y(new Qt(11,.35,6,48),kind?ledG:ledC);P.add(l1);const l2=new Y(new Qt(13.6,.25,6,48),kind?ledC:ledG);P.add(l2);const gl=Ci(kind?'#2bff7a':'#5FF7FF',30,.35);P.add(gl);BL.portals++;
+     const sg=Dt(kind?'BLUFFS TUNNEL · NORTH PORTAL':'BLUFFS TUNNEL · LAKE PORTAL',{size:22,color:'#04121a',bg:'#5FF7FF',w:520,h:50,scale:12});sg.position.set(p.x,p.y+17,p.z);g.add(sg)};
+    for(let k=0;k<=N;k++){const u=k/N,p=curve.getPointAt(u);if(p.x<XA||p.x>XB)continue;const h=prof(p.x,p.z),inn=p.z>ZA&&p.z<ZB&&h>2&&h>p.y+3;if(inn!==inside){portal(p,curve.getTangentAt(u),inside?1:0);inside=inn}
+     if(inn&&k-lastIn>=8){lastIn=k;const r=new Y(new Qt(10.3,.18,4,40),k%16?ledC:ledG);r.position.copy(p);r.quaternion.setFromUnitVectors(new C(0,0,1),curve.getTangentAt(u));g.add(r)}}}
+   // ---- Ted's Restaurant on the bluff top by the tunnel, with its gas bar and a film shoot ----
+   const TX=968,TZ=566;const tg=new nt();g.add(tg);const A=(geo,m,x,y,z,par)=>{const o=new Y(geo,m);o.position.set(x,y,z);(par||tg).add(o);return o};
+   const lot=A(new Yt(110,56),SM('#2e3032',{roughness:.55,metalness:.2}),TX,.05,TZ);lot.rotation.x=-Math.PI/2;
+   for(let i=0;i<10;i++){const l=A(new Yt(.3,5),GL('#e8e8e0'),TX-30+i*6,.07,TZ+20);l.rotation.x=-Math.PI/2}
+   const brickT=tex(128,64,(c,w,h)=>{c.fillStyle='#c9a77a';c.fillRect(0,0,w,h);c.strokeStyle='#a8865a';c.lineWidth=1;for(let y=0;y<h;y+=8){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();for(let x=(y/8%2)*8;x<w;x+=16){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+8);c.stroke()}}});brickT.wrapS=brickT.wrapT=Hs;brickT.repeat.set(4,1);
+   A(new Je(30,7,15),new $t({map:brickT,roughness:.9}),TX-18,3.5,TZ-6);A(new Je(30.6,.6,15.6),SM('#8a8a86'),TX-18,7.3,TZ-6);
+   for(let i=0;i<4;i++){const aw=A(new Je(5.5,.25,2.4),SM('#1f8a7a'),TX-29+i*7.4,5.2,TZ+2.6);aw.rotation.x=.35;A(new Je(4.8,3.2,.2),new $t({color:'#ffe2a8',emissive:'#a8742a',emissiveIntensity:.8}),TX-29+i*7.4,2.6,TZ+1.55)}
+   const tedT=tex(512,160,(c,w,h)=>{c.fillStyle='#0f2a22';c.fillRect(0,0,w,h);c.strokeStyle='#ff4f3a';c.lineWidth=6;c.strokeRect(8,8,w-16,h-16);c.textAlign='center';c.fillStyle='#ff6a4a';c.font='bold 64px serif';c.fillText("TED'S",w/2,70);c.fillStyle='#2bff7a';c.font='bold 40px sans-serif';c.fillText('RESTAURANT',w/2,118);c.fillStyle='#ffd24d';c.font='bold 26px sans-serif';c.fillText('404',w-46,40)});
+   const ts_=A(new Yt(14,4.4),new Fe({map:tedT,toneMapped:false,side:Bt}),TX-18,10.2,TZ+1.3);const tsg=Ci('#2bff7a',16,.25);tsg.position.set(TX-18,10,TZ+2);tg.add(tsg);
+   col(TX-33.5,TZ-13.5,TX-2.5,TZ+1.5);
+   // gas bar beside Ted's
+   A(new Je(20,1,14),SM('#e8e8e8'),TX+22,7.2,TZ-2);A(new Je(20.2,.6,14.2),GL('#e8242b'),TX+22,6.5,TZ-2);for(const[x,z]of[[-7,-4],[7,-4],[-7,4],[7,4]])A(new Je(.6,6.4,.6),SM('#dcdcdc'),TX+22+x,3.2,TZ-2+z);
+   for(const x of[-4,4]){A(new Je(1.4,2.4,.9),SM('#f4f4f4'),TX+22+x,1.2,TZ-2);A(new Je(1.2,.6,.95),GL('#2bff7a'),TX+22+x,2.1,TZ-2)}
+   const prT=tex(160,256,(c,w,h)=>{c.fillStyle='#111';c.fillRect(0,0,w,h);c.font='bold 30px monospace';c.fillStyle='#ddd';c.fillText('Reg:',8,60);c.fillText('Mid:',8,130);c.fillText('Prem',8,200);c.fillStyle='#ff3a2a';c.font='bold 40px monospace';c.fillText('149.9',70,62);c.fillText('159.9',70,132);c.fillText('169.9',70,202)});
+   A(new Je(.6,7,.6),SM('#9a9a9a'),TX+40,3.5,TZ+10);A(new Yt(5,8),new Fe({map:prT,toneMapped:false,side:Bt}),TX+40,8,TZ+10.4);
+   // film shoot: trucks, light panels, camera crane, crew
+   const trailerT=tex(256,96,(c,w,h)=>{c.fillStyle='#f4f4f4';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font='bold 26px sans-serif';c.fillText('FILMING IN',20,42);c.fillText('PROGRESS',20,78)});
+   for(const[x,z,r]of[[TX-48,TZ+8,1.45],[TX-50,TZ-14,1.5]]){const T_=new nt();T_.position.set(x,0,z);T_.rotation.y=r;tg.add(T_);const tr=new Y(new Je(3,4,16),[SM('#f4f4f4'),SM('#f4f4f4'),SM('#f4f4f4'),SM('#f4f4f4'),new Fe({map:trailerT}),new Fe({map:trailerT})]);tr.position.set(0,2.6,0);T_.add(tr);const cab=new Y(new Je(3,3,3.6),SM('#e8e8e8'));cab.position.set(0,2.1,10);T_.add(cab);for(const zz of[-6,-3,6,9.5])for(const xx of[-1.4,1.4]){const w=new Y(new st(.55,.55,.4,12),SM('#111'));w.rotation.z=Math.PI/2;w.position.set(xx,.55,zz);T_.add(w)}}
+   for(const[x,z,r]of[[TX+2,TZ+18,.4],[TX+12,TZ+16,-.3],[TX-6,TZ+24,.9]]){A(new st(.08,.08,5,6),SM('#222'),x,2.5,z);const pn=A(new Je(3.2,3.2,.2),new Fe({color:'#fff8e0',toneMapped:false}),x,5.6,z);pn.rotation.y=r;const gl=Ci('#fff4d0',14,.45);gl.position.set(x,5.6,z);tg.add(gl)}
+   {const cr=new nt();cr.position.set(TX-4,0,TZ+30);tg.add(cr);const base=new Y(new Je(3,1.2,4),SM('#222'));base.position.y=.9;cr.add(base);const arm=new Y(new Je(.5,.5,18),SM('#1a1a1a'));arm.position.set(0,4,4);arm.rotation.x=-.35;cr.add(arm);const cam=new Y(new Je(1,1,1.4),SM('#111'));cam.position.set(0,7.2,12.4);cr.add(cam);BL.crane=arm}
+   crowd(tg,Array.from({length:16},()=>({x:TX+rr(-14,18),z:TZ+rr(14,28),ry:rnd()*6.28,pose:'stand',suit:pick(['#222','#3a3a3a','#1a2a3a','#5a5a5a']),f:false})));
+   V4.label("🍽 TED'S RESTAURANT · KINGSTON RD",TX-18,22,TZ-6,{bg:'#2bff7a'});
+   // clear any instanced buildings on the lot and the bluff strip
+   const Z0=new dt().makeScale(0,0,0);const clr=setInterval(()=>{try{if(!(J.scanned&&J.B))return;clearInterval(clr);const B=J.B,kill=new Set();const box=(x0,x1,z0,z1)=>{for(let x=x0;x<=x1;x+=4)for(let z=z0;z<=z1;z+=4){const a=B.grid.get(Math.floor(x/B.G)+','+Math.floor(z/B.G));if(!a)continue;for(const r of a){if(!r.b||!r.o||!r.o.isInstancedMesh||r.i<0)continue;if(x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)kill.add(r)}}};
+     box(TX-62,TX+58,TZ-30,TZ+34);box(XA+40,XB-20,600,660);const touched=new Set();kill.forEach(r=>{r.o.setMatrixAt(r.i,Z0);touched.add(r.o);r.b=false;try{for(let s_=Math.floor((r.x0-2)/Jn);s_<=Math.floor((r.x1+2)/Jn);s_++)for(let q=Math.floor((r.z0-2)/Jn);q<=Math.floor((r.z1+2)/Jn);q++){const k=s_+','+q,c=As.get(k);if(!c)continue;const keep=c.filter(h=>!(h.minx>=r.x0-1.5&&h.maxx<=r.x1+1.5&&h.minz>=r.z0-1.5&&h.maxz<=r.z1+1.5));if(keep.length!==c.length)As.set(k,keep)}}catch(_){}});touched.forEach(o=>o.instanceMatrix.needsUpdate=true);BL.cleared=kill.size}catch(err){clearInterval(clr)}},150);
+   Ji.push(now=>{try{const t=now*.001;BL.foam.material.opacity=.35+.25*Math.sin(t*1.6);if(BL.crane)BL.crane.rotation.y=Math.sin(t*.4)*.5}catch(_){}});
+   console.log('[V5p] Scarborough Bluffs rebuilt · cones retired',hid,'· tunnel portals',BL.portals,"· Ted's")}catch(err){console.warn('[V5p] bluffs',err)}
   // =================================== CALL A SCOUT · the TankScout crew rolls with you in convoy ===================================
   try{window.__tsQi=()=>qi}catch(_){}
   try{const CV={on:false,cars:[],trail:[],cool:0};P5.convoy=CV;
