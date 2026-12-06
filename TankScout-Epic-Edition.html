@@ -5914,7 +5914,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
  const mapBtn=F5.createElement('button');mapBtn.type='button';mapBtn.id='tsMapBtn';mapBtn.setAttribute('aria-label','Open city map');F5.body.appendChild(mapBtn);
  const mapEl=F5.createElement('div');mapEl.id='tsMap';mapEl.innerHTML='<div class="hd"><b>🗺 TANKSCOUT CITY MAP</b><button type="button" data-a="min">▾</button><button type="button" data-a="x">✕</button></div><div class="tabs"></div><div class="chips"></div><canvas></canvas><div class="info">Tap an icon for details · drag to pan · pinch or scroll to zoom</div><div class="note">Fictional map · simulated prices, deals and amenities</div>';F5.body.appendChild(mapEl);
  const mc=mapEl.querySelector('canvas'),mx=mc.getContext('2d'),info=mapEl.querySelector('.info');
- const LAYERS=[['fuel','⛽ Cheapest gas'],['eat','🍔 Food deals'],['pow','⚡ Power-ups'],['hyd','💧 Hydration'],['ev','🔌 EV / H2 charging'],['wc','🚻 Restrooms'],['wash','🫧 Car wash'],['tube','🚇 Tube elevators'],['gig','🤝 Gig drivers'],['portal','🌐 Portals']];
+ const LAYERS=[['fuel','⛽ Cheapest gas'],['eat','🍔 Food deals'],['pow','⚡ Power-ups'],['hyd','💧 Hydration'],['ev','🔌 EV / H2 charging'],['wc','🚻 Restrooms'],['wash','🫧 Car wash'],['tube','🚇 Tube elevators'],['gig','🤝 Gig drivers'],['portal','🌐 Portals'],['lm','🏛 Landmarks']];
  const lay=new Set(LAYERS.map(l=>l[0]));const REG={TORONTO:[-2700,1700,-1150,620],'LAKE ONTARIO':[-4300,3800,-600,2600],'YORK · BARRIE':[-1800,-500,-3600,-1000]};let region='TORONTO',view={cx:0,cz:0,s:1},hits=[];
  const logoImg=logoTex.image;
  function fitRegion(){let b=REG[region];const D=destAt(T.x,T.z);if(region==='HERE'&&D)b=[D.cx-420,D.cx+420,D.cz-420,D.cz+420];if(!b)b=REG.TORONTO;view.cx=(b[0]+b[1])/2;view.cz=(b[2]+b[3])/2;const W=mc.width,H=mc.height;view.s=Math.min(W/(b[1]-b[0]),H/(b[3]-b[2]))}
@@ -5936,6 +5936,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   if(lay.has('tube')){V4.list.forEach(r=>r.stops.forEach(s=>{ico(s.ring[0],s.ring[1],'🚇',s.name.split(' · ')[0],'#8fd0ff');hits.push({q:P(s.ring[0],s.ring[1]),txt:'🚇 '+s.name+' · '+r.short+' · blue light elevator'})}))}
   if(lay.has('gig'))gigSpots.forEach(g=>{if(!g.done)ico(g.x,g.z,'🤝','')});
   if(lay.has('portal'))[...DEST.map(d=>d.gate),HOME[0].gate].filter(Boolean).forEach(([x,z])=>ico(x,z,'🌐','PORTAL','#00f0ff'));
+  if(lay.has('lm'))try{(window.__tsMapExtra||[]).forEach(e=>{if(e.era&&I.era<e.era)return;if(e.pts){mx.strokeStyle=e.col||'#ff8a1e';mx.lineWidth=(e.w||3)*dpr;mx.globalAlpha=.9;mx.beginPath();e.pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?mx.lineTo(q[0],q[1]):mx.moveTo(q[0],q[1])});mx.stroke();mx.globalAlpha=1;return}ico(e.x,e.z,e.ic,e.lb,e.col);hits.push({q:P(e.x,e.z),txt:e.ic+' '+e.txt})})}catch(_){}
   const me=P(T.x,T.z),sz=30*dpr;mx.save();mx.translate(me[0],me[1]);mx.shadowColor='#8EE02A';mx.shadowBlur=16;try{mx.drawImage(logoImg,-sz/2,-sz/2,sz,sz)}catch(_){}mx.rotate(T.h);mx.fillStyle='#8EE02A';mx.beginPath();mx.moveTo(0,sz*.85);mx.lineTo(-5*dpr,sz*.55);mx.lineTo(5*dpr,sz*.55);mx.fill();mx.restore();
   const tw=P(TW.x,TW.z);mx.fillText('🗼',tw[0],tw[1]);hits.push({q:me,txt:'📍 YOU · TankScout · '+locText})}
  let mapOpen=false,mapClock=0;function openMap(){if(I.mode==='title')return;mapOpen=true;mapEl.style.display='block';mapEl.classList.remove('min');const D=destAt(T.x,T.z);region=D?'HERE':(T.z<-1150?'YORK · BARRIE':(T.z>620||T.x<-2780||T.x>1790)?'LAKE ONTARIO':'TORONTO');tabs();mc.width=0;drawMap();view.cx=T.x;view.cz=T.z;drawMap()}
@@ -7550,6 +7551,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   dm.innerHTML='<div style="font:900 11px system-ui;letter-spacing:.24em;color:#2bff7a;margin-bottom:5px">🛸 TANKSCOUT DRONE · MESSAGE</div><div style="font:800 16px system-ui;color:#fff;line-height:1.3">“I think we lost them…<br>but they’ll be watching, TankScout.”</div><div style="margin-top:6px;font-size:11px;color:#9fffc4">Keep reporting gas prices — they pick up your trail after 2:00 without one</div>';document.body.appendChild(dm);
   let dmT=0;const showMsg=()=>{dm.style.opacity=1;dm.style.transform='translateX(-50%) scale(1)';clearTimeout(dmT);dmT=setTimeout(()=>{dm.style.opacity=0;dm.style.transform='translateX(-50%) scale(.92)'},5200)};
   const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  window.__tsRoadsAll=()=>cn.map(r=>[r.name,r.kind,r.ax|0,r.az|0,(r.ax+r.dx*r.len)|0,(r.az+r.dz*r.len)|0]);
   window.__tsRoads=()=>cn.filter(r=>r.kind!=='hwy').map(r=>({n:r.name,ax:r.ax,az:r.az,dx:r.dx,dz:r.dz,len:r.len})).sort((a,b)=>b.len-a.len).slice(0,8);
   window.__tsChaseWhy=()=>{const e=bn[I.sector];return JSON.stringify({sec:I.sector,e:!!e,tutor:I.tutor,era:e&&e.era,Iera:I.era,ap:Ap(),dt:window.__tsDriveT,done:I.done,mode:I.mode,pa})};
   window.__tsChaseStart=(d)=>{try{V5.drive=Math.max(V5.drive||0,99);window.__tsDriveT=V5.drive;I.tutor=Math.max(I.tutor||0,2);pa=!0;qi.forEach((r,o)=>Fc(r,(d||70)+o*25));z('vipw').classList.remove('hide')}catch(e){console.warn(e)}};
@@ -7577,6 +7579,118 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.1);POOL.forEach(p=>{if(p.t>0){p.t-=dt;const a=Math.max(0,p.t/.28);p.core.material.opacity=a;p.glow.material.opacity=.45*a;p.hit.material.opacity=.9*a;p.hit.scale.setScalar(6*(1.4-a*.4));if(p.t<=0){p.g.visible=false;p.hit.visible=false}}});
    if(!pa||I.mode!=='drive')return;qi.forEach(v=>{if(!v.active||v.stun>0||!v.g.visible)return;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d>110||d<8)return;v._lz=(v._lz||1+Math.random()*2)-dt;if(v._lz<=0){v._lz=1.4+Math.random()*2.2;fire(v)}})}catch(_){}});
  })()}catch(err){console.warn('[V5p] vip lasers',err)}
+
+ // ================= V5q · DOWNTOWN LANDMARKS · SUPERTALL SKYLINE (2051) · DON VALLEY + FUTURE PRINCE EDWARD VIADUCT · ONTARIO LINE · map layer =================
+ try{(()=>{const Q={};window.__tsQ=Q;
+  const SM=(c,o={})=>new $t(Object.assign({color:c,roughness:.75,metalness:.05},o)),GL=c=>new Fe({color:c,toneMapped:false});
+  const tex=(w,h,draw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new Do(cv);t.colorSpace=Cn;return t};
+  const rep=(t,x,y)=>{t.wrapS=t.wrapT=Hs;t.repeat.set(x,y);return t};
+  const col=(x0,z0,x1,z1)=>{try{mn(Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1))}catch(_){}};
+  const MAPX=window.__tsMapExtra=window.__tsMapExtra||[];const lm=(x,z,ic,lb,txt,era)=>MAPX.push({x,z,ic,lb,txt,era});
+  const CLR=[];const clear=(x0,x1,z0,z1)=>CLR.push([x0,x1,z0,z1]);
+  const build=()=>{try{
+  const g=new nt();Ee.add(g);Q.g=g;const g51=new nt();g.add(g51);Q.g51=g51;
+  const A=(geo,m,x,y,z,par)=>{const o=new Y(geo,m);o.position.set(x,y,z);(par||g).add(o);return o};
+  const winT=(base,win,bands)=>tex(64,64,(c,w,h)=>{c.fillStyle=base;c.fillRect(0,0,w,h);c.fillStyle=win;for(let y=0;y<h;y+=8)c.fillRect(0,y+1,w,bands?5:4);if(!bands){c.fillStyle=base;for(let x=0;x<w;x+=16)c.fillRect(x,0,2,h)}});
+  const hip=new yi(.7071,1,4);hip.rotateY(Math.PI/4);hip.translate(0,.5,0);
+  // ---------- OLD CITY HALL (clock tower, sandstone) ----------
+  {const X=-860,Z=482;const sand=new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#b8946a';c.fillRect(0,0,w,h);c.fillStyle='#7a5a3a';for(let i=0;i<4;i++){c.beginPath();c.arc(8+i*16,22,5,Math.PI,0);c.fill();c.fillRect(3+i*16,22,10,14)}c.fillStyle='#9a6a4a';c.fillRect(0,46,w,4)}),3,1),roughness:.9}),roof=SM('#5a4a3e',{roughness:.6});
+   A(new Je(44,15,24),sand,X,7.5,Z);const r=A(hip,roof,X,15,Z);r.scale.set(46,9,26);for(const[dx,dz]of[[-20,-10],[20,-10],[-20,10],[20,10]]){A(new Je(5,19,5),sand,X+dx,9.5,Z+dz);const t=A(hip,roof,X+dx,19,Z+dz);t.scale.set(6.5,7,6.5)}
+   A(new Je(8,50,8),sand,X+12,25,Z-8);const sp=A(hip,roof,X+12,50,Z-8);sp.scale.set(10,15,10);
+   const clk=tex(128,128,(c,w,h)=>{c.fillStyle='#e8e2d2';c.beginPath();c.arc(64,64,58,0,7);c.fill();c.strokeStyle='#2a2a2a';c.lineWidth=6;c.stroke();c.lineWidth=7;c.beginPath();c.moveTo(64,64);c.lineTo(64,22);c.moveTo(64,64);c.lineTo(94,70);c.stroke()});
+   for(const[ry,ox,oz]of[[0,0,4.1],[Math.PI,0,-4.1],[Math.PI/2,4.1,0],[-Math.PI/2,-4.1,0]]){const f=A(new Yt(6,6),new Fe({map:clk,toneMapped:false}),X+12+ox,42,Z-8+oz);f.rotation.y=ry}
+   col(X-22,Z-12,X+22,Z+12);clear(X-26,X+26,Z-15,Z+15);lm(X,Z,'🕰','OLD CITY HALL','Old City Hall · Romanesque clock tower · Queen & Bay')}
+  // ---------- ST. MICHAEL'S CATHEDRAL (gothic spire) ----------
+  {const X=-640,Z=422;const brick=SM('#a07850',{roughness:.9}),slate=SM('#3a4048',{roughness:.6});
+   A(new Je(16,13,40),brick,X,6.5,Z+4);const gb=new st(1,1,1,3);gb.rotateX(-Math.PI/2);gb.rotateY(Math.PI/2);gb.translate(0,.5,0);const rf=A(gb,slate,X,13,Z+4);rf.scale.set(40,7/1.5,16/1.732);rf.rotation.y=Math.PI/2;
+   A(new Je(10,30,10),brick,X,15,Z-20);const sp=A(hip,slate,X,30,Z-20);sp.scale.set(10,34,10);A(new Je(.4,4,.4),SM('#d4a640',{metalness:.8}),X,66,Z-20);
+   for(let i=0;i<5;i++)for(const s of[-1,1]){A(new Je(1.2,5,1.2),brick,X+s*8,15,Z-10+i*8)}
+   for(let i=0;i<6;i++)for(const s of[-1,1]){const l=Ci('#ffb050',5,.6);l.position.set(X+s*8.6,3,Z-12+i*7);g.add(l)}
+   col(X-8,Z-25,X+8,Z+24);clear(X-12,X+12,Z-28,Z+28);lm(X,Z,'⛪',"ST. MICHAEL'S",'St. Michael\'s Cathedral Basilica · gothic spire')}
+  // ---------- FIRST CANADIAN PLACE (white supertall-era classic) ----------
+  {const X=-760,Z=482;const wt=new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#eef0f2';c.fillRect(0,0,w,h);c.fillStyle='#a8b4c0';for(let x=0;x<w;x+=6)c.fillRect(x,0,2,h)}),4,30),roughness:.5,emissive:'#202428',emissiveIntensity:.3});
+   const t=A(new st(15,15,260,8),wt,X,130,Z);t.rotation.y=Math.PI/8;A(new st(.4,.4,24,6),SM('#ddd'),X+6,272,Z);col(X-14,Z-14,X+14,Z+14);clear(X-18,X+18,Z-18,Z+18);lm(X,Z,'🏢','FIRST CANADIAN PL','First Canadian Place · 72 storeys · King & Bay')}
+  // ---------- ROYAL BANK PLAZA (gold sawtooth towers) ----------
+  {const X=-770,Z=545;const gold=new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#c9a24a';c.fillRect(0,0,w,h);c.strokeStyle='#8a6a2a';c.lineWidth=2;for(let x=0;x<w;x+=8){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=8){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}}),3,12),metalness:.9,roughness:.18,emissive:'#3a2a08',emissiveIntensity:.4});
+   const tri=(ox,oz,H,rot)=>{for(let k=0;k<6;k++){const sh=new oi();const s=16-k*1.6;sh.moveTo(0,0);sh.lineTo(s,0);sh.lineTo(0,s);sh.lineTo(0,0);const ge=new Mi(sh,{depth:H*(1-k*.08),bevelEnabled:false});ge.rotateX(-Math.PI/2);const m=A(ge,gold,X+ox,0,Z+oz);m.rotation.y=rot}};
+   tri(-14,6,120,0);tri(12,-8,92,Math.PI);A(new Je(14,22,10),new $t({color:'#bfe0ff',transparent:true,opacity:.45,metalness:.6,roughness:.05}),X,11,Z);
+   col(X-18,Z-14,X+18,Z+14);clear(X-22,X+22,Z-20,Z+20);lm(X,Z,'🟨','ROYAL BANK PLAZA','Royal Bank Plaza · gold-glass sawtooth twins')}
+  // ---------- RBC CENTRE (green glass, sliced crown) ----------
+  {const X=-1010,Z=535;const gg=new $t({map:rep(winT('#2a4a4a','#4a7a7a',1),3,20),metalness:.6,roughness:.15,emissive:'#0a2020',emissiveIntensity:.5});
+   A(new Je(30,150,20),gg,X,75,Z);const w=new Mi((()=>{const s=new oi();s.moveTo(-15,0);s.lineTo(15,0);s.lineTo(-15,22);s.lineTo(-15,0);return s})(),{depth:20,bevelEnabled:false});w.translate(0,0,-10);A(w,gg,X,150,Z);
+   col(X-15,Z-10,X+15,Z+10);clear(X-19,X+19,Z-14,Z+14);lm(X,Z,'🏢','RBC CENTRE','RBC Centre · angled glass crown')}
+  // ---------- TD TERRACE (curved leaf tower) ----------
+  {const X=-605,Z=538;const sh=new oi();sh.moveTo(-14,0);sh.lineTo(14,0);sh.lineTo(14,180);sh.quadraticCurveTo(14,226,-4,232);sh.quadraticCurveTo(-14,226,-14,196);sh.lineTo(-14,0);const ge=new Mi(sh,{depth:22,bevelEnabled:false,curveSegments:16});ge.translate(0,0,-11);
+   A(ge,new $t({map:rep(winT('#3a5a7a','#9cc4e8',1),.08,.12),metalness:.6,roughness:.12,emissive:'#0a1a2a',emissiveIntensity:.5}),X,0,Z);col(X-14,Z-11,X+14,Z+11);clear(X-18,X+18,Z-15,Z+15);lm(X,Z,'🍃','TD TERRACE','TD Terrace · curved leaf tower · 236 m')}
+  // ---------- ART GALLERY OF ONTARIO (glass + timber wave on Dundas) ----------
+  {const X=-1035,Z=372;A(new Je(72,12,26),SM('#8a7a6a'),X,6,Z-4);A(new Je(28,26,18),SM('#9fc4e8',{metalness:.5,roughness:.3}),X+8,24,Z-14);
+   const wave=new Y(new st(40,40,70,24,1,true,-.6,1.2),new $t({color:'#cfe6f6',transparent:true,opacity:.45,metalness:.7,roughness:.05,side:Bt,depthWrite:false}));wave.rotation.z=Math.PI/2;wave.position.set(X,2,Z-28);g.add(wave);
+   for(let i=0;i<14;i++){const rb=A(new Je(.5,22,.6),SM('#8a5a3a'),X-33+i*5,13,Z+8);rb.rotation.x=-.45}A(new Je(72,.8,3),SM('#8a5a3a'),X,23,Z+3);
+   col(X-36,Z-17,X+36,Z+9);clear(X-40,X+40,Z-22,Z+12);lm(X,Z,'🎨','AGO','Art Gallery of Ontario · glass & timber wave on Dundas')}
+  // ---------- OCAD SHARP CENTRE (pixel tabletop on crayon legs) ----------
+  {const X=-1078,Z=330;const pix=tex(128,64,(c,w,h)=>{c.fillStyle='#f4f4f2';c.fillRect(0,0,w,h);for(let i=0;i<260;i++){c.fillStyle=Math.random()<.8?'#111':'#7ab8e8';c.fillRect(Math.random()*w|0,Math.random()*h|0,3,3)}});
+   A(new Je(56,11,20),new $t({map:pix,roughness:.8}),X,31,Z);const cols=['#e8242b','#ffd21f','#111','#7a3ab0','#2a6aff','#e8242b','#ffd21f','#111'];
+   for(let i=0;i<8;i++){const l=A(new st(.7,.7,32,8),SM(cols[i]),X-24+i*7,15,Z+(i%2?5:-5));l.rotation.z=(i%3-1)*.22;l.rotation.x=(i%2?.12:-.12)}const st_=A(new Je(3,30,4),SM('#e8242b'),X+10,14,Z);st_.rotation.z=.6;
+   A(new Je(16,12,12),SM('#c8c4b8'),X-30,6,Z+2);clear(X-34,X+30,Z-14,Z+14);lm(X,Z,'🔲','OCAD SHARP CENTRE','OCAD Sharp Centre for Design · the tabletop on crayon legs')}
+  // ---------- ROYAL ONTARIO MUSEUM (heritage stone + crystal) ----------
+  {const X=-862,Z=312;A(new Je(30,18,26),SM('#9a958a',{roughness:.95}),X-14,9,Z);A(new Je(8,10,.4),SM('#3a3a38'),X-14,8,Z+13.2);
+   const cry=SM('#d8d4cc',{metalness:.4,roughness:.35});for(const[dx,dz,h,rx,rz,s]of[[6,0,34,.0,-.55,1],[14,4,26,.2,-.75,.8],[20,-4,30,-.15,-.9,.9],[10,-8,20,.3,-.4,.7]]){const sh=new Y(new Je(10*s,h,12*s),cry);sh.position.set(X+dx,h/2-2,Z+dz);sh.rotation.set(rx,0,rz);g.add(sh)}
+   const slash=GL('#3a4a5a');for(let i=0;i<5;i++){const sl=A(new Je(.4,10,.3),slash,X+8+i*2.4,18-i,Z+6.2);sl.rotation.z=-.7}
+   col(X-29,Z-13,X+24,Z+13);clear(X-32,X+28,Z-16,Z+16);lm(X,Z,'💎','ROM','Royal Ontario Museum · the Crystal')}
+  // ---------- SUPERTALL CONDOS (2027: The One + SkyTower · 2051: the skyline is full of them) ----------
+  const mkTower=(x,z,h,style,par)=>{const P=par||g,w=style==='one'?22:style==='slim'?16:19;let m;
+   if(style==='sky'||style==='slim'){m=new $t({map:rep(winT('#1e3a5e','#8cc4ff',1),1,h/14),metalness:.55,roughness:.15,emissive:'#0a1a30',emissiveIntensity:.6});A(new Je(w,h,w),m,x,h/2,z,P);A(new Je(w+1,6,w+1),GL('#bfe4ff'),x,h*.62,z,P);A(new Je(w-3,10,w-3),m,x,h+5,z,P);A(new Je(w-2,.6,w-2),GL('#5FF7FF'),x,h+10,z,P)}
+   else if(style==='one'){m=new $t({map:rep(tex(64,64,(c,W,H)=>{c.fillStyle='#3a2a1e';c.fillRect(0,0,W,H);c.fillStyle='#8a6440';for(let i=0;i<W;i+=6)c.fillRect(i,0,3,H)}),3,h/20),metalness:.5,roughness:.35,emissive:'#1a0e06',emissiveIntensity:.5});A(new Je(w,h,w),m,x,h/2,z,P);
+    const ex=SM('#9aa0a6',{metalness:.7,roughness:.3});for(let y=10;y<h-10;y+=34)for(const[sx,sz,ox,oz]of[[w+.6,1,0,w/2+.3],[w+.6,1,0,-w/2-.3],[1,w+.6,w/2+.3,0],[1,w+.6,-w/2-.3,0]]){const b=A(new Je(sx,1.2,sz),ex,x+ox,y,z+oz,P);for(const s of[-1,1]){const d=A(new Je(sx>1?.9:1,36,sz>1?.9:1),ex,x+ox,y+17,z+oz,P);d.rotation[sx>1?'z':'x']=s*.62}}}
+   else if(style==='grid'){m=new $t({map:rep(tex(64,64,(c,W,H)=>{c.fillStyle='#1a1c20';c.fillRect(0,0,W,H);c.strokeStyle='#e8e8e8';c.lineWidth=2;c.strokeRect(2,2,W-4,H-4);c.beginPath();c.moveTo(2,H-2);c.lineTo(W-2,2);c.stroke();c.fillStyle='#4a5a6a';c.fillRect(10,10,W-20,H-20)}),2,h/24),metalness:.4,roughness:.4,emissive:'#101418',emissiveIntensity:.4});A(new Je(w,h,w),m,x,h/2,z,P);A(new Je(w+2,4,w+2),SM('#e8e8e8'),x,h+2,z,P)}
+   else{m=new $t({map:rep(winT('#284a6e','#a8d0f0',1),1,h/16),metalness:.6,roughness:.12,emissive:'#0a1a2a',emissiveIntensity:.5});const t=A(new st(w*.55,w*.75,h,4),m,x,h/2,z,P);t.rotation.y=Math.PI/4;const cr=A(hip,m,x,h,z,P);cr.scale.set(w*.8,14,w*.8)}
+   col(x-w/2,z-w/2,x+w/2,z+w/2);clear(x-w/2-4,x+w/2+4,z-w/2-4,z+w/2+4)};
+  mkTower(-724,345,306,'one');lm(-724,345,'🏙','THE ONE','The One · Yonge & Bloor · 306 m');
+  mkTower(-675,548,340,'sky');lm(-675,548,'🏙','SKYTOWER','SkyTower · Pinnacle One Yonge · 351 m');
+  const T51=[[-1060,470,330,'slim'],[-1000,300,300,'grid'],[-930,290,280,'taper'],[-760,300,320,'sky'],[-640,280,290,'one'],[-598,470,270,'taper'],[-980,472,300,'grid'],[-1050,430,260,'sky'],[-1080,548,310,'taper'],[-620,375,300,'slim'],[-900,520,250,'grid'],[-760,420,0,''],[-1040,265,280,'one'],[-650,460,240,'grid'],[-860,262,270,'slim'],[-590,300,260,'sky']].filter(t=>t[2]>0);
+  T51.forEach(([x,z,h,st_])=>mkTower(x,z,h,st_,g51));lm(-860,420,'🌆','SUPERTALL SKYLINE','2051 · '+T51.length+' supertall condos fill the downtown core',2051);
+  // ---------- DON VALLEY · FUTURE PRINCE EDWARD VIADUCT · TTC SUBWAY ----------
+  const VX=-531,VW=140;{const val=A(new Yt(VW,380),SM('#3f6a34',{roughness:1}),VX,.035,385);val.rotation.x=-Math.PI/2;
+   const rv=[];for(let z=200;z<=572;z+=6)rv.push([VX+Math.sin(z*.025)*22+Math.sin(z*.07)*6,z]);const rpos=[],ridx=[];rv.forEach(([x,z],i)=>{rpos.push(x-6,.07,z,x+6,.07,z);if(i)ridx.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2)});const rg=new Mt;rg.setAttribute('position',new Ze(rpos,3));rg.setIndex(ridx);rg.computeVertexNormals();const river=new Y(rg,new $t({color:'#2f6f9a',roughness:.1,metalness:.5,emissive:'#082a3a',side:Bt}));g.add(river);
+   const tr=[];for(let i=0;i<520;i++){const z=200+Math.random()*370,x=VX+(Math.random()-.5)*VW;const rx=VX+Math.sin(z*.025)*22+Math.sin(z*.07)*6;if(Math.abs(x-rx)<9||Math.abs(z-330)<14&&Math.abs(x-VX)<6)continue;tr.push([x,z,1.3+Math.random()*1.4,['#2f5a2a','#3f7a34','#4f8a3a','#c8762a','#d8a23a','#2a4a24'][Math.random()*6|0]])}
+   const tm=new qt(new kn(1,8,6),SM('#ffffff',{roughness:1}),tr.length),m4=new dt,qq=new fn,v3=new C,sc=new C,cc=new Ue;tr.forEach(([x,z,s,c],i)=>{m4.compose(v3.set(x,s*.9,z),qq,sc.set(s,s*1.1,s));tm.setMatrixAt(i,m4);tm.setColorAt(i,cc.set(c))});g.add(tm);
+   clear(VX-VW/2,VX+VW/2,200,572);Q.river=rv}
+  {const Z=330,X0=-604,X1=-458,L=X1-X0,DY=24,conc=SM('#c9c6bd',{roughness:.8}),steel=SM('#3a4450',{metalness:.7,roughness:.35}),cyan=GL('#5FF7FF');
+   A(new Je(L,1.6,22),conc,(X0+X1)/2,DY,Z);A(new Je(L,.2,16),SM('#2e3032',{roughness:.5,metalness:.3}),(X0+X1)/2,DY+.9,Z);for(const s of[-1,1])A(new Je(L,.3,.3),cyan,(X0+X1)/2,DY+.95,Z+s*10.9);
+   const rodN=Math.floor(L/2),rods=new qt(new Je(.12,7,.12),GL('#e8fbff'),rodN*2);const m4=new dt,qq=new fn,v3=new C,sc=new C(1,1,1);for(let i=0;i<rodN;i++)for(const k of[0,1]){m4.compose(v3.set(X0+1+i*2,DY+4.4,Z+(k?11.2:-11.2)),qq,sc);rods.setMatrixAt(i*2+k,m4)}g.add(rods);Q.veil=rods;
+   A(new Je(L,1.2,12),conc,(X0+X1)/2,15,Z);const tube=A(new st(3.6,3.6,L,20,1,true),new $t({color:'#bfe9ff',transparent:true,opacity:.18,metalness:.6,roughness:.05,side:Bt,depthWrite:false}),(X0+X1)/2,18.4,Z);tube.rotation.z=Math.PI/2;
+   for(let i=0;i<=L;i+=8){const rr_=A(new Qt(3.7,.12,4,20,Math.PI),i%16?cyan:GL('#ff3b3b'),X0+i,15.6,Z);rr_.rotation.y=Math.PI/2}
+   const spans=3,SL=L/spans;for(let k=0;k<spans;k++){const cx=X0+SL*(k+.5);for(const s of[-1,1]){const a=A(new Qt(SL/2,.7,6,28,Math.PI),steel,cx,0,Z+s*7);a.scale.y=.62;for(let j=1;j<8;j++){const px=cx-SL/2+j*SL/8,ah=Math.sqrt(Math.max(0,1-Math.pow((px-cx)/(SL/2),2)))*SL/2*.62;A(new Je(.4,Math.max(.5,14.4-ah),.4),steel,px,ah+(14.4-ah)/2,Z+s*7)}}}
+   for(let k=0;k<=spans;k++){const px=X0+SL*k;for(const s of[-1,1]){A(new Je(5,DY,5),conc,px,DY/2,Z+s*13);col(px-2.5,Z+s*13-2.5,px+2.5,Z+s*13+2.5)}}
+   for(const ex of[X0,X1])for(const s of[-1,1])A(new Je(3,3,3),GL('#5FF7FF'),ex,DY+2,Z+s*11);
+   const lb=Dt('🌉 PRINCE EDWARD VIADUCT · 2051',{size:26,color:'#04121a',bg:'#5FF7FF',w:560,h:56,scale:14});lb.position.set((X0+X1)/2,DY+16,Z);g.add(lb);
+   // subway trains on the lower deck
+   const mkTrain=()=>{const T_=new nt();for(let c=0;c<3;c++){const car=new Y(new Je(2.6,2.6,9.4),SM('#eef2f4',{metalness:.4,roughness:.3}));car.position.z=c*10;T_.add(car);const st2=new Y(new Je(2.65,.5,9.4),GL('#ff2a3a'));st2.position.set(0,-.4,c*10);T_.add(st2);const w=new Y(new Je(2.7,.8,8),SM('#0a2030',{emissive:'#2a8aaa',emissiveIntensity:.8}));w.position.set(0,.5,c*10);T_.add(w)}T_.rotation.y=Math.PI/2;g.add(T_);return T_};
+   Q.trains=[{o:mkTrain(),x:X0-40,d:1,z:Z-1.4},{o:mkTrain(),x:X1+40,d:-1,z:Z+1.4}];Q.vX=[X0,X1];
+   const traffic=[];for(let i=0;i<10;i++){const c=new Y(new Je(4,1.4,2),SM(['#e8242b','#f4f4f4','#1a1a1a','#2a6aff','#ffd24d'][i%5],{metalness:.6,roughness:.3}));g.add(c);traffic.push({o:c,x:X0+Math.random()*L,d:i%2?1:-1,z:Z+(i%2?3.5:-3.5),v:14+Math.random()*8})}Q.traffic=traffic;
+   lm((X0+X1)/2,Z,'🌉','PRINCE EDWARD VIADUCT','Prince Edward Viaduct 2051 · Luminous Veil · TTC subway on the lower deck');lm(VX,470,'🌳','DON VALLEY','Don Valley · river, trails and the Ontario Line')}
+  // ---------- ONTARIO LINE (Exhibition → Queen St → Don Valley under the viaduct → Science Centre) ----------
+  {const ptsXYZ=[[-1330,30,560],[-1230,32,500],[-1120,34,455],[-900,34,455],[-700,34,455],[-575,32,455],[-536,22,440],[-531,7,405],[-531,6,330],[-531,7,262],[-531,14,214]];
+   const curve=new Nr(ptsXYZ.map(p=>new C(...p)),false,'centripetal');const len=curve.getLength();Q.ol={curve,len};
+   A(new zr(curve,Math.floor(len/4),.9,8,false),SM('#2a3038',{metalness:.6,roughness:.4}),0,0,0);const top=[];for(let i=0;i<=200;i++){const p=curve.getPointAt(i/200);top.push(new C(p.x,p.y+1.1,p.z))}A(new zr(new Nr(top),300,.2,6,false),GL('#ff8a1e'),0,0,0);
+   for(let i=0;i<=Math.floor(len/30);i++){const p=curve.getPointAt(i*30/len);const onRoad=(Math.abs(p.z-455)<10&&p.x>-1130&&p.x<-560);if(onRoad||p.y<4)continue;A(new st(.8,1.1,p.y-1,8),SM('#c9c6bd'),p.x,(p.y-1)/2,p.z)}
+   const stn=[['EXHIBITION · CNE',0],['QUEEN · DOWNTOWN',.35],['DON VALLEY · VIADUCT',.82],['SCIENCE CENTRE',1]];stn.forEach(([n,u])=>{const p=curve.getPointAt(u);A(new Je(14,.6,8),SM('#e8e8e8'),p.x,p.y-1.2,p.z+5.5);const cp=A(new Je(14,.3,8),new $t({color:'#bfe9ff',transparent:true,opacity:.35}),p.x,p.y+5,p.z+5.5);const l=Dt('🟠 ONTARIO LINE · '+n,{size:24,color:'#fff',bg:'#e2650c',w:560,h:52,scale:13});l.position.set(p.x,p.y+11,p.z);g.add(l);lm(p.x,p.z,'🟠','OL · '+n.split(' · ')[0],'Ontario Line · '+n)});
+   MAPX.push({pts:ptsXYZ.map(p=>[p[0],p[2]]),col:'#ff8a1e',w:3});MAPX.push({pts:[[-604,330],[-458,330]],col:'#5FF7FF',w:4});
+   const mk=()=>{const T_=new nt();for(let c=0;c<4;c++){const b=new Y(new Je(3,2.8,10),SM('#f4f6f8',{metalness:.5,roughness:.25}));b.position.z=-c*10.6;T_.add(b);const s=new Y(new Je(3.05,.45,10),GL('#ff8a1e'));s.position.set(0,-.6,-c*10.6);T_.add(s);const w=new Y(new Je(3.1,.9,8.6),SM('#0b1a24',{emissive:'#36a8c8',emissiveIntensity:.9}));w.position.set(0,.55,-c*10.6);T_.add(w)}const n=new Y(new kn(1.5,12,8),SM('#f4f6f8',{metalness:.5,roughness:.25}));n.scale.set(1,.9,2.2);n.position.z=4.6;T_.add(n);const ug=Ci('#ff8a1e',8,.5);ug.position.y=-1.6;T_.add(ug);g.add(T_);return T_};
+   Q.olT=[{o:mk(),u:.05,d:1},{o:mk(),u:.6,d:-1}]}
+  // clear city blocks under everything placed
+  const Z0=new dt().makeScale(0,0,0);const clr=setInterval(()=>{try{if(!(J.scanned&&J.B))return;clearInterval(clr);const B=J.B,kill=new Set();CLR.forEach(([x0,x1,z0,z1])=>{for(let x=x0;x<=x1;x+=4)for(let z=z0;z<=z1;z+=4){const a=B.grid.get(Math.floor(x/B.G)+','+Math.floor(z/B.G));if(!a)continue;for(const r of a){if(!r.b||!r.o||!r.o.isInstancedMesh||r.i<0)continue;if(x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)kill.add(r)}}});
+    const touched=new Set();kill.forEach(r=>{r.o.setMatrixAt(r.i,Z0);touched.add(r.o);r.b=false;try{for(let s_=Math.floor((r.x0-2)/Jn);s_<=Math.floor((r.x1+2)/Jn);s_++)for(let q=Math.floor((r.z0-2)/Jn);q<=Math.floor((r.z1+2)/Jn);q++){const k=s_+','+q,c=As.get(k);if(!c)continue;const keep=c.filter(h=>!(h.minx>=r.x0-1.5&&h.maxx<=r.x1+1.5&&h.minz>=r.z0-1.5&&h.maxz<=r.z1+1.5));if(keep.length!==c.length)As.set(k,keep)}}catch(_){}});touched.forEach(o=>o.instanceMatrix.needsUpdate=true);Q.cleared=kill.size}catch(err){clearInterval(clr)}},150);
+  // animation
+  const tq=new fn,tz=new C(0,0,1);
+  Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.05);const t=now*.001;g51.visible=I.era>=2051;
+   if(Q.trains)Q.trains.forEach(tr=>{tr.x+=tr.d*34*dt;if(tr.x>Q.vX[1]+60)tr.x=Q.vX[0]-60;if(tr.x<Q.vX[0]-60)tr.x=Q.vX[1]+60;tr.o.position.set(tr.x-(tr.d>0?20:0)*0,17.9,tr.z);tr.o.rotation.y=tr.d>0?Math.PI/2:-Math.PI/2;tr.o.visible=tr.x>Q.vX[0]-2&&tr.x<Q.vX[1]+2});
+   if(Q.traffic)Q.traffic.forEach(c=>{c.x+=c.d*c.v*dt;if(c.x>Q.vX[1])c.x=Q.vX[0];if(c.x<Q.vX[0])c.x=Q.vX[1];c.o.position.set(c.x,25.5,c.z)});
+   if(Q.ol)Q.olT.forEach(k=>{k.u+=k.d*40*dt/Q.ol.len;if(k.u>1){k.u=1;k.d=-1}if(k.u<0){k.u=0;k.d=1}const p=Q.ol.curve.getPointAt(k.u),tg=Q.ol.curve.getTangentAt(k.u);if(k.d<0)tg.negate();k.o.position.set(p.x,p.y+.6+Math.sin(t*3)*.15,p.z);tq.setFromUnitVectors(tz,tg);k.o.quaternion.copy(tq)});
+  }catch(_){}});
+  console.log('[V5q] downtown landmarks · supertalls',T51.length,'· Don Valley viaduct · Ontario Line')}catch(err){console.warn('[V5q] build',err)}};
+  {let n=0;const w=()=>{n++;if(!document.getElementById('loading')||n>60)setTimeout(build,600);else setTimeout(w,100)};setTimeout(w,100)}
+ })()}catch(err){console.warn('[V5q]',err)}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
