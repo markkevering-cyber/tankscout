@@ -6991,8 +6991,8 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
  }catch(err){console.warn('[V5o] init',err)}
 
  // ================= V5p · WORLD DESTINATION UPGRADE · Kashmir (real ranges, Srinagar, gated estates, peacocks) · Brazil (Ipanema, Cristo) · Jamaica (beach life, Kingston 2051) =================
- try{(()=>{
-  const P5={peacocks:[],skis:[],boats:[],gates:[],pods:[]};window.__tsP=P5;
+ const __v5pMain=()=>{try{(()=>{
+  const P5=Object.assign(window.__tsP||{},{peacocks:[],skis:[],boats:[],gates:[],pods:[]});window.__tsP=P5;
   const SM=(c,o={})=>new $t(Object.assign({color:c,roughness:.85,metalness:.04},o));
   const GL=c=>new Fe({color:c,toneMapped:false});
   const mm=new dt,qq=new fn,v3=new C,sc=new C,cc=new Ue,UPV=new C(0,1,0);
@@ -7468,7 +7468,8 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    for(const b of P5.boats){if(!vis(b.G.parent))continue;b.a+=b.sp*dt;const x=b.cx+Math.cos(b.a)*b.rx,z=b.cz+Math.sin(b.a)*b.rz,tx=-Math.sin(b.a)*b.rx*Math.sign(b.sp),tz=Math.cos(b.a)*b.rz*Math.sign(b.sp);b.G.position.set(x,Math.sin(t*1.3+b.a*5)*.25,z);b.G.rotation.set(Math.sin(t*1.1+b.a)*.03,Math.atan2(tx,tz),Math.sin(t*.9+b.a)*.04)}
    for(const p of P5.pods){if(p.ring){p.ring.rotation.z+=dt*.6;continue}if(!vis(p.p.parent))continue;p.a+=dt*.5;p.p.position.set(p.cx+Math.cos(p.a)*p.R,p.y,p.cz+Math.sin(p.a)*p.R);p.p.rotation.y=-p.a}
    if(P5.bFoam)P5.bFoam.material.opacity=.45+.3*Math.sin(t*1.7);if(P5.jFoam)P5.jFoam.material.opacity=.45+.3*Math.sin(t*1.5+1)}catch(err){if(!P5.err){P5.err=1;console.warn('[V5p] frame',err)}}});
- })()}catch(err){console.warn('[V5p] world upgrade',err)}
+ })()}catch(err){console.warn('[V5p] world upgrade',err)}};
+ window.__tsP=window.__tsP||{};const __v5pGo=()=>{if(window.__tsP.built)return;window.__tsP.built=1;__v5pMain()};{let n=0;const w=()=>{n++;if(!document.getElementById('loading')||n>60)setTimeout(__v5pGo,250);else setTimeout(w,100)};setTimeout(w,100)}
 
  // ================= V5p · slim ride strip (tube HUD no longer blocks the view; tap to expand) =================
  try{(()=>{const R='body.ts-riding #tsfhV4Hud',N=R+':not(.open)';const css=document.createElement('style');css.textContent=
@@ -7507,7 +7508,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
  })()}catch(err){console.warn('[V5p] golden photo',err)}
 
  // ================= V5p · readable messages, true underglow, VIPs you can see coming =================
- try{(()=>{const P5=window.__tsP||{};const tex=(w,h,draw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new Do(cv);t.colorSpace=Cn;return t};const css=document.createElement('style');css.textContent=
+ try{(()=>{const P5=(window.__tsP=window.__tsP||{});const tex=(w,h,draw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new Do(cv);t.colorSpace=Cn;return t};const css=document.createElement('style');css.textContent=
   '#toast{white-space:normal!important;width:min(92vw,560px);line-height:1.22;font-size:clamp(15px,4.7vw,22px)!important;padding:6px 12px;border-radius:12px;background:rgba(4,14,8,.55)}'+
   '#objw{max-height:62px!important}'+
   '#vipw{top:calc(56px + env(safe-area-inset-top))!important;right:8px!important;font-size:13px!important;padding:5px 10px!important;z-index:40;box-shadow:0 0 16px #ff2030}'+
