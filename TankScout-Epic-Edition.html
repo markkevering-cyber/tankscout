@@ -7087,7 +7087,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     inst(g,hipGeo,SM('#ffffff',{roughness:.55,metalness:.35}),rl.map(b=>({b,c:pick(RO)})),it=>{const b=it.b,rh=3+Math.min(b.w,b.d)*.28;put(b.x,(b.y||0)+b.h,b.z,b.rot||0,b.w*1.12,rh,b.d*1.12)});P5.kasRoofs=rl.length}catch(err){console.warn('[V5p] roofs',err)}
    // dense valley town beyond the estates (decor)
    const WAL=['#c9a27a','#e8dcc4','#b86a4a','#d9c28f','#a8b4bc','#e6d27a','#c98a5a','#efe6d6'],ROOF=['#8a3a32','#4a7a5a','#9aa0a6','#7a4a2a','#b84a3a','#3a5a8a'],town=[];
-   for(let i=0;i<620;i++){const a=rnd()*Math.PI*2,R=rr(640,840),x=X+Math.cos(a)*R,z=Z+Math.sin(a)*R;if(z>Z+300&&Math.abs(x-X)<420)continue;if(x>X+548&&x<X+890&&z>Z-262&&z<Z+22)continue;if(Math.hypot(x-(X-260),z-(Z-780))<200||Math.hypot(x-(X+780),z-(Z-760))<250||Math.hypot(x-(X+260),z-(Z-610))<40)continue;town.push({x,z,w:rr(8,16),d:rr(8,14),h:rr(5,12),r:rnd()*3.14,c:pick(WAL),rc:pick(ROOF)})}
+   for(let i=0;i<620;i++){const a=rnd()*Math.PI*2,R=rr(640,840),x=X+Math.cos(a)*R,z=Z+Math.sin(a)*R;if(z>Z+300&&Math.abs(x-X)<420)continue;if(x>X+548&&x<X+890&&z>Z-262&&z<Z+114)continue;if(Math.hypot(x-(X-260),z-(Z-780))<200||Math.hypot(x-(X+780),z-(Z-760))<250||Math.hypot(x-(X+260),z-(Z-610))<40)continue;town.push({x,z,w:rr(8,16),d:rr(8,14),h:rr(5,12),r:rnd()*3.14,c:pick(WAL),rc:pick(ROOF)})}
    for(let i=0;i<260;i++){const x=X+rr(-560,560),z=Z+rr(372,700);if(Math.abs(x-X)<310&&z<Z+680)continue;town.push({x,z,w:rr(8,14),d:rr(8,12),h:rr(5,10),r:rnd()*3.14,c:pick(WAL),rc:pick(ROOF)})}
    inst(g,boxGeo,SM('#ffffff'),town,t=>put(t.x,0,t.z,t.r,t.w,t.h,t.d));inst(g,hipGeo,SM('#ffffff',{roughness:.5,metalness:.35}),town.map(t=>Object.assign({},t,{c:t.rc})),t=>put(t.x,t.h,t.z,t.r,t.w*1.15,2.5+t.w*.2,t.d*1.15));
    // Hari Parbat: green hill crowned with the fort
@@ -7159,9 +7159,9 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     P5.peacocks.push({G,nk,tail,fan,hx:x,hz:z,R,tx:x,tz:z,mode:'idle',t:rr(0,3),f:0,ph:rnd()*9})}
    pkSpots.forEach(s=>peacock(s.x,s.z,s.R));for(let i=0;i<14;i++){const s=rnd()<.5?-1:1;peacock(X+s*rr(366,380),Z+rr(-300,280),30)}
    // ====== TANKSCOUT JAMMU HQ · ECO-PALACE ESTATE (first thing you see on arrival) ======
-   try{const hx=x=>X+x,hz=z=>Z+z,HQ={cx:X+755,cz:Z-120,R:150,x0:X+640,x1:X+870,z0:Z-240,z1:Z};P5.hq=HQ;
+   try{const hx=x=>X+x,hz=z=>Z+z,HQ={cx:X+755,cz:Z-78,R:178,x0:X+640,x1:X+870,z0:Z-240,z1:Z+92};P5.hq=HQ;
     DK.home=[X+566,Z-120,Math.PI/2];DK.ext=930;DK.extz=660;
-    V4.zones.push({x0:X+540,x1:X+880,z0:Z-250,z1:Z+8,name:DK.name});
+    V4.zones.push({x0:X+540,x1:X+880,z0:Z-250,z1:Z+100,name:DK.name});
     const stone=SM('#d8d0bc',{roughness:.8}),iron2=SM('#141210',{metalness:.5,roughness:.45}),goldM=SM('#d4a640',{metalness:.8,roughness:.25,emissive:'#3a2a08'}),neonG=GL('#2bff7a'),warm=GL('#ffc56a');
     const A=(geo,m,x,y,z,par)=>{const o=new Y(geo,m);o.position.set(x,y,z);(par||g).add(o);return o};
     const logo=tex(512,160,(c,w,h)=>{c.fillStyle='#04120a';c.fillRect(0,0,w,h);c.strokeStyle='#2bff7a';c.lineWidth=6;c.strokeRect(6,6,w-12,h-12);c.beginPath();c.arc(90,80,42,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(90,24);c.lineTo(90,136);c.moveTo(34,80);c.lineTo(146,80);c.stroke();c.fillStyle='#2bff7a';c.font='bold 74px sans-serif';c.textBaseline='middle';c.fillText('TankScout',150,84)});
@@ -7189,7 +7189,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const ga=A(new Qt(11,.35,6,32,Math.PI),iron2,HQ.x0,8.5,hz(-120));ga.rotation.y=Math.PI/2;const gs=A(new Yt(14,4.4),logoM,HQ.x0-.4,15.5,hz(-120));gs.rotation.y=-Math.PI/2;const gs2=gs.clone();gs2.position.x+=.8;gs2.rotation.y=Math.PI/2;g.add(gs2);
     HQ.gate={leafs,o:0,x:HQ.x0,z:hz(-120),welcomed:false};
     // driveway, fountain forecourt, lanterns
-    const pv2=SM('#9aa0a6',{roughness:.35,metalness:.2});const dw=A(new Yt(110,12),pv2,hx(695),.05,hz(-120));dw.rotation.x=-Math.PI/2;const lawnH=A(new Yt(228,238),SM('#4f8a3a',{roughness:1}),hx(755),.035,hz(-120));lawnH.rotation.x=-Math.PI/2;
+    const pv2=SM('#9aa0a6',{roughness:.35,metalness:.2});const dw=A(new Yt(110,12),pv2,hx(695),.05,hz(-120));dw.rotation.x=-Math.PI/2;const lawnH=A(new Yt(228,330),SM('#4f8a3a',{roughness:1}),hx(755),.035,hz(-74));lawnH.rotation.x=-Math.PI/2;
     A(new st(9,9.6,1.2,28),stone,hx(712),.6,hz(-120));A(new st(8.3,8.3,.3,28),new $t({color:'#5fb0e8',emissive:'#1a5a8a',roughness:.1,metalness:.4}),hx(712),1.15,hz(-120));const jet=Ci('#cfefff',10,.7);jet.position.set(hx(712),4,hz(-120));g.add(jet);
     for(let i=0;i<6;i++)for(const s of[-1,1]){A(new st(.15,.2,4,6),iron2,hx(652+i*16),2,hz(-120+s*7.5));const lp=Ci('#ffc56a',6,.75);lp.position.set(hx(652+i*16),4.2,hz(-120+s*7.5));g.add(lp)}
     // three-level eco palace
@@ -7231,6 +7231,50 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     A(new st(4,4,1.2,24),wood2,hx(836),.6,hz(-112));A(new st(3.5,3.5,.2,24),GL('#5ff0ff'),hx(836),1.25,hz(-112));{const gl=Ci('#5ff0ff',12,.55);gl.position.set(hx(836),2,hz(-112));g.add(gl)}
     const orch=[];for(let i=0;i<28;i++)orch.push({x:hx(rr(650,700)),z:hz(rr(-185,-140)),c:pick(['#ff8fd0','#ffb3e0','#3f7a34','#4f8a3a'])});inst(g,cylG,SM('#5a4a3a'),orch.map(o=>({x:o.x,z:o.z})),o=>put(o.x,1.2,o.z,0,.25,2.4,.25));inst(g,sphG,SM('#ffffff',{roughness:1}),orch,o=>put(o.x,3.6,o.z,0,2.2,1.9,2.2));
     inst(g,sphG,SM('#ffffff'),Array.from({length:90},()=>{const s=rnd()<.5?-1:1;return{x:hx(rr(648,740)),z:hz(-120+s*rr(10,14)),c:pick(['#ff3b6b','#ffd24d','#ff8fd0','#ffffff','#ff6a3a','#e8242b'])}}),f=>put(f.x,.3,f.z,0,.32,.28,.32));
+    // ====== SELF-SUSTAINING SOUTH WING (container living · greenhouse · powerhouse · sauna · fish ponds · Mughal garden) ======
+    try{const ribT=tex(64,64,(c,w,h)=>{c.fillStyle='#22262a';c.fillRect(0,0,w,h);c.fillStyle='#34393e';for(let x=0;x<w;x+=8)c.fillRect(x,0,4,h)});ribT.wrapS=ribT.wrapT=Hs;ribT.repeat.set(4,1);
+     const cont=new $t({map:ribT,roughness:.6,metalness:.4}),cedar=new $t({map:(()=>{const t=tex(64,64,(c,w,h)=>{c.fillStyle='#b8783e';c.fillRect(0,0,w,h);c.fillStyle='#9a6030';for(let y=0;y<h;y+=6)c.fillRect(0,y,w,1)});t.wrapS=t.wrapT=Hs;t.repeat.set(2,2);return t})(),roughness:.8}),
+      glassW=new $t({color:'#ffe2a8',emissive:'#c8843a',emissiveIntensity:.9,roughness:.2}),glassC=new $t({color:'#d8f4ff',transparent:true,opacity:.22,metalness:.3,roughness:.05,depthWrite:false,side:Bt}),
+      panel=SM('#1a3a8a',{metalness:.7,roughness:.2,emissive:'#06123a'}),deck=SM('#8a6a4a',{roughness:.9}),greenRoof=SM('#5f8f3a',{roughness:1}),white=SM('#eef0f0'),gravel=SM('#c9c6bd',{roughness:1});
+     const lab=(t,x,y,z,bg)=>V4.label(t,x,y,z,{bg:bg||'#2bff7a'});
+     // container guest house with green roof + deck
+     {const GX=hx(800),GZ=hz(50);A(new Je(16,4,6),cont,GX,2,GZ);A(new Je(16.2,4.1,.2),cedar,GX,2,GZ-3.05);A(new Je(10,3,.25),glassW,GX+1.5,2.1,GZ-3.12);
+      A(new Je(14,4,6),cont,GX-3,6,GZ+2.5);A(new Je(6,3.2,.25),glassW,GX-6,6,GZ-.55);A(new Je(14,.5,6),greenRoof,GX-3,8.2,GZ+2.5);A(new Je(10,.5,4),greenRoof,GX+3,4.25,GZ+1);
+      A(new Je(20,.4,10),deck,GX-2,.6,GZ-8.5);for(const[x,z,w,d]of[[-2,-13.4,20,.12],[-12,-8.5,.12,10]]){const g_=A(new Je(w,1.2,d),glassC,GX+x,1.4,GZ+z)}
+      A(new Je(3,.7,1.2),SM('#cfcfcf'),GX-5,1.15,GZ-10);A(new Je(1.6,.5,1.6),SM('#555'),GX-1,1.05,GZ-9.5);const fire=Ci('#ff8a2a',3,.9);fire.position.set(GX-1,1.6,GZ-9.5);g.add(fire);P5.fire=fire;
+      col(GX-10,GZ-3,GX+8,GZ+5.5);lab('🏠 CONTAINER GUEST HOUSE · GREEN ROOF',GX,14,GZ)}
+     // container greenhouse with solar roof, hydroponic towers, rain barrels
+     {const CX=hx(846),CZ=hz(62);A(new Je(4.4,4.2,14),cont,CX,2.1,CZ);for(const s of[-1,1]){A(new Je(9,4,14),glassC,CX+s*6.7,2,CZ);const r=A(new Je(10,.15,14.6),s<0?panel:glassC,CX+s*6.4,4.9,CZ);r.rotation.z=s*.42;
+       for(let i=0;i<4;i++){A(new Je(7,.8,2.4),cedar,CX+s*6.7,.4,CZ-5+i*3.4);inst(g,sphG,SM('#ffffff',{roughness:1}),Array.from({length:5},(_,k)=>({x:CX+s*6.7-3+k*1.5,z:CZ-5+i*3.4,c:pick(['#3f7a34','#5f9a3a','#c8422a','#e8a23a'])})),p=>put(p.x,1.2,p.z,0,.55,.5,.55))}}
+      for(let k=0;k<3;k++){A(new st(.35,.35,3.4,10),white,CX+9.5,1.7,CZ+7.6+0*k-k*1.6+6);}
+      for(const[x,z]of[[-11.6,-7.4],[11.6,-7.4],[0,7.6]])A(new st(.8,.8,1.6,12),SM('#3a4048'),CX+x,.8,CZ+z);
+      const gp=A(new Yt(28,20),gravel,CX,.04,CZ);gp.rotation.x=-Math.PI/2;col(CX-11,CZ-7,CX+11,CZ+7);lab('🌱 CONTAINER GREENHOUSE · HYDROPONICS',CX,12,CZ)}
+     // solar powerhouse with batteries + inverter
+     {const SX=hx(660),SZ=hz(22);A(new Je(16,5,9),SM('#1e2226',{roughness:.8}),SX,2.5,SZ);const rf=A(new Je(18,.3,11),panel,SX,5.8,SZ);rf.rotation.x=-.28;
+      for(let i=0;i<3;i++)A(new Je(1.6,1,1.2),SM('#d8d8d8'),SX-4+i*1.8,.5,SZ-5.2);A(new Je(2.4,3,1),SM('#e6e6e2'),SX+3,1.5,SZ-5);A(new Je(1,1.2,.3),GL('#2bff7a'),SX+3,2.4,SZ-5.55);
+      col(SX-8,SZ-4.5,SX+8,SZ+4.5);lab('🔋 POWERHOUSE · SOLAR + BATTERIES',SX,12,SZ)}
+     // fish breeding ponds
+     {const FX=hx(702),FZ=hz(18);for(let i=0;i<3;i++){A(new Je(10,1.2,7),SM('#8a8680'),FX-12+i*12,.6,FZ);A(new Je(9,.2,6),new $t({color:'#2f8aa8',emissive:'#0a3a4a',roughness:.1,metalness:.4}),FX-12+i*12,1.15,FZ);const jet=Ci('#cfefff',3,.6);jet.position.set(FX-12+i*12,1.8,FZ);g.add(jet)}
+      inst(g,sphG,SM('#ffffff'),Array.from({length:30},(_,k)=>({x:FX-16+(k%10)*3.2,z:FZ-2+(k/10|0)*2,c:pick(['#ff6a1e','#ffffff','#c9d6df'])})),f=>put(f.x,1.25,f.z,0,.3,.15,.6));lab('🐟 FISH BREEDING PONDS',FX,8,FZ,'#5FF7FF')}
+     // container sauna + plunge pool
+     {const KX=hx(748),KZ=hz(18);A(new Je(9,3.4,3.6),cont,KX,1.7,KZ);A(new Je(3.4,2.8,.2),glassW,KX-1.5,1.7,KZ-1.85);A(new Je(6,2.2,3.6),cont,KX+7.5,1.1,KZ);A(new Je(5.4,.2,3),new $t({color:'#3ab8d8',emissive:'#0a4a5a',roughness:.1}),KX+7.5,2.25,KZ);
+      A(new Je(9,.25,4),cedar,KX,.15,KZ-3.8);col(KX-4.5,KZ-1.8,KX+10.5,KZ+1.8);lab('🧖 SAUNA & PLUNGE POOL',KX+3,8,KZ,'#ffd24d')}
+     // Mughal garden pavilion (Pari Mahal style) with flower-bed lawn and topiary
+     {const MX=hx(700),MZ=hz(80);const pinkM=SM('#e8b49a',{roughness:.9}),stoneW=new $t({map:(()=>{const t=tex(64,64,(c,w,h)=>{c.fillStyle='#8a7a68';c.fillRect(0,0,w,h);for(let i=0;i<60;i++){c.fillStyle=['#6a5a4a','#9a8a76','#7a6a58'][i%3];c.fillRect(Math.random()*w,Math.random()*h,8,5)}});t.wrapS=t.wrapT=Hs;t.repeat.set(3,1);return t})(),roughness:1});
+      A(new Je(54,8,6),pinkM,MX-6,4,MZ);A(new Je(14,12,7),pinkM,MX-6,6,MZ);const ar=A(new kn(3,16,10,0,Math.PI*2,0,Math.PI/2),SM('#5a3a2a'),MX-6,6,MZ-3.6);ar.scale.set(1,1.5,.2);A(new Je(6,6,.3),SM('#5a3a2a'),MX-6,3,MZ-3.55);
+      for(let i=0;i<6;i++){const dx=MX-30+i*9+(i>2?6:0);A(new Je(2,3.4,.3),SM('#b8502a'),dx,1.9,MZ-3.1)}A(new Je(56,.6,7),SM('#d89a7a'),MX-6,8.3,MZ);
+      A(new Je(20,10,7),stoneW,MX+29,5,MZ+1);for(let i=0;i<3;i++){A(new Je(4.6,6.5,.4),SM('#2a2622'),MX+22+i*6.5,3.4,MZ-2.6);const top=A(new kn(2.3,12,8,0,Math.PI*2,0,Math.PI/2),SM('#2a2622'),MX+22+i*6.5,6.6,MZ-2.6);top.scale.set(1,1.2,.2)}
+      const ml=A(new Yt(66,30),SM('#5fa83a',{roughness:1}),MX,.05,MZ-19);ml.rotation.x=-Math.PI/2;
+      const fb=[];for(const[cx,cz,r]of[[-20,-12,3.2],[0,-26,3.6],[18,-14,3],[-8,-30,2.6],[26,-28,2.8],[-26,-26,2.4]]){for(let k=0;k<26;k++){const a=Math.random()*6.28,rr2=Math.sqrt(Math.random())*r;fb.push({x:MX+cx+Math.cos(a)*rr2,z:MZ+cz+Math.sin(a)*rr2,c:pick(['#e8242b','#ff3b6b','#ffffff','#ff8fd0','#b56bff','#ff6a1e','#e8242b'])})}}
+      inst(g,sphG,SM('#ffffff',{roughness:.8}),fb,f=>put(f.x,.45,f.z,0,.42,.36,.42));
+      A(new st(.35,.5,4,8),SM('#7a6a5a'),MX+2,2,MZ-12);const tp=A(new kn(3.2,16,10),SM('#2f7a2a',{roughness:1}),MX+2,4.6,MZ-12);tp.scale.y=.4;
+      for(const s of[-1,1])A(new Je(30,1.2,1.4),SM('#c8302a'),MX+s*0,0.6,MZ-34+0*s);
+      col(MX-33,MZ-3,MX+39,MZ+4.5);lab('🌸 MUGHAL GARDEN PAVILION',MX,16,MZ)}
+     // sunflowers in the palace rooftop greenhouse
+     inst(g,sphG,SM('#ffd21f',{emissive:'#5a4a00'}),Array.from({length:14},(_,k)=>({x:hx(800)+20-6+(k%7)*2,z:hz(-150)+4-2+(k/7|0)*4})),f=>put(f.x,17.2,f.z,0,.5,.5,.2));
+     for(let i=0;i<5;i++)peacock(hx(rr(660,760)),hz(rr(42,62)),18);
+     V4.label('♻ SELF-SUSTAINING HQ · 100% RENEWABLE · WIND · SOLAR · HYDRO',hx(760),30,hz(40),{bg:'#2bff7a'});
+    }catch(err){console.warn('[V5p] south wing',err)}
     // peacocks all around the estate
     for(let i=0;i<10;i++)peacock(hx(rr(660,860)),hz(rr(-100,-15)),26);for(let i=0;i<5;i++)peacock(hx(rr(560,630)),hz(rr(-160,-80)),18);
     V4.label('🏯 TANKSCOUT JAMMU HQ · ECO-PALACE ESTATE',PX,52,PZ,{bg:'#2bff7a'});
@@ -7463,7 +7507,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
      if(P5.butter){const B=P5.butter;B.list.forEach((b,i)=>{const x=b.x+Math.sin(t*.7+b.p)*2,z=b.z+Math.cos(t*.5+b.p)*1.5,y=b.y+Math.sin(t*2+b.p)*.6;qq.setFromAxisAngle(UPV,t+b.p);mm.compose(v3.set(x,y,z),qq,sc.set(1,Math.abs(Math.sin(t*14+b.p))+.15,1));B.m.setMatrixAt(i,mm)});B.m.instanceMatrix.needsUpdate=true}
      (P5.rotors||[]).forEach((r,i)=>r.children.forEach(a=>a.rotation.z+=dt*(.9+i*.15)));if(P5.wheel)P5.wheel.rotation.z-=dt*.8;if(P5.flag)P5.flag.rotation.y=Math.sin(t*2)*.25;
      (P5.goats||[]).forEach(G=>{G.G.position.x=G.hx+Math.sin(t*.15+G.p)*12;G.G.position.z=G.hz+Math.cos(t*.11+G.p)*8;G.G.rotation.y=t*.15+G.p+1.57;G.G.children[1].position.y=1.6+Math.sin(t*3+G.p)*.15});
-     (P5.falls||[]).forEach((f,i)=>f.material.opacity=.55+.25*Math.sin(t*6+i))}
+     (P5.falls||[]).forEach((f,i)=>f.material.opacity=.55+.25*Math.sin(t*6+i));if(P5.fire)P5.fire.material.opacity=.6+.3*Math.sin(t*11)*Math.sin(t*7)}
    for(const gt of P5.gates){if(!vis(gt.leaves[0].pv))break;const near=Math.hypot(T.x-gt.x,T.z-gt.z)<40;gt.o+=((near?1:0)-gt.o)*Math.min(1,dt*1.8);gt.leaves.forEach(l=>l.pv.rotation.y=l.s<0?gt.o*1.35:-gt.o*1.35)}
    for(const s of P5.skis){if(!vis(s.G.parent))continue;s.a+=s.sp*dt;const x=s.cx+Math.cos(s.a)*s.rx,z=s.cz+Math.sin(s.a)*s.rz,tx=-Math.sin(s.a)*s.rx*Math.sign(s.sp),tz=Math.cos(s.a)*s.rz*Math.sign(s.sp);s.G.position.set(x,.15+Math.sin(t*6+s.a*9)*.12,z);s.G.rotation.set(Math.sin(t*5+s.a)*.06,Math.atan2(tx,tz),-Math.sign(s.sp)*.18);s.wk.material.opacity=.35+.25*Math.sin(t*9+s.a)}
    for(const b of P5.boats){if(!vis(b.G.parent))continue;b.a+=b.sp*dt;const x=b.cx+Math.cos(b.a)*b.rx,z=b.cz+Math.sin(b.a)*b.rz,tx=-Math.sin(b.a)*b.rx*Math.sign(b.sp),tz=Math.cos(b.a)*b.rz*Math.sign(b.sp);b.G.position.set(x,Math.sin(t*1.3+b.a*5)*.25,z);b.G.rotation.set(Math.sin(t*1.1+b.a)*.03,Math.atan2(tx,tz),Math.sin(t*.9+b.a)*.04)}
