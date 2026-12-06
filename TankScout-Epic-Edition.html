@@ -6686,7 +6686,7 @@ body.ts-hscan #scan{opacity:0!important;pointer-events:none!important}
   const hash=(i,k)=>{let h=(i*374761393+k*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967295};
   const gm=new dt,gq=new fn,gs=new C,gp=new C,gy=new C(0,1,0);
   function grassAt(i,k){const key=i+','+k;let v=GR.cache.get(key);if(v!==undefined)return v;const x=i*4+hash(i,k)*3,z=k*4+hash(k,i)*3;let ok=false;try{ok=z<ln-8&&Du(x,z).d>2.8&&openAt(x,z,1.2)&&!RAMPS.some(r=>Math.abs(x-r.x)<11&&Math.abs(z-r.z)<11)}catch(_){}v=ok?{x,z,s:.65+hash(i+7,k)*0.5,r:hash(i,k+3)*6.28}:null;GR.cache.set(key,v);if(GR.cache.size>60000)GR.cache.clear();return v}
-  function grassStep(dt){if(I.mode==='title')return;if(!GR.mesh)buildGrass();if(!GP)GP=im(160,'#7fc94a',!1,.9);try{wp(GP,dt);GP.pts.geometry.attributes.position.needsUpdate=true;GP.pts.geometry.attributes.color.needsUpdate=true}catch(_){}
+  function grassStep(dt){if(I.mode==='title')return;if(!GR.mesh)buildGrass();if(!GP)GP=im(160,'#5f8f34',!1,.34);try{wp(GP,dt);GP.pts.geometry.attributes.position.needsUpdate=true;GP.pts.geometry.attributes.color.needsUpdate=true}catch(_){}
    let sp=false;try{const D=destAt(T.x,T.z);sp=!!(D&&D.space)}catch(_){}if(sp){GR.mesh.visible=false;return}
    GR.uT.value+=dt;GR.uCar.value.set(T.x,T.y,T.z);
    const far=I.mode!=='drive'&&I.mode!=='talk';GR.mesh.visible=!far||Math.hypot(He.position.x-T.x,He.position.z-T.z)<200;
@@ -7505,6 +7505,42 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     kc.style.opacity=1;kc.style.transform='translateX(-50%) scale(1)';clearTimeout(hideT);hideT=setTimeout(()=>{kc.style.opacity=0;kc.style.transform='translateX(-50%) scale(.9)'},4200);
     try{const m=document.getElementById('tsKMeter');m.animate([{filter:'drop-shadow(0 0 0 #ffd24d)'},{filter:'drop-shadow(0 0 14px #ffd24d)'},{filter:'drop-shadow(0 0 0 #ffd24d)'}],{duration:1400,iterations:2})}catch(_){}}last=n;prevK=kv()}catch(_){}});
  })()}catch(err){console.warn('[V5p] golden photo',err)}
+
+ // ================= V5p · readable messages, true underglow, VIPs you can see coming =================
+ try{(()=>{const P5=window.__tsP||{};const tex=(w,h,draw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new Do(cv);t.colorSpace=Cn;return t};const css=document.createElement('style');css.textContent=
+  '#toast{white-space:normal!important;width:min(92vw,560px);line-height:1.22;font-size:clamp(15px,4.7vw,22px)!important;padding:6px 12px;border-radius:12px;background:rgba(4,14,8,.55)}'+
+  '#objw{max-height:62px!important}'+
+  '#vipw{top:calc(56px + env(safe-area-inset-top))!important;right:8px!important;font-size:13px!important;padding:5px 10px!important;z-index:40;box-shadow:0 0 16px #ff2030}'+
+  '#tsVipAlert{position:fixed;left:50%;top:calc(150px + env(safe-area-inset-top));transform:translateX(-50%) scale(.92);width:min(330px,90vw);z-index:10030;padding:10px 14px;border:2px solid #ff2a3a;border-radius:14px;background:rgba(30,0,4,.9);color:#ffe6e8;font:600 12.5px system-ui;text-align:center;box-shadow:0 0 34px #ff203088;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}'+
+  '#tsVipAlert.on{opacity:1;transform:translateX(-50%) scale(1);animation:tsva .7s infinite alternate}@keyframes tsva{to{box-shadow:0 0 60px #ff2030}}'+
+  '#tsVipAlert b{display:block;font:900 11px system-ui;letter-spacing:.24em;color:#ff5a66;margin-bottom:4px}#tsVipAlert i{display:block;font:900 17px system-ui;font-style:normal;letter-spacing:.06em;color:#fff;margin:3px 0}'+
+  '.tsVipArr{position:fixed;z-index:10025;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;display:none;filter:drop-shadow(0 0 8px #ff2030)}.tsVipArr svg{width:46px;height:46px}.tsVipArr span{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:900 10px system-ui;color:#fff;background:#b0001a;padding:1px 5px;border-radius:6px;white-space:nowrap}';
+  document.head.appendChild(css);
+  // long messages stay up longer so they can be read
+  try{const tt=document.getElementById('toast');new MutationObserver(()=>{const n=(tt.textContent||'').length;tt.style.animationDuration=(n>90?5.2:n>55?3.8:2.4)+'s'}).observe(tt,{childList:true,characterData:true,subtree:true})}catch(_){}
+  // flat green underglow beneath the TankScout car (replaces the floating glow ball)
+  const radT=(col)=>tex(128,128,(c,w,h)=>{const g=c.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,col);g.addColorStop(.55,col.replace('1)','.45)'));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h)});
+  try{const ug=new Y(new Yt(1,1),new Fe({map:radT('rgba(80,255,120,1)'),transparent:true,depthWrite:false,blending:jt,toneMapped:false}));ug.rotation.x=-Math.PI/2;ug.position.y=.07;ug.scale.set(6.2,9.6,1);vt.add(ug);P5.ug=ug;if(Et.under)Et.under.visible=false}catch(err){console.warn('[V5p] underglow',err)}
+  // VIP SUVs: red underglow, LED skirts, roof light bar, sky beacon
+  const red=new Fe({color:'#ff1a2e',toneMapped:false}),VV=[];
+  try{qi.forEach((v,k)=>{const G=v.g;try{G.children[0].material.emissive=new Ue('#2a0008');G.children[0].material.emissiveIntensity=1}catch(_){}
+   const ugr=new Y(new Yt(1,1),new Fe({map:radT('rgba(255,30,50,1)'),transparent:true,depthWrite:false,blending:jt,toneMapped:false}));ugr.rotation.x=-Math.PI/2;ugr.position.y=.08;ugr.scale.set(6.4,9.5,1);G.add(ugr);
+   for(const[sx,sz,x,z]of[[.12,5,1.22,0],[.12,5,-1.22,0],[2.4,.12,0,2.55],[2.4,.12,0,-2.55]]){const e=new Y(new Je(sx,.12,sz),red);e.position.set(x,.45,z);G.add(e)}
+   const bar=new Y(new Je(1.6,.22,.4),new Fe({color:'#ff1a2e',toneMapped:false}));bar.position.set(0,2.1,-.2);G.add(bar);const tl=new Y(new Je(2.2,.18,.08),red);tl.position.set(0,1.05,-2.62);G.add(tl);
+   const bc=Ci('#ff2030',12,.8);bc.position.y=7.4;G.add(bc);const lo=Ci('#ff1a2e',7,.5);lo.position.y=.4;G.add(lo);VV.push({v,bar,bc,ugr})})}catch(err){console.warn('[V5p] vip look',err)}
+  // drone alert card + edge arrows
+  const al=document.createElement('div');al.id='tsVipAlert';al.innerHTML='<b>🛸 TANKSCOUT DRONE · ALERT</b>YOU ARE BEING WATCHED<i>2 VIPs · THREAT INCOMING</i>sunglasses on · names unknown · black SUVs with red underglow closing in from behind';document.body.appendChild(al);
+  const arrs=[0,1].map(i=>{const d=document.createElement('div');d.className='tsVipArr';d.innerHTML='<svg viewBox="0 0 46 46"><path d="M23 3 L42 40 L23 31 L4 40 Z" fill="#ff2030" stroke="#fff" stroke-width="2"/></svg><span>VIP</span>';document.body.appendChild(d);return d});
+  let was=false,alT=0;const pv=new C;
+  Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.05);const t=now*.001;
+   if(P5.ug&&Et.under){Et.under.visible=false;const o=Et.under.material.opacity||.3;P5.ug.material.opacity=Math.min(1,.6+o*.6);const s=Math.min(1.25,(Et.under.scale.x||9)/9);P5.ug.scale.set(6.2*s,9.6*s,1)}
+   const act=qi.some(v=>v.active);if(act&&!was){al.classList.add('on');alT=4.8;try{Wt('alarm')}catch(_){}}was=act;if(alT>0){alT-=dt;if(alT<=0)al.classList.remove('on')}
+   VV.forEach((o,k)=>{const f=Math.sin(t*12+k*3)>0;o.bar.material.color.set(f?'#ff1a2e':'#3a0008');o.bc.material.opacity=.45+.45*Math.abs(Math.sin(t*4+k));o.ugr.material.opacity=.75+.25*Math.sin(t*6+k)});
+   const W=innerWidth,H=innerHeight;qi.forEach((v,k)=>{const a=arrs[k];if(!v.active||I.mode!=='drive'){a.style.display='none';return}pv.set(v.x,2,v.z).project(He);let x=pv.x,y=pv.y;const behind=pv.z>1;if(behind){x=-x;y=-y}
+    const off=behind||Math.abs(x)>.9||Math.abs(y)>.82;if(!off){a.style.display='none';return}const m=Math.max(Math.abs(x)/.86,Math.abs(y)/.7,1e-3);x/=m;y/=m;if(behind&&Math.abs(y)<.6)y=-.7;
+    const px=(x+1)/2*W,py=(1-y)/2*H;a.style.display='block';a.style.left=px+'px';a.style.top=Math.max(150,Math.min(H-230,py))+'px';a.firstChild.style.transform='rotate('+(Math.atan2(x,y)*57.3)+'deg)';
+    a.querySelector('span').textContent='VIP '+Math.round(Math.hypot(v.x-T.x,v.z-T.z))+'m'})}catch(_){}});
+ })()}catch(err){console.warn('[V5p] vip alert',err)}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
