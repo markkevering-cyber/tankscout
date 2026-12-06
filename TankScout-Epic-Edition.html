@@ -7543,6 +7543,41 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     a.querySelector('span').textContent='VIP '+Math.round(Math.hypot(v.x-T.x,v.z-T.z))+'m'})}catch(_){}});
  })()}catch(err){console.warn('[V5p] vip alert',err)}
 
+ // ================= V5p · SHAKE THE VIPs: air boost or a tunnel/tube loses them · they pick up your trail after 2 min without a price report =================
+ try{(()=>{const L={lost:false,t:0,last:I.snaps||0,max:120};window.__tsLost=L;
+  const chip=document.createElement('div');chip.id='tsLost';chip.style.cssText='position:fixed;right:8px;top:calc(56px + env(safe-area-inset-top));z-index:41;display:none;padding:5px 10px;border-radius:10px;border:1px solid #2bff7a;background:rgba(2,20,10,.86);color:#d8ffe6;font:800 12px system-ui;box-shadow:0 0 14px #2bff7a66;text-align:right;line-height:1.25';document.body.appendChild(chip);
+  const dm=document.createElement('div');dm.id='tsDroneMsg';dm.style.cssText='position:fixed;left:50%;top:calc(150px + env(safe-area-inset-top));transform:translateX(-50%) scale(.92);width:min(320px,90vw);z-index:10031;padding:10px 14px;border:2px solid #2bff7a;border-radius:14px;background:rgba(2,22,10,.92);color:#e6fff0;font:600 13px system-ui;text-align:center;box-shadow:0 0 30px #2bff7a77;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s';
+  dm.innerHTML='<div style="font:900 11px system-ui;letter-spacing:.24em;color:#2bff7a;margin-bottom:5px">🛸 TANKSCOUT DRONE · MESSAGE</div><div style="font:800 16px system-ui;color:#fff;line-height:1.3">“I think we lost them…<br>but they’ll be watching, TankScout.”</div><div style="margin-top:6px;font-size:11px;color:#9fffc4">Keep reporting gas prices — they pick up your trail after 2:00 without one</div>';document.body.appendChild(dm);
+  let dmT=0;const showMsg=()=>{dm.style.opacity=1;dm.style.transform='translateX(-50%) scale(1)';clearTimeout(dmT);dmT=setTimeout(()=>{dm.style.opacity=0;dm.style.transform='translateX(-50%) scale(.92)'},5200)};
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  window.__tsRoads=()=>cn.filter(r=>r.kind!=='hwy').map(r=>({n:r.name,ax:r.ax,az:r.az,dx:r.dx,dz:r.dz,len:r.len})).sort((a,b)=>b.len-a.len).slice(0,8);
+  window.__tsChaseWhy=()=>{const e=bn[I.sector];return JSON.stringify({sec:I.sector,e:!!e,tutor:I.tutor,era:e&&e.era,Iera:I.era,ap:Ap(),dt:window.__tsDriveT,done:I.done,mode:I.mode,pa})};
+  window.__tsChaseStart=(d)=>{try{V5.drive=Math.max(V5.drive||0,99);window.__tsDriveT=V5.drive;I.tutor=Math.max(I.tutor||0,2);pa=!0;qi.forEach((r,o)=>Fc(r,(d||70)+o*25));z('vipw').classList.remove('hide')}catch(e){console.warn(e)}};
+  Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.1);
+   if(!pa){if(L.lost){L.lost=false;chip.style.display='none'}L.last=I.snaps||0;return}
+   const shake=(Wn&&Wn.t>0)||fi||!!V4.active||I.mode==='ride'||I.mode==='tour';
+   if(!L.lost&&shake&&qi.some(v=>v.active)){L.lost=true;L.t=L.max;L.last=I.snaps||0;qi.forEach(v=>{v.active=!1;v.g.visible=!1});try{Wt('up')}catch(_){}
+    showMsg();wn('🛸 "I think we lost them… but they\u2019ll be watching, TankScout."')}
+   if(L.lost){Dc=1e9;qi.forEach(v=>{v.g.visible=!1;v.active=!1});z('vipw').classList.add('hide');
+    if((I.snaps||0)>L.last){L.last=I.snaps;L.t=L.max;wn('✔ PRICE REPORTED · the VIPs are still searching · trail clock reset to 2:00')}
+    if(I.mode!=='title'&&I.mode!=='phone'&&I.mode!=='dead')L.t-=dt;
+    chip.style.display='block';chip.innerHTML='🕶 VIPs LOST YOU<br><span style="font-weight:600;font-size:10.5px;color:#9fffc4">back on your trail in '+fmt(Math.max(0,L.t))+' · snap a price to reset</span>';
+    if(L.t<=0){L.lost=false;chip.style.display='none';Dc=1e-4;z('vipw').classList.remove('hide');wn('⚠ THE VIPs FOUND YOU AGAIN · 2 minutes without a price report — keep scouting!')}}
+  }catch(_){}});
+ })()}catch(err){console.warn('[V5p] shake vips',err)}
+
+ // ================= V5p · VIP blue laser fire (terrible aim — always misses, but they mean business) =================
+ try{(()=>{const POOL=[],up=new C(0,1,0),A=new C,B=new C,D=new C;
+  for(let i=0;i<8;i++){const g=new nt();const core=new Y(new st(.09,.09,1,6),new Fe({color:'#d8f0ff',toneMapped:false,transparent:true,blending:jt,depthWrite:false}));const glow=new Y(new st(.42,.42,1,8),new Fe({color:'#2f8cff',toneMapped:false,transparent:true,opacity:.45,blending:jt,depthWrite:false}));g.add(core,glow);g.visible=false;Ee.add(g);const hit=Ci('#5fb8ff',6,.9);hit.visible=false;Ee.add(hit);POOL.push({g,core,glow,hit,t:0})}
+  const fire=(v)=>{const b=POOL.find(p=>p.t<=0);if(!b)return;const side=(Math.random()<.5?-1:1)*(3.2+Math.random()*4.5),fwd=Math.random()*10-2;
+   A.set(v.x+Math.sin(v.h)*2.6,1.35,v.z+Math.cos(v.h)*2.6);const rx=Math.cos(T.h),rz=-Math.sin(T.h);B.set(T.x+rx*side+Math.sin(T.h)*fwd,.15+Math.random()*1.4,T.z+rz*side+Math.cos(T.h)*fwd);
+   D.subVectors(B,A);const L=D.length()+18;D.normalize();B.copy(A).addScaledVector(D,L);B.y=Math.max(0,B.y);
+   b.g.position.copy(A).addScaledVector(D,L/2);b.g.quaternion.setFromUnitVectors(up,D);b.g.scale.set(1,L,1);b.g.visible=true;b.t=.28;b.hit.position.copy(B);b.hit.visible=true;try{Wt('zap')}catch(_){}};
+  window.__tsVipFire=fire;
+  Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.1);POOL.forEach(p=>{if(p.t>0){p.t-=dt;const a=Math.max(0,p.t/.28);p.core.material.opacity=a;p.glow.material.opacity=.45*a;p.hit.material.opacity=.9*a;p.hit.scale.setScalar(6*(1.4-a*.4));if(p.t<=0){p.g.visible=false;p.hit.visible=false}}});
+   if(!pa||I.mode!=='drive')return;qi.forEach(v=>{if(!v.active||v.stun>0||!v.g.visible)return;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d>110||d<8)return;v._lz=(v._lz||1+Math.random()*2)-dt;if(v._lz<=0){v._lz=1.4+Math.random()*2.2;fire(v)}})}catch(_){}});
+ })()}catch(err){console.warn('[V5p] vip lasers',err)}
+
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
  // Add TankScout network spokes linking each city fuel stop to the glowing lake-loop backbone.
