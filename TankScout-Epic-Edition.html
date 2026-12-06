@@ -7764,6 +7764,70 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    Q.yd={x:X,z:Z};
    let toasted=0;Ji.push(()=>{const ride=V4.active&&V4.active.ride;if(!ride||toasted>performance.now())return;if(Math.hypot(He.position.x-X,He.position.z-Z)<260&&/401|tube/i.test(ride.name||'')){toasted=performance.now()+60000;try{wn('🛍 YORKDALE · Toronto\'s future mall · look south of the 401')}catch(_){}}})
   }catch(e){console.warn('[V5q] yorkdale',e)}
+  // ---------- SHERIDAN MALL (Jane & Wilson) · 2019 CHAMPIONS MURAL + HOLOGRAPHIC TROPHY MONUMENT (seen from the Barrie Line) ----------
+  try{const X=-1335,Z=-268,W=150,D=46,H=12;clear(X-W/2-6,X+W/2+6,Z-D/2-70,Z+D/2+8);col(X-W/2,Z-D/2,X+W/2,Z+D/2);
+   const pan=rep(tex(64,64,(c,w,h)=>{c.fillStyle='#9aa1a8';c.fillRect(0,0,w,h);c.fillStyle='#7d848b';c.fillRect(0,0,w,2);c.fillRect(0,31,w,2);c.fillRect(0,0,2,h);c.fillRect(31,0,2,h)}),W/16,1);
+   A(new Je(W,H,D),new $t({map:pan,roughness:.7}),X,H/2,Z);
+   for(const dx of[-52,-14,30])A(new Je(22,6,4),SM('#868d95'),X+dx,H+2,Z-D/2+1.5);
+   {const gl=new $t({color:'#2a3440',emissive:'#ffcf8a',emissiveIntensity:.35,metalness:.5,roughness:.15});A(new Je(W-20,5,.4),gl,X+6,2.6,Z-D/2-.25)}
+   const tw=rep(tex(64,64,(c,w,h)=>{c.fillStyle='#24272c';c.fillRect(0,0,w,h);c.fillStyle='#e8e8e8';c.fillRect(0,0,w,1);c.fillRect(0,0,1,h)}),2,2);A(new Je(14,22,14),new $t({map:tw,roughness:.5,metalness:.3}),X-W/2+10,11,Z-D/2+4);
+   // the champions mural on the north wall (original artwork for the game)
+   {const cv=document.createElement('canvas');cv.width=1024;cv.height=256;const c=cv.getContext('2d');const gr=c.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#3a2a6a');gr.addColorStop(1,'#a22a4a');c.fillStyle=gr;c.fillRect(0,0,1024,256);
+    c.fillStyle='#1a1430';for(let i=0;i<40;i++){const w=14+Math.random()*30,h=40+Math.random()*120;c.fillRect(i*26,256-h,w,h)}c.fillRect(612,30,8,226);c.beginPath();c.ellipse(616,92,16,10,0,0,7);c.fill();
+    for(let i=0;i<260;i++){c.fillStyle=['#ffd24d','#ffffff','#ff3b5c','#b56bff'][i%4];c.fillRect(Math.random()*1024,Math.random()*200,5,9)}
+    c.fillStyle='#0e0a1e';for(let i=0;i<80;i++){c.beginPath();c.arc(i*13+Math.random()*6,250,9,Math.PI,0);c.fill();if(i%3==0){c.fillRect(i*13+2,222,3,22)}}
+    c.font='900 70px system-ui,Arial';c.textAlign='center';c.lineWidth=8;c.strokeStyle='#1a1028';c.strokeText('THE 6IX',230,92);c.fillStyle='#ffd24d';c.fillText('THE 6IX',230,92);
+    c.font='900 50px system-ui,Arial';c.strokeText('2019 CHAMPIONS',230,160);c.fillStyle='#ffffff';c.fillText('2019 CHAMPIONS',230,160);
+    c.fillStyle='#ffd24d';c.beginPath();c.moveTo(830,60);c.lineTo(880,60);c.lineTo(870,140);c.lineTo(840,140);c.closePath();c.fill();c.beginPath();c.arc(855,46,20,0,7);c.fill();c.fillRect(838,140,34,18);
+    const t=new Do(cv);t.colorSpace=Cn;A(new Yt(72,18),new $t({map:t,roughness:.9,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.25}),X+18,6.5,Z-D/2-.3).rotation.y=Math.PI}
+   // big billboard in front of the mall
+   const bbT=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=360;const c=cv.getContext('2d');const g_=c.createLinearGradient(0,0,1024,360);g_.addColorStop(0,'#14081f');g_.addColorStop(1,'#3a0a1a');c.fillStyle=g_;c.fillRect(0,0,1024,360);
+    for(let i=0;i<180;i++){c.fillStyle=['#ffd24d','#ff3b5c','#ffffff'][i%3];c.fillRect(Math.random()*1024,Math.random()*360,4,8)}c.textAlign='center';c.shadowColor='#ffcf3a';c.shadowBlur=24;c.fillStyle='#ffd24d';c.font='900 120px system-ui,Arial';c.fillText('2019 CHAMPIONS',512,160);
+    c.shadowBlur=0;c.fillStyle='#ffffff';c.font='800 44px system-ui,Arial';c.fillText("TORONTO'S FIRST NBA CHAMPIONSHIP",512,240);c.fillStyle='#ff3b5c';c.font='800 34px system-ui,Arial';c.fillText('SHERIDAN MALL · JANE & WILSON',512,305);const t=new Do(cv);t.colorSpace=Cn;return t})();
+   {const BX=X,BZ=Z-D/2-34;for(const s of[-1,1])A(new Je(2.4,22,2.4),SM('#3a3f46',{metalness:.7}),BX+s*22,11,BZ);const sc=A(new Yt(52,18),new Fe({map:bbT,toneMapped:false}),BX,26,BZ-1.4);sc.rotation.y=Math.PI;A(new Je(54,20,1.6),SM('#1a1d22',{metalness:.6}),BX,26,BZ);
+    A(new Je(56,.4,.4),GL('#ffd24d'),BX,36.2,BZ-1.2);A(new Je(56,.4,.4),GL('#ffd24d'),BX,15.8,BZ-1.2)}
+   // HOLOGRAPHIC CHAMPIONSHIP TROPHY · vibrant futuristic gold, spinning slowly
+   {const TX=X-66,TZ=Z-D/2-44,tg=new nt();tg.position.set(TX,6,TZ);g.add(tg);Q.trophy=tg;
+    const gold=new $t({color:'#ffcc33',emissive:'#ffb000',emissiveIntensity:.9,metalness:1,roughness:.18,transparent:true,opacity:.86});
+    const wire=new Fe({color:'#fff2a0',wireframe:true,transparent:true,opacity:.35,blending:jt,toneMapped:false,depthWrite:false});
+    const prof=[[0,0],[8,0],[8,2],[6,2.6],[6,5],[4.4,5.6],[3,7],[2.2,10],[1.8,14],[2.4,17],[5.4,19],[8.6,23],[10.4,28],[10.8,31],[9.6,31.6],[0,31.6]].map(([x,y])=>new ae(x,y));
+    const lg=new Or(prof,40);const cup=new Y(lg,gold);tg.add(cup);const cw=new Y(lg,wire);cw.scale.setScalar(1.015);tg.add(cw);
+    for(const s of[-1,1]){const hd=new Y(new Qt(5.2,.8,10,24,Math.PI),gold);hd.position.set(s*10,24,0);hd.rotation.z=s>0?-Math.PI/2:Math.PI/2;tg.add(hd)}
+    const ball=new Y(new kn(6.4,28,20),gold);ball.position.y=39;tg.add(ball);
+    for(let i=0;i<4;i++){const sm=new Y(new Qt(6.5,.18,6,40),GL('#8a5a00'));sm.position.y=39;sm.rotation.y=i*Math.PI/4;tg.add(sm)}{const eq=new Y(new Qt(6.5,.18,6,40),GL('#8a5a00'));eq.position.y=39;eq.rotation.x=Math.PI/2;tg.add(eq)}
+    const glow=Ci('#ffcf3a',130,.55);glow.position.set(TX,44,TZ);g.add(glow);Q.trGlow=glow;
+    const pad=A(new st(19,21,2,40),SM('#22262c',{metalness:.7}),TX,1,TZ);const rng=A(new Qt(19.6,.6,8,60),GL('#ffd24d'),TX,2.2,TZ);rng.rotation.x=Math.PI/2;
+    const beam=A(new st(18,20,84,32,1,true),new Fe({color:'#ffd24d',transparent:true,opacity:.07,blending:jt,depthWrite:false,side:Bt,toneMapped:false}),TX,44,TZ);Q.trBeam=beam;
+    tg.scale.setScalar(1.8);col(TX-16,TZ-16,TX+16,TZ+16);
+    V4.label('🏆 2019 CHAMPIONS · HOLOGRAPHIC MONUMENT',TX,92,TZ,{bg:'#ffd24d'});
+    Ji.push(n=>{const t=n*.001;tg.rotation.y=t*.35;tg.position.y=6+Math.sin(t*.8)*1.2;cup.material.emissiveIntensity=.8+.25*Math.sin(t*2.2);beam.material.opacity=.06+.03*Math.sin(t*3)})}
+   V4.label('🏀 SHERIDAN MALL · JANE & WILSON',X+30,24,Z-D/2,{bg:'#ff3b5c'});lm(X,Z,'🏆','SHERIDAN MALL','Sheridan Mall · Jane & Wilson · 2019 champions mural + holographic trophy monument');
+   const B_=V4.rides&&V4.rides.barrie;if(B_){B_.zones=[{test:p=>Math.hypot(p.x-(X-40),p.z-(Z-40))<190&&p.z>-700,cap:'<b>2019 CHAMPIONS MONUMENT</b>Sheridan Mall · Jane & Wilson · a holographic trophy for Toronto\'s first NBA title',focus:()=>new C(X-58,30,Z-D/2-36),dist:30,up:8,fov:58,lookMix:.55}].concat(B_.zones||[])}
+  }catch(e){console.warn('[V5q] sheridan',e)}
+  // ---------- 2019 CHAMPIONS BILLBOARDS along the Tourist Loop landmark route (original art) ----------
+  try{const mk=(kind)=>{const cv=document.createElement('canvas');cv.width=512;cv.height=256;const c=cv.getContext('2d');const gr=c.createLinearGradient(0,0,512,256);gr.addColorStop(0,kind%2?'#b0102a':'#140c22');gr.addColorStop(1,kind%2?'#2a0610':'#4a1a6a');c.fillStyle=gr;c.fillRect(0,0,512,256);
+     for(let i=0;i<90;i++){c.fillStyle=['#ffd24d','#ffffff'][i%2];c.fillRect(Math.random()*512,Math.random()*256,3,6)}
+     // anonymous player silhouette rising for a dunk (no real likeness, no numbers or logos)
+     c.fillStyle='#0a0a0f';c.save();c.translate(130,150);c.rotate(-.18);c.beginPath();c.arc(0,-78,14,0,7);c.fill();c.fillRect(-14,-62,28,58);c.save();c.rotate(-.5);c.fillRect(6,-118,9,62);c.restore();c.save();c.rotate(.6);c.fillRect(-18,-58,8,48);c.restore();c.save();c.rotate(.35);c.fillRect(-12,-6,10,60);c.restore();c.save();c.rotate(-.5);c.fillRect(2,-4,10,56);c.restore();c.restore();
+     c.fillStyle='#ff7a1a';c.beginPath();c.arc(96,22,13,0,7);c.fill();c.strokeStyle='#ffffff';c.lineWidth=4;c.strokeRect(40,4,70,6);
+     c.textAlign='center';const L=[['2019','CHAMPIONS'],['THE RUN','2019 · TORONTO'],['PARADE DAY','2 MILLION STRONG'],['THE 6IX','FIRST NBA TITLE'],['THE SHOT','GAME 7 · 2019'],['CHAMPIONS','OF THE NORTH']][kind%6];
+     c.shadowColor='#ffcf3a';c.shadowBlur=14;c.fillStyle='#ffd24d';c.font='900 64px system-ui,Arial';c.fillText(L[0],350,112);c.shadowBlur=0;c.fillStyle='#ffffff';c.font='800 30px system-ui,Arial';c.fillText(L[1],350,160);
+     c.fillStyle='#ff3b5c';c.fillRect(220,182,260,5);const t=new Do(cv);t.colorSpace=Cn;return t};
+   const spots=[[-640,606,Math.PI,0],[-742,610,Math.PI,1],[-840,520,Math.PI/2,2],[-760,424,0,3],[-672,392,-Math.PI/2,4],[-830,248,0,5],[-1000,322,Math.PI/2,0]];
+   spots.forEach(([x,z,ry,k])=>{clear(x-10,x+10,z-10,z+10);const bg=new nt();bg.position.set(x,0,z);bg.rotation.y=ry;g.add(bg);const P=(geo,m,px,py,pz)=>{const o=new Y(geo,m);o.position.set(px,py,pz);bg.add(o);return o};
+    P(new st(1.2,1.6,40,10),SM('#3a3f46',{metalness:.7}),0,20,0);P(new Je(34,17.5,1.2),SM('#14161a',{metalness:.6}),0,48,-.4);P(new Yt(32,16),new Fe({map:mk(k),toneMapped:false}),0,48,.3);P(new Je(34,.35,.35),GL('#ffd24d'),0,56.9,.4);P(new Je(34,.35,.35),GL('#ffd24d'),0,39.1,.4);col(x-2,z-2,x+2,z+2)});
+  }catch(e){console.warn('[V5q] billboards',e)}
+  // ---------- CUBE HOUSE VILLAGE (tilted cube homes on concrete stems · a small community near Union Port) ----------
+  try{const sid=tex(128,128,(c,w,h)=>{c.fillStyle='#2f6f66';c.fillRect(0,0,w,h);c.fillStyle='#285e57';for(let y=0;y<h;y+=6)c.fillRect(0,y,w,2);c.fillStyle='#eef6f4';const d=(x,y)=>{c.beginPath();c.moveTo(x,y-11);c.lineTo(x+11,y);c.lineTo(x,y+11);c.lineTo(x-11,y);c.closePath();c.fill()};d(16,16);d(w-16,16);d(16,h-16);d(w-16,h-16);c.fillStyle='#9fd8ff';[[16,16],[w-16,16],[16,h-16],[w-16,h-16]].forEach(([x,y])=>{c.beginPath();c.moveTo(x,y-6);c.lineTo(x+6,y);c.lineTo(x,y+6);c.lineTo(x-6,y);c.closePath();c.fill()})});
+   const cubeM=new $t({map:sid,roughness:.6,emissive:'#0a2a26',emissiveIntensity:.3}),conc=new $t({map:tex(64,64,(c,w,h)=>{c.fillStyle='#d9d6cf';c.fillRect(0,0,w,h);for(let i=0;i<10;i++){c.fillStyle=['#5a6ad8','#2a2a2a','#d84a8a','#3ab87a'][i%4];c.globalAlpha=.5;c.fillRect(Math.random()*w,40+Math.random()*20,10+Math.random()*16,3+Math.random()*5)}c.globalAlpha=1}),roughness:.95});
+   const home=(x,z,ry,n)=>{const hg=new nt();hg.position.set(x,0,z);hg.rotation.y=ry;g.add(hg);const s=new Y(new Je(6,10,5),conc);s.position.y=5;hg.add(s);const st_=new Y(new Je(2.4,6,2.4),SM('#6a4a32'));st_.position.set(3.4,3,3);hg.add(st_);
+    for(let i=0;i<n;i++){const cu=new Y(new Je(8.5,8.5,8.5),cubeM);cu.position.set((i-(n-1)/2)*8.2,15.5+(i%2)*1.2,(i%2)*1.5);cu.rotation.set(Math.PI/4,0,Math.PI/5*(i%2?-1:1));hg.add(cu)}
+    const lt=Ci('#5FF7FF',10,.35);lt.position.set(x,9,z);g.add(lt);col(x-6,z-6,x+6,z+6)};
+   const VX_=-412,VZ_=540;clear(VX_-34,VX_+34,VZ_-26,VZ_+26);{const pl=A(new Yt(66,50),SM('#6f8f4a',{roughness:1}),VX_,.04,VZ_);pl.rotation.x=-Math.PI/2}
+   home(VX_-18,VZ_-12,.3,3);home(VX_+16,VZ_-10,-.4,2);home(VX_-14,VZ_+14,1.1,2);home(VX_+18,VZ_+15,.7,3);
+   for(let i=0;i<8;i++){const a=i*.8,r=24+(i%3)*3;A(new st(.25,.35,4,6),SM('#5a4a3a'),VX_+Math.cos(a)*r,2,VZ_+Math.sin(a)*r);A(new kn(2.2,8,6),SM('#3f7a34',{roughness:1}),VX_+Math.cos(a)*r,5,VZ_+Math.sin(a)*r)}
+   V4.label('🧊 CUBE HOUSE VILLAGE · NEAR UNION PORT',VX_,30,VZ_,{bg:'#5FF7FF'});lm(VX_,VZ_,'🧊','CUBE HOUSES','Cube House Village · tilted cube homes near Union Port');
+  }catch(e){console.warn('[V5q] cubes',e)}
   // ---------- TOURIST LOOP · LANDMARK ROUTE (Front → Bay → Queen → Yonge · Bloor past the ROM · Spadina swing past the AGO) ----------
   try{clear(-800,-690,574,594);clear(-824,-798,450,586);clear(-812,-700,438,460);clear(-712,-694,410,450);clear(-880,-740,262,288);clear(-986,-956,300,380);
    const R_=V4.rides&&V4.rides.tourist;if(R_){const near=(x,z,r)=>p=>Math.hypot(p.x-x,p.z-z)<r&&p.y>20&&p.y<90;
