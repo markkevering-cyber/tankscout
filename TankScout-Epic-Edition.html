@@ -5359,6 +5359,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   for(const x of[-18,0,18]){const p=new Y(new Je(.9,8,.9),L5('#aebbc2'));p.position.set(x,4,0);g.add(p);const pump=new Y(new Je(2.6,4.6,2),L5('#e7edf0'));pump.position.set(x,2.3,-7);g.add(pump);const sc=new Y(new Je(1.8,.8,.1),B5('#8EE02A'));sc.position.set(x,3.4,-5.9);g.add(sc)}
   const shop=new Y(new Je(22,6,10),new $t({color:'#16212a',emissive:'#0c3a2a',emissiveIntensity:.6}));shop.position.set(0,3,-17);g.add(shop);
   neonStation(g);mn(n.x-24,n.z-22,n.x+24,n.z-12);return makeSign(n,parent)}
+ window.__tsMakeStation=makeStationFull;
  // lake-city downtowns: a real snappable station beside each district's fuel stop
  try{const lakeCities={Hamilton:[139.9,159.9,152.9],'Niagara Falls':[141.9,161.9,154.9],Buffalo:[118.9,129.9,134.9],Rochester:[119.9,131.9,136.9],Oswego:[121.9,133.9,138.9],Kingston:[143.9,163.9,156.9],Montreal:[151.9,171.9,163.9],Oshawa:[140.9,160.9,153.9],Cobourg:[142.9,162.9,155.9]};
   routes.forEach(r=>{const pr=lakeCities[r.city];if(!pr||!r._station)return;const n={id:'G-LK-'+r.city.replace(/\W/g,'').toUpperCase(),name:'TANKSCOUT '+r.city.toUpperCase(),where:r.city+' downtown · '+(r.city==='Buffalo'||r.city==='Rochester'||r.city==='Oswego'||r.city==='Niagara Falls'?'USA side':'Ontario/Québec'),x:r._sx-34,z:r._sz-30,p:pr};makeSign(n)});
@@ -5384,9 +5385,17 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   const gr=new Y(new Yt(2600,2600),L5(D.ground));gr.rotation.x=-Math.PI/2;at5(g,gr,X,-.06,Z);
   for(const k of[-240,-80,80,240]){V4.addRoad(D.name+' AVE '+k,X+k,Z-HALF,X+k,Z+HALF,16);V4.addRoad(D.name+' ST '+k,X-HALF,Z+k,X+HALF,Z+k,16)}
   const SPOTS=[[160,-160],[-160,160],[160,160],[-160,-160],[300,0],[-300,0],[0,300],[0,-300],[300,-300],[-300,300]];
-  const skip=new Set(['0,0',...SPOTS.map(q=>q.join(',')),...(D.skipBlocks||[])]),B=[];
+  const PARKS={ny:'CENTRAL PARK',lon:'HYDE PARK',par:'BOIS DE BOULOGNE',kas:'SHALIMAR BAGH',jam:'EMANCIPATION PARK',bra:'ATERRO DO FLAMENGO'},PK5=PARKS[D.key];
+  const skip=new Set(['0,0',...SPOTS.map(q=>q.join(',')),...(D.skipBlocks||[]),...(PK5?['-160,0']:[])]),B=[];
   for(const bx of[-300,-160,0,160,300])for(const bz of[-300,-160,0,160,300]){if(skip.has(bx+','+bz))continue;if(D.skipFn&&D.skipFn(bx,bz))continue;const n=2+Math.floor(r5()*3);for(let i=0;i<n;i++){const w=14+r5()*24,d=14+r5()*24,x=X+bx+(r5()-.5)*(60-w),z=Z+bz+(r5()-.5)*(60-d);if(B.some(b=>Math.abs(b.x-x)<(b.w+w)/2+3&&Math.abs(b.z-z)<(b.d+d)/2+3))continue;const core=Math.abs(bx)<200&&Math.abs(bz)<200;B.push({x,z,w,d,h:D.h[0]+(D.h[1]-D.h[0])*Math.pow(r5(),core?1.2:2.2),col:D.pal[Math.floor(r5()*D.pal.length)]});mn(x-w/2,z-d/2,x+w/2,z+d/2)}}
   V4.towerBatch(B);
+  // city park with an off-road grass area: rolling hills, dirt track, jump ramps
+  if(PK5)try{const PX=X-160,PZ=Z;const gr=new Y(new Yt(144,144),L5('#5f9e3a'));gr.rotation.x=-Math.PI/2;at5(g,gr,PX,.05,PZ);
+   const tr=new Y(new Qt(46,3.2,4,48),L5('#8a6a42'));tr.rotation.x=Math.PI/2;tr.scale.z=.05;at5(g,tr,PX,.09,PZ);
+   for(let i=0;i<18;i++){const a=i/18*Math.PI*2,R=62+(i%3)*2.5,x=PX+Math.cos(a)*R,z=PZ+Math.sin(a)*R;const tk=new Y(new st(.5,.7,5,6),L5('#5a3e28'));at5(g,tk,x,2.5,z);const cr=new Y(new kn(3.6+(i%2),8,6),L5(['#3f8a34','#2f7a2a','#4f9a3a'][i%3]));at5(g,cr,x,6.4,z)}
+   const parkJ=()=>{const M_=window.__tsM;if(!M_||!M_.addHill||!M_.addRamp)return setTimeout(parkJ,500);M_.addHill(PX-22,PZ-20,14,4.2);M_.addHill(PX+24,PZ+18,12,3.4);M_.addHill(PX+20,PZ-26,10,2.8);M_.addRamp(PX,PZ+46,1,0);M_.addRamp(PX,PZ-46,-1,0)};parkJ();
+   const lb=Dt('🌳 '+PK5+' · OFF-ROAD PARK',{size:30,color:'#061006',bg:'#8EE02A',w:640,h:64,scale:26});lb.position.set(PX,24,PZ);g.add(lb);
+  }catch(err){console.warn('[V5] park',err)}
   const sx=bx=>bx>0?bx-(bx>200?28:48):bx<0?bx+(bx<-200?28:48):40,names=STREETS[D.key]||[];
   D.signs=SPOTS.map(([bx,bz],i)=>{const nm=i<2?D.st[i][0]:'TANKSCOUT '+(names[i]||('STATION '+(i+1))).toUpperCase(),wh=i<2?D.st[i][1]:(names[i]||'Downtown'),base=D.st[i%2][2],pr=base.map(v=>+(v+(r5()-.5)*12).toFixed(1));return makeStationFull({id:'G-'+D.key+'-'+(i+1),name:nm,where:wh+' · '+D.name,x:X+sx(bx),z:Z+bz,p:pr},g)});
   // portal gate in the centre block
@@ -6546,7 +6555,7 @@ body.ts-hscan #scan{opacity:0!important;pointer-events:none!important}
   const hillMat=new $t({color:'#ffffff',vertexColors:true,roughness:.95,metalness:0});
   function addHill(x,z,r,h){const g=new Yt(r*2,r*2,22,22);g.rotateX(-Math.PI/2);const P=g.attributes.position,cols=[];const c1=new Ue('#2f6b1f'),c2=new Ue('#5f9e35'),cc=new Ue;
    for(let i=0;i<P.count;i++){const vx=P.getX(i),vz=P.getZ(i),d=Math.hypot(vx,vz);let y=0;if(d<r){const c=Math.cos(d/r*Math.PI/2);y=h*c*c}P.setY(i,y-.02);cc.copy(c1).lerp(c2,Math.min(1,y/h*.8+Math.random()*.25));cols.push(cc.r,cc.g,cc.b)}
-   g.setAttribute('color',new Ze(cols,3));g.computeVertexNormals();const m=new Y(g,hillMat);m.position.set(x,.02,z);Ee.add(m);HILLS.push({x,z,r,h,m})}
+   g.setAttribute('color',new Ze(cols,3));g.computeVertexNormals();const m=new Y(g,hillMat);m.position.set(x,.02,z);Ee.add(m);HILLS.push({x,z,r,h,m})}M5.addHill=addHill;
   try{const centres=Object.values(se).concat(Hp.map(r=>({x:r.x,z:r.z})));let seed=23;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
    const clear=(x,z,r)=>z<ln-r-12&&Du(x,z).d>r+3&&openAt(x,z,r)&&!RAMPS.some(q=>Math.hypot(q.x-x,q.z-z)<r+16)&&!HILLS.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+r+8);
    for(const c of centres){let hills=0,ramps=0;for(let tries=0;tries<70&&(hills<2||ramps<1);tries++){const a=rnd()*Math.PI*2,d=60+rnd()*330,x=c.x+Math.cos(a)*d,z=c.z+Math.sin(a)*d;
@@ -7630,12 +7639,16 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   const mats=[new Fe({color:'#5FF7FF',toneMapped:false}),new Fe({color:'#8EE02A',toneMapped:false}),new Fe({color:'#d8fbff',toneMapped:false})];
   const extra=[[20558,4880,1,0,84,14]];// Jammu HQ approach road
   const build=()=>{meshes.forEach(m=>{Ee.remove(m);m.dispose&&m.dispose()});meshes=[];
-   const R=cn.map(r=>[r.ax,r.az,r.dx,r.dz,r.len,r.w||16]).concat(extra);let nb=0;R.forEach(r=>nb+=Math.max(2,Math.floor(r[4]/30))*2);
-   const box=new Je(1,.14,.5),A1=new qt(box,mats[0],R.length),A2=new qt(box,mats[1],R.length),B=new qt(new Je(.5,1.3,.5),mats[2],nb),M=new dt(),q=new fn(),up=new C(0,1,0);let k=0;
-   R.forEach(([ax,az,dx,dz,len,w],i)=>{const nx=-dz,nz=dx,ang=-Math.atan2(dz,dx),cx=ax+dx*len/2,cz=az+dz*len/2,o=w/2+.7;q.setFromAxisAngle(up,ang);
-    M.compose(new C(cx+nx*o,.16,cz+nz*o),q,new C(len,1,1));A1.setMatrixAt(i,M);M.compose(new C(cx-nx*o,.16,cz-nz*o),q,new C(len,1,1));A2.setMatrixAt(i,M);
-    const n=Math.max(2,Math.floor(len/30)),ob=w/2+1.6;for(let j=0;j<n;j++){const t=(j+.5)/n*len;for(const s of[-1,1]){M.compose(new C(ax+dx*t+nx*ob*s,.65,az+dz*t+nz*ob*s),q,new C(1,1,1));B.setMatrixAt(k++,M)}}});
-   [A1,A2,B].forEach(m=>{m.frustumCulled=false;m.name='TS_ROAD_LIGHTS';Ee.add(m);meshes.push(m)});P5.roadLights=R.length;seen=cn.length};
+   const all=cn.map(r=>[r.ax,r.az,r.dx,r.dz,r.len,r.w||16]).concat(extra),cells=new Map(),CS=700;
+   // split long roads into ~240-unit pieces so each piece lands in one culling cell
+   for(const[ax,az,dx,dz,len,w]of all){const k=Math.max(1,Math.ceil(len/240));for(let j=0;j<k;j++){const l=len/k,x=ax+dx*l*j,z=az+dz*l*j,key=Math.floor((x+dx*l/2)/CS)+','+Math.floor((z+dz*l/2)/CS);if(!cells.has(key))cells.set(key,[]);cells.get(key).push([x,z,dx,dz,l,w])}}
+   const box=new Je(1,.14,.5),bol=new Je(.5,1.3,.5),M=new dt(),q=new fn(),up=new C(0,1,0);let total=0;
+   for(const R of cells.values()){let nb=0;R.forEach(r=>nb+=Math.max(1,Math.floor(r[4]/55))*2);const A1=new qt(box,mats[0],R.length),A2=new qt(box,mats[1],R.length),B=new qt(bol,mats[2],nb);let k=0;
+    R.forEach(([ax,az,dx,dz,len,w],i)=>{const nx=-dz,nz=dx,ang=-Math.atan2(dz,dx),cx=ax+dx*len/2,cz=az+dz*len/2,o=w/2+.7;q.setFromAxisAngle(up,ang);
+     M.compose(new C(cx+nx*o,.16,cz+nz*o),q,new C(len,1,1));A1.setMatrixAt(i,M);M.compose(new C(cx-nx*o,.16,cz-nz*o),q,new C(len,1,1));A2.setMatrixAt(i,M);
+     const n=Math.max(1,Math.floor(len/55)),ob=w/2+1.6;for(let j=0;j<n;j++){const t=(j+.5)/n*len;for(const s of[-1,1]){M.compose(new C(ax+dx*t+nx*ob*s,.65,az+dz*t+nz*ob*s),q,new C(1,1,1));B.setMatrixAt(k++,M)}}});
+    [A1,A2,B].forEach(m=>{m.name='TS_ROAD_LIGHTS';try{m.computeBoundingSphere()}catch(_){m.frustumCulled=false}Ee.add(m);meshes.push(m)});total+=R.length}
+   P5.roadLights=all.length;seen=cn.length};
   Ji.push(()=>{if(++tick%45)return;if(document.getElementById('loading'))return;if(cn.length!==seen){try{build()}catch(e){console.warn('[V5p] road lights',e);seen=cn.length}}});
  })()}catch(err){console.warn('[V5p] road lights',err)}
 
@@ -7774,7 +7787,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    // 2051: floating hologram dome over the galleria
    {const hd=A(new kn(30,24,12,0,Math.PI*2,0,Math.PI/2),new Fe({color:'#5FF7FF',transparent:true,opacity:.1,wireframe:true,toneMapped:false,depthWrite:false}),X-10,H+2,Z,g51);hd.scale.set(2.2,.55,.8)}
    V4.label('🛍 YORKDALE · FUTURE MALL',X-30,40,Z-D/2-10,{bg:'#5FF7FF'});lm(X,Z,'🛍','YORKDALE','Futuristic Yorkdale · Dufferin & 401 · glass galleria, green roof, drone pad');
-   Ji.push(n=>{const t=n*.001;if(Q.ydRing){Q.ydRing.rotation.z=t*.6;Q.ydRing.position.y=H+9+Math.sin(t)*.8;Q.ydRing2.rotation.z=-t*.9}if(Q.ydBeacon)Q.ydBeacon.scale.setScalar(1+.25*Math.sin(t*3))});
+   Ji.push((n,d_)=>{const t=n;if(Q.ydRing){Q.ydRing.rotation.z=t*.6;Q.ydRing.position.y=H+9+Math.sin(t)*.8;Q.ydRing2.rotation.z=-t*.9}if(Q.ydBeacon)Q.ydBeacon.scale.setScalar(1+.25*Math.sin(t*3))});
    const B_=V4.rides&&V4.rides.barrie;if(B_){B_.zones=[{test:p=>Math.hypot(p.x-X,p.z-Z)<170&&p.z>-480,cap:'<b>YORKDALE · FUTURE MALL</b>Glass galleria · green roof · drone deliveries · on the 401',focus:()=>new C(X-20,10,Z),dist:24,up:9,fov:58,lookMix:.5}].concat(B_.zones||[])}
    Q.yd={x:X,z:Z};
    let toasted=0;Ji.push(()=>{const ride=V4.active&&V4.active.ride;if(!ride||toasted>performance.now())return;if(Math.hypot(He.position.x-X,He.position.z-Z)<260&&/401|tube/i.test(ride.name||'')){toasted=performance.now()+60000;try{wn('🛍 YORKDALE · Toronto\'s future mall · look south of the 401')}catch(_){}}})
@@ -7815,7 +7828,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const beam=A(new st(18,20,84,32,1,true),new Fe({color:'#ffd24d',transparent:true,opacity:.07,blending:jt,depthWrite:false,side:Bt,toneMapped:false}),TX,44,TZ);Q.trBeam=beam;
     tg.scale.setScalar(1.8);col(TX-16,TZ-16,TX+16,TZ+16);
     V4.label('🏆 2019 CHAMPIONS · HOLOGRAPHIC MONUMENT',TX,92,TZ,{bg:'#ffd24d'});
-    Ji.push(n=>{const t=n*.001;tg.rotation.y=t*.35;tg.position.y=6+Math.sin(t*.8)*1.2;cup.material.emissiveIntensity=.8+.25*Math.sin(t*2.2);beam.material.opacity=.06+.03*Math.sin(t*3)})}
+    Ji.push((n,d_)=>{const t=n;tg.rotation.y=t*.35;tg.position.y=6+Math.sin(t*.8)*1.2;cup.material.emissiveIntensity=.8+.25*Math.sin(t*2.2);beam.material.opacity=.06+.03*Math.sin(t*3)})}
    V4.label('🏀 SHERIDAN MALL · JANE & WILSON',X+30,24,Z-D/2,{bg:'#ff3b5c'});lm(X,Z,'🏆','SHERIDAN MALL','Sheridan Mall · Jane & Wilson · 2019 champions mural + holographic trophy monument');
    const B_=V4.rides&&V4.rides.barrie;if(B_){B_.zones=[{test:p=>Math.hypot(p.x-(X-40),p.z-(Z-40))<190&&p.z>-700,cap:'<b>2019 CHAMPIONS MONUMENT</b>Sheridan Mall · Jane & Wilson · a holographic trophy for Toronto\'s first NBA title',focus:()=>new C(X-58,30,Z-D/2-36),dist:30,up:8,fov:58,lookMix:.55}].concat(B_.zones||[])}
   }catch(e){console.warn('[V5q] sheridan',e)}
@@ -7843,6 +7856,165 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    for(let i=0;i<8;i++){const a=i*.8,r=24+(i%3)*3;A(new st(.25,.35,4,6),SM('#5a4a3a'),VX_+Math.cos(a)*r,2,VZ_+Math.sin(a)*r);A(new kn(2.2,8,6),SM('#3f7a34',{roughness:1}),VX_+Math.cos(a)*r,5,VZ_+Math.sin(a)*r)}
    V4.label('🧊 CUBE HOUSE VILLAGE · NEAR UNION PORT',VX_,30,VZ_,{bg:'#5FF7FF'});lm(VX_,VZ_,'🧊','CUBE HOUSES','Cube House Village · tilted cube homes near Union Port');
   }catch(e){console.warn('[V5q] cubes',e)}
+  // ---------- TORONTO PEARSON 2051 (YYZ) · runways, futuristic jets taking off & landing, eVTOL helipad, 4 corner gas stations ----------
+  try{const AX=-1920,AZ=-765;clear(-2440,-1400,-1090,-445);
+   // sweep trees and other small scenery instances off the airfield
+   setTimeout(()=>{try{const M=new dt(),P=new C(),Z0=new dt().makeScale(0,0,0);let n=0;Ee.traverse(o=>{if(!o.isInstancedMesh||o.name==='TS_ROAD_LIGHTS')return;let q=o;while(q){if(q===g)return;q=q.parent}if(o.count<20)return;let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);P.setFromMatrixPosition(M);if(P.x>-2440&&P.x<-1400&&P.z>-1090&&P.z<-445&&P.y<30){o.setMatrixAt(i,Z0);ch=true;n++}}if(ch)o.instanceMatrix.needsUpdate=true});console.log('[V5q] airfield cleared',n)}catch(e){console.warn('[V5q] airfield sweep',e)}},1500);
+   const fld=A(new Yt(1040,640),SM('#6fa84a',{roughness:1}),AX,.03,AZ);fld.rotation.x=-Math.PI/2;
+   const rwT=rep(tex(64,256,(c,w,h)=>{c.fillStyle='#2b2e33';c.fillRect(0,0,w,h);c.fillStyle='#f2f2f2';c.fillRect(30,10,4,60);c.fillRect(30,140,4,60);c.fillStyle='#c9cdd2';c.fillRect(2,0,2,h);c.fillRect(w-4,0,2,h)}),1,8);
+   const runway=(x0,x1,z,w)=>{const L=x1-x0,m=A(new Yt(w,L),new $t({map:rwT.clone(),roughness:.85}),(x0+x1)/2,.06,z);m.material.map.repeat.set(1,L/110);m.material.map.needsUpdate=true;m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2;
+    for(const e of[x0+4,x1-4])for(let k=-5;k<=5;k++)A(new Je(5,.08,1.4),SM('#f2f2f2'),e+(e<x1-10?6:-6),.09,z+k*2.6);
+    const n=Math.floor(L/30),ed=[];for(let i=0;i<=n;i++)for(const s of[-1,1])ed.push([x0+i*L/n,z+s*(w/2+1)]);const im=new qt(new kn(.55,8,6),new Fe({color:'#ffe9a8',toneMapped:false}),ed.length),M=new dt();ed.forEach(([x,zz],i)=>{M.makeTranslation(x,.5,zz);im.setMatrixAt(i,M)});g.add(im);
+    for(let i=0;i<10;i++)A(new Je(1,.6,1),GL('#8EE02A'),x0-60+i*6,.5,z)};
+   runway(-2330,-1480,-900,34);runway(-2340,-1720,-560,30);
+   {const tx=A(new Yt(20,320),SM('#34373c',{roughness:.9}),-1600,.05,-730);tx.rotation.x=-Math.PI/2;const tx2=A(new Yt(20,320),SM('#34373c',{roughness:.9}),-2250,.05,-730);tx2.rotation.x=-Math.PI/2}
+   // terminal: long glass hall under a sweeping wave roof
+   {const TX=-1925,TZ=-730,W=250,D=56;const gl=new $t({color:'#cfeeff',transparent:true,opacity:.55,metalness:.6,roughness:.05,emissive:'#ffd89a',emissiveIntensity:.35});
+    A(new Je(W,14,D),gl,TX,7,TZ);A(new Je(W,1,D),SM('#d8dde2',{metalness:.6}),TX,.5,TZ);
+    const rf=A(new st(D*.72,D*.72,W+12,40,1,true,0,Math.PI),new $t({color:'#eef3f7',metalness:.7,roughness:.25,side:Bt}),TX,14,TZ);rf.rotation.z=Math.PI/2;rf.scale.set(.22,1,1);rf.material.emissive=new Ue('#9adfff');rf.material.emissiveIntensity=.15;
+    for(let i=-5;i<=5;i++)A(new Je(.6,.6,D+18),GL('#5FF7FF'),TX+i*22,14.4,TZ);
+    col(TX-W/2,TZ-D/2,TX+W/2,TZ+D/2);
+    // jet bridges + parked jets on both aprons
+    Q.jets=[];for(const s of[-1,1])for(let i=0;i<3;i++){const x=TX-80+i*80;A(new Je(4,4,22),SM('#c9d2da',{metalness:.5}),x,6,TZ+s*(D/2+11));}
+    const sign=V4.label('✈ TORONTO PEARSON 2051 · YYZ',TX,46,TZ,{bg:'#5FF7FF'});
+    {const cv=document.createElement('canvas');cv.width=1024;cv.height=160;const c=cv.getContext('2d');c.fillStyle='#ffffff';c.shadowColor='#5FF7FF';c.shadowBlur=22;c.font='800 96px system-ui,Arial';c.textAlign='center';c.fillText('TORONTO PEARSON',512,112);const t=new Do(cv);t.colorSpace=Cn;
+     for(const s of[-1,1]){const p=A(new Yt(90,14),new Fe({map:t,transparent:true,toneMapped:false,depthWrite:false}),TX,24,TZ+s*(D/2+.5));p.rotation.y=s>0?0:Math.PI}}}
+   // control tower
+   {const KX=-1690,KZ=-740;A(new st(3.4,5,78,16),SM('#e6eaee',{metalness:.4}),KX,39,KZ);const cab=A(new st(10,7,8,20),new $t({color:'#9fe0ff',transparent:true,opacity:.7,metalness:.6,roughness:.05,emissive:'#3a9ad8',emissiveIntensity:.5}),KX,82,KZ);A(new st(11,11,1.2,20),SM('#2a2f36'),KX,86.6,KZ);A(new st(.3,.3,14,6),SM('#aaa'),KX,94,KZ);const bl=Ci('#ff2a3a',14,.9);bl.position.set(KX,101,KZ);g.add(bl);Q.yyzBeacon=bl;col(KX-6,KZ-6,KX+6,KZ+6)}
+   // helipad + hovering eVTOL air taxi
+   {const HX=-1610,HZ=-675;const hc=document.createElement('canvas');hc.width=hc.height=256;const c=hc.getContext('2d');c.fillStyle='#2a2e34';c.beginPath();c.arc(128,128,126,0,7);c.fill();c.strokeStyle='#ffd24d';c.lineWidth=10;c.beginPath();c.arc(128,128,110,0,7);c.stroke();c.fillStyle='#ffffff';c.font='900 150px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('H',128,136);const ht=new Do(hc);ht.colorSpace=Cn;
+    const pd=A(new st(16,16,.6,40),new $t({map:ht,roughness:.8}),HX,.3,HZ);const ring=A(new Qt(16.5,.4,6,48),GL('#5FF7FF'),HX,.7,HZ);ring.rotation.x=Math.PI/2;
+    const ev=new nt();ev.position.set(HX,2,HZ);g.add(ev);const body=new Y(new kn(3,16,12),new $t({color:'#f4f6f8',metalness:.5,roughness:.25}));body.scale.set(1.6,.8,1);ev.add(body);const cp=new Y(new kn(2.2,14,10),new $t({color:'#2a6a9a',metalness:.6,roughness:.05}));cp.position.set(2.2,.6,0);cp.scale.set(1,.7,.9);ev.add(cp);
+    Q.evR=[];for(const[x,z]of[[4,4],[4,-4],[-4,4],[-4,-4]]){const arm=new Y(new Je(Math.hypot(x,z),.3,.3),SM('#888'));arm.position.set(x/2,.6,z/2);arm.rotation.y=-Math.atan2(z,x);ev.add(arm);const rr_=new Y(new Qt(2.2,.15,6,24),GL('#5FF7FF'));rr_.position.set(x,.9,z);rr_.rotation.x=Math.PI/2;ev.add(rr_);const bl=new Y(new Je(4,.08,.4),SM('#333'));bl.position.set(x,.95,z);ev.add(bl);Q.evR.push(bl)}
+    ev.scale.setScalar(1.4);Q.ev=ev;V4.label('🚁 HELIPAD · AIR TAXI',HX,22,HZ,{bg:'#ffd24d'})}
+   // futuristic jet builder (nose points +x)
+   const jet=(livery)=>{const j=new nt();const white=new $t({color:'#f3f6f9',metalness:.5,roughness:.3}),lv=new $t({color:livery,metalness:.4,roughness:.3,emissive:livery,emissiveIntensity:.25});
+    const f=new Y(new st(2.6,2.6,34,18),white);f.rotation.z=Math.PI/2;j.add(f);const n=new Y(new kn(2.6,18,12),white);n.scale.set(2.4,1,1);n.position.x=17;j.add(n);const tl=new Y(new yi(2.6,10,18),white);tl.rotation.z=Math.PI/2;tl.position.x=-22;j.add(tl);
+    for(const s of[-1,1]){const w=new Y(new Je(9,.5,22),white);w.position.set(-1,-.9,s*11.5);w.rotation.y=s*.5*-1*-1*(s>0?-1:1)*-1;w.rotation.y=s>0?-.5:.5;j.add(w);const tip=new Y(new Je(1.6,3,.4),lv);tip.position.set(-6.5,.6,s*22);j.add(tip);
+     const en=new Y(new st(1.3,1.3,7,14),SM('#c9d2da',{metalness:.7}));en.rotation.z=Math.PI/2;en.position.set(2,-2.6,s*8.5);j.add(en);const eg=new Y(new st(1.05,1.05,.3,14),GL('#5FF7FF'));eg.rotation.z=Math.PI/2;eg.position.set(-1.6,-2.6,s*8.5);j.add(eg);
+     const hs=new Y(new Je(4,.35,7),white);hs.position.set(-21,1,s*4.6);j.add(hs);const win=new Y(new Je(26,.55,.06),GL('#bff6ff'));win.position.set(1,1.1,s*2.62);j.add(win);const st_=new Y(new Je(30,.7,.06),lv);st_.position.set(0,-.4,s*2.63);j.add(st_)}
+    const fin=new Y(new Je(7,9,.5),lv);fin.position.set(-19,5.5,0);fin.rotation.z=-.35;j.add(fin);const nav=Ci('#ff2a3a',6,.8);nav.position.set(-20,10,0);j.add(nav);j.userData.nav=nav;j.scale.setScalar(1.55);return j};
+   const parked=[];for(const s of[-1,1])for(let i=0;i<3;i++){const jj=jet(['#ff3b5c','#5FF7FF','#8EE02A','#ffd24d','#b56bff','#ff8a2a'][i+(s>0?3:0)]);jj.position.set(-2005+i*80,6.2,-730+s*(28+44));jj.rotation.y=s>0?Math.PI/2:-Math.PI/2;g.add(jj);parked.push(jj)}
+   // animated departures (runway A, eastbound, climbing over the Barrie Line) and arrivals (runway B, from the west)
+   const dep=jet('#ff3b5c'),arr=jet('#5FF7FF');g.add(dep);g.add(arr);Q.dep=dep;Q.arr=arr;
+   const DP={t:0},AR={t:22};Q.DP=DP;Q.AR=AR;let last=0;
+   Ji.push((n,d_)=>{const now=n,dt=Math.min(.1,d_||.016);last=now;
+    // departure: hold 4s · roll 14s · climb 18s · reset at 46s
+    DP.t=(DP.t+dt)%46;{const t=DP.t;let x=-2300,y=6.2,p=0,vis=true;if(t>4&&t<=18){const k=t-4;x=-2300+2.45*k*k}else if(t>18){const k=t-18;x=-2300+2.45*196+68*k+1.2*k*k;y=6.2+Math.max(0,(x+1820))*.24;p=Math.min(.24,k*.08)}if(y>620)vis=false;dep.visible=vis;dep.position.set(x,y,-900);dep.rotation.z=p}
+    // arrival: approach 16s from the west, flare & roll out 14s, hold 4s · reset at 40s
+    AR.t=(AR.t+dt)%40;{const t=AR.t;let x,y,p=0;if(t<16){x=-3500+78*t;y=6.2+Math.max(0,(-2250-x))*.21;p=-.05}else if(t<30){const k=t-16;x=-2252+72*k-2.3*k*k;y=6.2;p=k<1.2?.04:0}else{x=-2252+72*14-2.3*196;y=6.2}arr.position.set(x,y,-560);arr.rotation.z=p;arr.visible=true}
+    const bl=Math.sin(now*6)>.4?.9:.1;dep.userData.nav.material.opacity=bl;arr.userData.nav.material.opacity=1-bl;if(Q.yyzBeacon)Q.yyzBeacon.material.opacity=.4+.5*Math.abs(Math.sin(now*2));
+    if(Q.ev){const c=(now%30)/30;const h=c<.15?c/.15*55:c<.6?55+Math.sin(now*1.3)*2:c<.75?55*(1-(c-.6)/.15):0;Q.ev.position.y=2+h;Q.ev.rotation.y=now*.15;Q.evR.forEach((b,i)=>b.rotation.y=now*(30+i))}});
+   // 4 corner gas stations (snappable, like the real airport-side stations)
+   const MS=window.__tsMakeStation;if(MS){[['PEARSON NW FUEL','Airport Rd & Derry Rd',-2400,-1040,[146.9,166.9,158.9]],['PEARSON NE FUEL','Airport Rd & Hwy 427',-1440,-1040,[145.9,165.9,157.9]],['PEARSON SW FUEL','Dixie Rd & Eglinton',-2400,-490,[147.9,167.9,159.9]],['PEARSON SE FUEL','Hwy 427 & Dixon Rd',-1440,-490,[144.9,164.9,156.9]]].forEach(([nm,wh,x,z,p],i)=>{try{MS({id:'G-YYZ-'+(i+1),name:nm,where:wh+' · Toronto Pearson',x,z,p},g)}catch(e){console.warn('[V5q] yyz station',e)}})}else console.warn('[V5q] no station builder');
+   // perimeter airport road ring (gets the road light strips automatically)
+   try{const addRoad=V4.addRoad;addRoad('AIRPORT RD N',-2450,-1085,-1395,-1085,16);addRoad('AIRPORT RD S',-2450,-452,-1395,-452,16);addRoad('AIRPORT RD W',-2450,-1085,-2450,-452,16);addRoad('AIRPORT RD E',-1395,-1085,-1395,-452,16)}catch(e){console.warn('[V5q] yyz roads',e)}
+   lm(AX,AZ,'✈','PEARSON','Toronto Pearson 2051 · YYZ · runways, jets, helipad, UP Express, 4 corner gas stations');
+   const B_=V4.rides&&V4.rides.barrie;if(B_){B_.zones=[{test:p=>p.x<-1250&&p.z<-500&&p.z>-1160,cap:'<b>TORONTO PEARSON 2051 · YYZ</b>Jets taking off over the Barrie Line · helipad · UP Express',focus:()=>new C(-1925,20,-730),dist:30,up:9,fov:58,lookMix:.45}].concat(B_.zones||[])}
+  }catch(e){console.warn('[V5q] pearson',e)}
+  // ---------- UP EXPRESS · UNION ⇄ PEARSON (own elevated glass guideway) ----------
+  try{const OUT=[[-540,86,612],[-640,88,626],[-760,90,634],[-880,90,632],[-1000,88,640],[-1100,86,630],[-1180,82,590],[-1260,78,520],[-1350,74,420],[-1440,70,280],[-1500,68,120],[-1530,66,-60],[-1550,64,-240],[-1580,62,-400],[-1620,56,-520],[-1680,48,-620],[-1740,42,-690],[-1790,40,-706]];
+   const RET=[];for(let i=OUT.length-1;i>=0;i--){const a=OUT[Math.max(0,i-1)],b=OUT[Math.min(OUT.length-1,i+1)];let dx=b[0]-a[0],dz=b[2]-a[2];const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;RET.push([OUT[i][0]+dz*26,OUT[i][1],OUT[i][2]-dx*26])}
+   const pts=OUT.concat(RET);for(const p of pts)clear(p[0]-13,p[0]+13,p[2]-13,p[2]+13);
+   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/18);for(let k=1;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[2]+(b[2]-a[2])*k/n;clear(x-12,x+12,z-12,z+12)}}
+   const ride=V4.buildRide({id:'upx',name:'UP EXPRESS · UNION ⇄ PEARSON',short:'UP EXPRESS',r:7,speed:130,led:'#2fd1a0',led2:'#ffffff',glass:'#c8fff0',pts,
+    stops:[{name:'UP EXPRESS · UNION STATION',at:[-540,86,612],ring:[-560,598],exit:[-580,598,-Math.PI/2]},{name:'UP EXPRESS · TORONTO PEARSON',at:[-1790,40,-706],ring:[-1770,-672],exit:[-1770,-650,0]}],
+    zones:[{test:p=>p.z<-450,cap:'<b>TORONTO PEARSON 2051</b>Runways · jets climbing out · helipad air taxis',focus:()=>new C(-1925,20,-730),dist:28,up:8,fov:58,lookMix:.45},{test:p=>p.z>550,cap:'<b>UP EXPRESS · UNION STATION</b>Downtown to the airport in minutes',fov:62},{test:()=>true,cap:'<b>UP EXPRESS</b>Union ⇄ Pearson on its own elevated guideway',fov:62}]});
+   Q.upx=ride;lm(-560,598,'🚆','UP EXPRESS','UP Express · Union ⇄ Pearson');
+  }catch(e){console.warn('[V5q] upx',e)}
+  // ---------- EMERGENCY RESPONDERS · police, fire & ambulance flying roadsters, sirens on, over the roads and on top of the tube expressway ----------
+  try{const KIND=[{k:'police',ico:'🚓',name:'POLICE',body:'#0f1824',stripe:'#ffffff',l:['#ff2a3a','#2a6aff'],bg:'#1a3a9a'},{k:'fire',ico:'🚒',name:'FIRE RESCUE',body:'#c8161e',stripe:'#ffd24d',l:['#ff2a3a','#ffffff'],bg:'#c8161e'},{k:'ems',ico:'🚑',name:'PARAMEDICS',body:'#f4f6f8',stripe:'#ff2a3a',l:['#ff2a3a','#ffffff'],bg:'#d82a3a'}];
+   const mk=K=>{const r=new nt();const bm=new $t({color:K.body,metalness:.6,roughness:.3});const b=new Y(new Je(5.4,1.1,2.5),bm);b.position.y=.9;r.add(b);const nose=new Y(new Je(1.8,.7,2.3),bm);nose.position.set(3.2,.75,0);nose.rotation.z=-.25;r.add(nose);
+    const st_=new Y(new Je(5.5,.25,2.56),new Fe({color:K.stripe,toneMapped:false}));st_.position.y=.85;r.add(st_);const cp=new Y(new kn(1.2,14,10),new $t({color:'#1a3a5a',metalness:.7,roughness:.05}));cp.scale.set(1.5,.6,1);cp.position.set(-.2,1.6,0);r.add(cp);
+    for(const[x,z]of[[2,1.3],[2,-1.3],[-2,1.3],[-2,-1.3]]){const pd=new Y(new st(.55,.7,.4,14),GL('#5FF7FF'));pd.position.set(x,.25,z);r.add(pd)}
+    const bar=new Y(new Je(.5,.3,2),SM('#222'));bar.position.set(.6,2.2,0);r.add(bar);const L1=Ci(K.l[0],7,.9),L2=Ci(K.l[1],7,.9);L1.position.set(.6,2.5,.8);L2.position.set(.6,2.5,-.8);r.add(L1);r.add(L2);
+    const glow=Ci(K.l[0],22,.35);glow.position.y=1.2;r.add(glow);const tag=Dt(K.ico+' '+K.name,{size:30,color:'#ffffff',bg:K.bg,w:384,h:64,scale:11});tag.position.y=6.2;r.add(tag);
+    r.scale.setScalar(1.7);r.userData={L1,L2,glow};Ee.add(r);r.visible=false;return r};
+   const units=[],calls=[];const E={next:12,units,calls};Q.ems=E;
+   const marker=()=>{const m=new nt();const ring=new Y(new Qt(7,.35,8,40),GL('#ff2a3a'));ring.rotation.x=Math.PI/2;ring.position.y=.4;m.add(ring);const sp=Ci('#ff2a3a',30,.5);sp.position.y=3;m.add(sp);const t=Dt('🚨 EMERGENCY CALL',{size:30,color:'#ffffff',bg:'#a0101a',w:384,h:64,scale:12});t.position.y=12;m.add(t);m.userData={ring,sp};Ee.add(m);return m};
+   const rides=()=>['tourist','barrie','upx'].map(id=>V4.rides&&V4.rides[id]).filter(Boolean);
+   const dispatch=(force)=>{if(units.filter(u=>u.alive).length>=2&&!force)return;const near=cn.filter(r=>r.kind!=='hwy'&&r.len>60).map(r=>{const t=r.len*(.25+Math.random()*.5);return{x:r.ax+r.dx*t,z:r.az+r.dz*t,r}}).filter(p=>{const d=Math.hypot(p.x-T.x,p.z-T.z);return d>90&&d<460});if(!near.length)return;
+    const tg=near[(Math.random()*near.length)|0],K=KIND[(Math.random()*3)|0],v=mk(K),path=[];
+    // half the calls come in riding on top of the tube expressway
+    let viaTube=null;if(Math.random()<.55){let best=null,bd=1e9;for(const rd of rides()){const c=rd.curve;for(let i=0;i<=400;i++){const q=c.getPointAt(i/400),d=Math.hypot(q.x-tg.x,q.z-tg.z);if(d<bd){bd=d;best={c,u:i/400,R:rd.r||8}}}}if(best&&bd<320)viaTube=best}
+    if(viaTube){const{c,u,R}=viaTube,len=c.getLength(),du=Math.min(.25,420/len);for(let k=0;k<=24;k++){const q=c.getPointAt(((u-du+du*k/24)%1+1)%1);path.push(new C(q.x,q.y+R+2.4,q.z))}}
+    else{const a=Math.random()*Math.PI*2,sx=tg.x+Math.cos(a)*480,sz=tg.z+Math.sin(a)*480;for(let k=0;k<=12;k++){const f=k/12;path.push(new C(sx+(tg.x-sx)*f,62-30*f,sz+(tg.z-sz)*f))}}
+    const end=path[path.length-1];path.push(new C((end.x+tg.x)/2,Math.max(18,end.y*.6),(end.z+tg.z)/2));path.push(new C(tg.x,6,tg.z));path.push(new C(tg.x,2.2,tg.z));
+    const curve=new Nr(path,false,'centripetal'),m=marker();m.position.set(tg.x,0,tg.z);
+    const U={v,K,curve,len:curve.getLength(),s:0,phase:'go',hold:0,m,alive:true,tube:!!viaTube,leave:null};units.push(U);v.visible=true;v.position.copy(path[0]);
+    if(Math.hypot(tg.x-T.x,tg.z-T.z)<520){try{wn('🚨 '+K.ico+' '+K.name+' responding'+(viaTube?' · flying over the tube expressway':' · sirens on overhead')+' · clear the way')}catch(_){}}
+    return U};
+   Q.emsDispatch=dispatch;window.__tsEMS=dispatch;let last=0;
+   Ji.push((n,d_)=>{const now=n,dt=Math.min(.1,d_||.016);last=now;if(document.getElementById('loading'))return;
+    if(I.mode==='drive'&&!(window.__tsV5&&__tsV5.hyper)){E.next-=dt;if(E.next<=0){E.next=28+Math.random()*24;if(T.x>-3200&&T.x<2200&&T.z>-1400&&T.z<900)dispatch()}}
+    for(const U of units){if(!U.alive)continue;const fl=Math.sin(now*14)>0;U.v.userData.L1.material.opacity=fl?1:.15;U.v.userData.L2.material.opacity=fl?.15:1;U.v.userData.glow.material.color.set(fl?U.K.l[0]:U.K.l[1]);
+     U.m.userData.ring.scale.setScalar(1+.25*Math.sin(now*5));U.m.userData.sp.material.opacity=.3+.3*Math.abs(Math.sin(now*4));
+     if(U.phase==='go'){U.s=Math.min(U.len,U.s+(U.tube?78:66)*dt);const f=U.s/U.len,p=U.curve.getPointAt(f),q=U.curve.getPointAt(Math.min(1,f+.01));U.v.position.copy(p);U.v.rotation.set(0,-Math.atan2(q.z-p.z,q.x-p.x),0);if(f>=1){U.phase='scene';U.hold=9}}
+     else if(U.phase==='scene'){U.hold-=dt;U.v.position.y=2.2+Math.sin(now*3)*.25;if(U.hold<=0){U.phase='leave';U.leave=new C(Math.cos(now)*1,0,Math.sin(now)*1)}}
+     else{U.v.position.y+=22*dt;U.v.position.x+=U.leave.x*55*dt;U.v.position.z+=U.leave.z*55*dt;U.v.rotation.y=-Math.atan2(U.leave.z,U.leave.x);U.m.visible=false;if(U.v.position.y>140){U.alive=false;Ee.remove(U.v);Ee.remove(U.m)}}}
+    if(units.length>12){for(let i=units.length-1;i>=0;i--)if(!units[i].alive)units.splice(i,1)}});
+  }catch(e){console.warn('[V5q] ems',e)}
+  // ---------- HIGH PARK · massive off-road rally park: Grenadier Pond flowing into the lake, dirt racetrack, jumps, N2O boosters ----------
+  try{const X0=-1990,X1=-1490,Z0=105,Z1=598;clear(X0,X1,Z0,Z1);const HP={};Q.hp=HP;
+   const sphG=new kn(1,7,5),put=(x,y,z,ry,sx,sy,sz)=>({p:new C(x,y,z),q:new fn().setFromAxisAngle(new C(0,1,0),ry),s:new C(sx,sy,sz)}),inst=(par,geo,mat,arr,f)=>{const im=new qt(geo,mat,arr.length),M=new dt(),cc=new Ue();arr.forEach((a,i)=>{const r=f(a);M.compose(r.p,r.q,r.s);im.setMatrixAt(i,M);if(a.c)im.setColorAt(i,cc.set(a.c))});par.add(im);return im};
+   const gr=A(new Yt(X1-X0,Z1-Z0+10),SM('#5f9e3a',{roughness:1}),(X0+X1)/2,.05,(Z0+Z1)/2+5);gr.rotation.x=-Math.PI/2;
+   // Grenadier Pond (west side) opening into Lake Ontario at the south end, plus Howard Pond in the north-east
+   const water=new $t({color:'#2f86b8',roughness:.12,metalness:.35,emissive:'#06243a'});
+   const pond=(x,z,rx,rz,rot)=>{const m=A(new kn(1,28,10),water,x,.07,z);m.scale.set(rx,.02,rz);m.rotation.y=rot||0;return m};
+   pond(-1912,330,26,42,.15);pond(-1918,400,34,48,-.05);pond(-1912,480,40,50,.08);pond(-1905,548,46,40,0);pond(-1900,610,30,50,0);pond(-1898,660,26,40,0);pond(-1600,175,16,11,.4);
+   const dock=A(new Je(22,.6,4),SM('#8a6a4a'),-1868,.5,470);
+   // trees: western woodlands, savannah oaks (kept off the track and ponds)
+   const TP=new Nr([[-1600,170],[-1720,150],[-1820,190],[-1842,280],[-1790,340],[-1832,410],[-1832,500],[-1760,560],[-1640,572],[-1560,522],[-1604,452],[-1540,382],[-1520,282],[-1552,200]].map(([x,z])=>new C(x,0,z)),true,'centripetal');HP.curve=TP;const TL=TP.getLength();
+   const near=(x,z,r)=>{for(let i=0;i<200;i++){const q=TP.getPointAt(i/200);if(Math.hypot(q.x-x,q.z-z)<r)return true}return false};
+   const trees=[];let sd=5;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+   for(let i=0;i<520&&trees.length<230;i++){const x=X0+20+rnd()*(X1-X0-40),z=Z0+15+rnd()*(Z1-Z0-50);if(x<-1855&&z>290)continue;if(near(x,z,22))continue;if(Math.hypot(x+1600,z-175)<24)continue;trees.push({x,z,s:.8+rnd()*.9,c:['#3f8a34','#2f7a2a','#4f9a3a','#5a8a2a','#c87a2a'][(rnd()*5)|0]})}
+   inst(g,new st(.45,.65,5,6),SM('#5a3e28'),trees,t=>put(t.x,2.5*t.s,t.z,0,t.s,t.s,t.s));inst(g,sphG,SM('#ffffff',{roughness:1}),trees,t=>put(t.x,6.6*t.s,t.z,0,4.2*t.s,3.6*t.s,4.2*t.s));
+   // dirt rally track ribbon with glowing edges
+   {const N=420,W=8.5,pos=[],uv=[],idx=[];for(let i=0;i<=N;i++){const u=(i%N)/N,p=TP.getPointAt(u),t=TP.getTangentAt(u),nx=-t.z,nz=t.x;pos.push(p.x+nx*W,.11,p.z+nz*W,p.x-nx*W,.11,p.z-nz*W);uv.push(0,i*TL/N/16,1,i*TL/N/16);if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+    const geo=new Mt();geo.setAttribute('position',new Ze(pos,3));geo.setAttribute('uv',new Ze(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+    const dt_=rep(tex(64,128,(c,w,h)=>{c.fillStyle='#8a6a42';c.fillRect(0,0,w,h);for(let i=0;i<160;i++){c.fillStyle=['#7a5a36','#9a7a50','#6a4a2e'][i%3];c.fillRect(Math.random()*w,Math.random()*h,3,3)}c.fillStyle='#5a3e26';c.fillRect(16,0,5,h);c.fillRect(43,0,5,h)}),1,1);
+    const tr=new Y(geo,new $t({map:dt_,roughness:1,side:Bt}));g.add(tr);
+    for(const s of[-1,1]){const ec=new Nr(Array.from({length:120},(_,i)=>{const u=i/120,p=TP.getPointAt(u),t=TP.getTangentAt(u);return new C(p.x-t.z*W*s,.35,p.z+t.x*W*s)}),true);g.add(new Y(new zr(ec,360,.25,5,true),GL(s>0?'#5FF7FF':'#ff4fd8')))}}
+   // start / finish gate + lap timer
+   {const p=TP.getPointAt(0),t=TP.getTangentAt(0),gate=new nt();gate.position.copy(p);gate.rotation.y=-Math.atan2(t.z,t.x)+Math.PI/2;g.add(gate);
+    for(const s of[-1,1]){const pl=new Y(new Je(1.4,14,1.4),SM('#2a2f36',{metalness:.7}));pl.position.set(s*10.5,7,0);gate.add(pl)}const bar=new Y(new Je(22,3,1),SM('#14161a'));bar.position.y=14;gate.add(bar);
+    const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.fillStyle='#14161a';c.fillRect(0,0,512,96);c.fillStyle='#8EE02A';c.font='900 52px system-ui';c.textAlign='center';c.fillText('HIGH PARK RALLY',256,66);const tt=new Do(cv);tt.colorSpace=Cn;
+    for(const s of[-1,1]){const pn=new Y(new Yt(21,3),new Fe({map:tt,toneMapped:false}));pn.position.set(0,14,s*.55);pn.rotation.y=s>0?0:Math.PI;gate.add(pn)}
+    const chk=new Y(new Je(17,.06,1.6),new Fe({map:rep(tex(32,8,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#fff':'#111';c.fillRect(i*4,0,4,4);c.fillStyle=i%2?'#111':'#fff';c.fillRect(i*4,4,4,4)}}),4,1)}));chk.position.y=.14;gate.add(chk)}
+   // N2O booster pads (chevrons) around the track
+   const chev=rep(tex(64,64,(c,w,h)=>{c.fillStyle='#04202a';c.fillRect(0,0,w,h);c.strokeStyle='#5FF7FF';c.lineWidth=7;for(const y of[10,30,50]){c.beginPath();c.moveTo(8,y+12);c.lineTo(32,y);c.lineTo(56,y+12);c.stroke()}}),1,1);
+   HP.pads=[];for(const u of[.04,.17,.29,.41,.55,.66,.78,.9]){const p=TP.getPointAt(u),t=TP.getTangentAt(u),m=new Y(new Yt(12,10),new Fe({map:chev,toneMapped:false,transparent:true,opacity:.95}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(t.x,t.z)+Math.PI;m.position.set(p.x,.18,p.z);g.add(m);const gl=Ci('#5FF7FF',14,.35);gl.position.set(p.x,1.5,p.z);g.add(gl);HP.pads.push({x:p.x,z:p.z,m,gl,cd:0})}
+   // jumps along the track, a mogul section, and freestyle kickers in the open meadows
+   setTimeout(()=>{try{const M_=window.__tsM;if(!M_||!M_.addRamp)return;for(const u of[.1,.23,.35,.48,.6,.72,.84,.96]){const p=TP.getPointAt(u),t=TP.getTangentAt(u);M_.addRamp(p.x,p.z,t.x,t.z)}
+     for(let k=0;k<6;k++){const p=TP.getPointAt(.5+k*.012);M_.addHill(p.x,p.z,7,1.6)}
+     for(const[x,z,r,h]of[[-1700,250,22,5],[-1660,420,18,4.5],[-1720,480,16,3.8],[-1600,300,14,3.4],[-1940,200,20,5.5],[-1960,140,14,3.5],[-1680,520,12,3]])M_.addHill(x,z,r,h);
+     for(const[x,z,dx,dz]of[[-1690,330,1,0],[-1650,250,0,1],[-1750,470,1,0],[-1620,380,0,-1]])M_.addRamp(x,z,dx,dz)}catch(e){console.warn('[V5q] high park ramps',e)}
+    try{const M=new dt(),P=new C(),Zm=new dt().makeScale(0,0,0);Ee.traverse(o=>{if(!o.isInstancedMesh||o.name==='TS_ROAD_LIGHTS'||o.count<20)return;let q=o;while(q){if(q===g)return;q=q.parent}let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);P.setFromMatrixPosition(M);if(P.x>X0&&P.x<X1&&P.z>Z0&&P.z<Z1&&P.y<30){o.setMatrixAt(i,Zm);ch=true}}if(ch)o.instanceMatrix.needsUpdate=true})}catch(_){}},1600);
+   // Colborne Lodge cottage + Hillside Gardens beds
+   A(new Je(12,6,9),SM('#e8dcc4'),-1700,3,586);{const r=A(new yi(9,5,4),SM('#5a3a2a'),-1700,8.5,586);r.rotation.y=Math.PI/4}
+   inst(g,sphG,SM('#ffffff'),Array.from({length:90},(_,i)=>({x:-1790+(i%15)*3,z:360+((i/15)|0)*3,c:['#e8242b','#ff8fd0','#ffd24d','#b56bff','#ffffff'][i%5]})),f=>put(f.x,.4,f.z,0,.5,.4,.5));
+   V4.label('🌳 HIGH PARK · OFF-ROAD RALLY',-1690,34,330,{bg:'#8EE02A'});V4.label('GRENADIER POND',-1912,14,440,{bg:'#5FF7FF'});V4.label('🌸 HILLSIDE GARDENS',-1770,10,368,{bg:'#ff8fd0'});V4.label('COLBORNE LODGE',-1700,16,586,{bg:'#ffd24d'});V4.label('HOWARD POND',-1600,10,175,{bg:'#5FF7FF'});
+   lm(-1700,350,'🏁','HIGH PARK','High Park · massive off-road rally track, jumps, N2O boosters, Grenadier Pond to the lake');
+   // booster + lap timer logic
+   const st0={best:+(localStorage.getItem('ts_hp_best')||0)};let lapT=0,lapOn=false,half=false,lastU=-1,last=0;
+   Ji.push((n,d_)=>{const now=n,dt=Math.min(.1,d_||.016);last=now;if(Math.abs(T.x+1740)>320||Math.abs(T.z-350)>300)return;
+    HP.pads.forEach(p=>{p.cd=Math.max(0,p.cd-dt);p.gl.material.opacity=.25+.2*Math.sin(now*6+p.x);if(p.cd===0&&I.mode==='drive'&&T.y<2&&Math.hypot(T.x-p.x,T.z-p.z)<6.5){p.cd=2;try{Ai.t=Math.max(Ai.t,2.2);T.v=Math.max(T.v,Math.min(60,Math.abs(T.v)+12));Wt&&Wt('ok')}catch(_){}try{wn('⚡ N2O BOOSTER · HIGH PARK RALLY')}catch(_){}}});
+    if(I.mode!=='drive')return;let bu=0,bd=1e9;for(let i=0;i<120;i++){const q=TP.getPointAt(i/120),d=(q.x-T.x)**2+(q.z-T.z)**2;if(d<bd){bd=d;bu=i/120}}const on=bd<16*16;
+    if(on&&lapOn)lapT+=dt;if(on&&Math.abs(bu-.5)<.03)half=true;
+    if(on&&lastU>.95&&bu<.05){if(lapOn&&half){const t=lapT;let msg='🏁 LAP '+t.toFixed(1)+'s';if(!st0.best||t<st0.best){st0.best=t;try{localStorage.setItem('ts_hp_best',t.toFixed(2))}catch(_){}msg+=' · NEW BEST!';try{I.pts+=500;Ii()}catch(_){}}else msg+=' · best '+st0.best.toFixed(1)+'s';try{wn(msg)}catch(_){}}else{try{wn('🏁 HIGH PARK RALLY · lap started · hit the boosters, nail the jumps')}catch(_){}}lapOn=true;lapT=0;half=false}
+    if(on)lastU=bu});
+  }catch(e){console.warn('[V5q] high park',e)}
+  // ---------- TOURIST LOOP ⇄ HARBOUR SUBSEA LOOP transfer at Union ----------
+  try{const bt=document.createElement('button');bt.type='button';bt.id='tsHbx';bt.style.cssText='display:none;width:100%;margin-top:6px;border:1px solid #5FF7FF;background:#04202a;color:#bff6ff;border-radius:9px;padding:8px 6px;font:700 10px system-ui;letter-spacing:.06em';
+   const host=()=>document.getElementById('tsfhV4Hud');let placed=false;const H={on:false};Q.hbx=H;
+   const upd=()=>{bt.textContent=H.on?'✅ TRANSFERRING AT UNION → 🌊 HARBOUR SUBSEA LOOP':'🌊 TRANSFER AT UNION → HARBOUR SUBSEA LOOP (Port Credit ⇄ Bluffs)'};upd();
+   bt.addEventListener('click',e=>{e.stopPropagation();if(!V4.active)return;H.on=!H.on;V4.active.exitReq=H.on;upd()});
+   const prev=V4.onAlight;V4.onAlight=(stop,ride)=>{prev&&prev(stop,ride);if(H.on&&ride===V4.rides.tourist){H.on=false;upd();H.pend=performance.now()}};
+   Ji.push(()=>{if(H.pend){if(performance.now()-H.pend>20000)H.pend=0;else if(!V4.active&&I.mode==='drive'){H.pend=0;try{T.x=-604;T.z=566;T.y=0;T.v=5;T.h=T.vh=Math.PI;vt.position.set(T.x,0,T.z);wn('🌊 BOARDING THE HARBOUR SUBSEA LOOP · Port Credit ⇄ Union ⇄ Bluffs')}catch(_){}}}const h=host();if(h&&!placed){h.appendChild(bt);placed=true}const on=!!(V4.active&&V4.active.ride===V4.rides.tourist);bt.style.display=on?'block':'none'});
+   // glowing walkway between the Tourist Loop and Harbour Loop platforms at Union
+   const path=new Nr([new C(-520,.2,578),new C(-560,.2,572),new C(-600,.2,572)]);A(new zr(path,30,.5,6,false),GL('#5FF7FF'),0,0,0);
+   V4.label('🔁 TOURIST LOOP ⇄ 🌊 HARBOUR SUBSEA LOOP',-560,18,572,{bg:'#5FF7FF'});
+  }catch(e){console.warn('[V5q] harbour transfer',e)}
   // ---------- TOURIST LOOP · LANDMARK ROUTE (Front → Bay → Queen → Yonge · Bloor past the ROM · Spadina swing past the AGO) ----------
   try{clear(-800,-690,574,594);clear(-824,-798,450,586);clear(-812,-700,438,460);clear(-712,-694,410,450);clear(-880,-740,262,288);clear(-986,-956,300,380);
    const R_=V4.rides&&V4.rides.tourist;if(R_){const near=(x,z,r)=>p=>Math.hypot(p.x-x,p.z-z)<r&&p.y>20&&p.y<90;
@@ -7878,6 +8050,82 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    if(!m&&atMars)hide();atMars=m}catch(_){}});
   window.__tsStory={NEED,show};
  })()}catch(err){console.warn('[V5q] story',err)}
+
+ // ================= V5r · FOUR SEASONS · spring blossoms, summer green, fall leaves blowing & littering the ground, heavy winter snow with slippery roads, ski + light-track winter kit =================
+ try{window.__tsTop=()=>{const L=[];Ee.traverse(o=>{if(!(o.isMesh||o.isInstancedMesh||o.isPoints)||!o.visible)return;let v=o;while(v){if(!v.visible)return;v=v.parent}const g=o.geometry;const t=(g.index?g.index.count:g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);const p=new C();o.getWorldPosition(p);L.push([t|0,o.isInstancedMesh?o.count:1,g.type,o.name||(o.parent&&o.parent.name)||'',p.x|0,p.z|0,o.frustumCulled])});return L.sort((a,b)=>b[0]-a[0]).slice(0,25)};window.__tsInfo=()=>({mem:Ps.info.memory,calls:Ps.info.render.calls,tri:Ps.info.render.triangles,prog:(Ps.info.programs||[]).length})}catch(_){}
+ try{(()=>{const S={i:0,t:0,len:180,ready:false,fol:[],grounds:[],seen:new WeakSet()};window.__tsSeason=S;
+  const NAMES=['SPRING','SUMMER','FALL','WINTER'],ICO=['🌸','☀️','🍁','❄️'];
+  try{const v=localStorage.getItem('ts_season');if(v){const o=JSON.parse(v);S.i=o.i|0;S.t=+o.t||0}}catch(_){}
+  const save=()=>{try{localStorage.setItem('ts_season',JSON.stringify({i:S.i,t:Math.round(S.t)}))}catch(_){}};
+  const tmp=new Ue(),hsl={};
+  const greenish=c=>{c.getHSL(hsl);return hsl.h>.16&&hsl.h<.45&&hsl.s>.18&&hsl.l>.08&&hsl.l<.75};
+  const inCar=o=>{let q=o;while(q){if(q===vt)return true;q=q.parent}return false};
+  // ---- find foliage (tree crowns) and green ground planes anywhere in the world ----
+  function scan(){Ee.traverse(o=>{if(S.seen.has(o))return;S.seen.add(o);if(!(o.isMesh||o.isInstancedMesh)||inCar(o))return;const m=o.material;if(!m||Array.isArray(m)||!m.color||m.transparent&&m.opacity<.9)return;
+    const gt=o.geometry&&o.geometry.type;
+    if(m.vertexColors&&gt==='PlaneGeometry'){S.grounds.push({o,hill:true,vc:true,base:m.color.clone()});return}
+    if(gt==='SphereGeometry'||gt==='IcosahedronGeometry'||gt==='DodecahedronGeometry'||gt==='OctahedronGeometry'){
+     let green=greenish(m.color);let ic=null;if(o.isInstancedMesh&&o.instanceColor){ic=o.instanceColor.array.slice();const c=new Ue();let gn=0,n=Math.min(o.count,40);for(let i=0;i<n;i++){o.getColorAt(i,c);c.multiply(m.color);if(greenish(c))gn++}green=gn>n*.5}
+     if(!green)return;S.fol.push({o,base:m.color.clone(),ic,vis:o.visible})}
+    else if(gt==='PlaneGeometry'&&greenish(m.color)){const p=o.geometry.parameters||{};if((p.width||0)*(p.height||0)>2500)S.grounds.push({o,base:m.color.clone()})}});
+   const M=window.__tsM;if(M&&M.grass&&M.grass.mesh)S.grass=M.grass.mesh}
+  const FALLC=['#d8401e','#e8781e','#f0a020','#b8301a','#c85a1a','#8a9a2a','#e8c040'].map(c=>new Ue(c));
+  function applySeason(){const s=S.i;
+   for(const f of S.fol){const o=f.o,m=o.material;if(!o.parent)continue;
+    if(s===3){o.visible=false;continue}o.visible=f.vis;
+    if(o.isInstancedMesh){const n=o.count;if(s===1&&f.ic){o.instanceColor.array.set(f.ic);o.instanceColor.needsUpdate=true;m.color.copy(f.base)}
+     else if(s===1){m.color.copy(f.base)}
+     else{const fresh=!o.instanceColor;m.color.set('#ffffff');const lg=new Ue('#9fe070');for(let i=0;i<n;i++){let c;if(s===2)c=FALLC[((i*2654435761)>>>0)%FALLC.length];else{if(i%6===0)c=tmp.set('#ffb7d5');else{if(f.ic)tmp.setRGB(f.ic[i*3],f.ic[i*3+1],f.ic[i*3+2]).multiply(f.base);else tmp.copy(f.base);c=tmp.lerp(lg,.3)}}o.setColorAt(i,c)}o.instanceColor.needsUpdate=true;if(fresh)m.needsUpdate=true}}
+    else{if(s===1)m.color.copy(f.base);else if(s===2)m.color.copy(FALLC[((o.id*2654435761)>>>0)%FALLC.length]);else m.color.copy(f.base).lerp(new Ue('#9fe070'),.4)}}
+   for(const g_ of S.grounds){const m=g_.o.material;if(!g_.o.parent)continue;if(g_.hill){if(s===3){m.vertexColors=false;m.color.set('#eef3f7')}else{m.vertexColors=true;m.color.copy(g_.base);if(s===2)m.color.set('#e8d8a0')}m.needsUpdate=true;continue}
+    if(s===3)m.color.set('#eef3f7');else if(s===2)m.color.copy(g_.base).lerp(new Ue('#b8a040'),.45);else if(s===0)m.color.copy(g_.base).lerp(new Ue('#7ad04a'),.25);else m.color.copy(g_.base)}
+   if(S.grass)S.grass.visible=s!==3;
+   winterKit(s===3);chip()}
+  // ---- winter kit: front wheels become futuristic skis, rear wheels a glowing light-beam snowmobile track ----
+  let kit=null,trackMat=null;
+  function buildKit(){kit=new nt();kit.name='TS_WINTER_KIT';const sk=new $t({color:'#d8e2ea',metalness:.8,roughness:.25}),edge=new Fe({color:'#5FF7FF',toneMapped:false});
+   for(const x of[-1.05,1.05]){const ski=new nt();const b=new Y(new Je(.42,.12,2.6),sk);ski.add(b);const tip=new Y(new Je(.42,.12,.7),sk);tip.position.set(0,.22,1.5);tip.rotation.x=-.6;ski.add(tip);const e=new Y(new Je(.46,.05,2.7),edge);e.position.y=-.06;ski.add(e);
+    const st_=new Y(new Je(.12,.5,.12),sk);st_.position.y=.3;ski.add(st_);ski.position.set(x,.12,1.6);kit.add(ski)}
+   const cv=document.createElement('canvas');cv.width=64;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#04202a';c.fillRect(0,0,64,64);c.fillStyle='#5FF7FF';for(let y=0;y<64;y+=16)c.fillRect(0,y,64,6);const t=new Do(cv);t.colorSpace=Cn;t.wrapS=t.wrapT=Hs;t.repeat.set(1,3);
+   trackMat=new Fe({map:t,toneMapped:false});const tr=new Y(new Je(2.6,.7,2.2),trackMat);tr.position.set(0,.36,-1.5);kit.add(tr);
+   const gl=Ci('#5FF7FF',8,.45);gl.position.set(0,.4,-1.5);kit.add(gl);kit.visible=false;vt.add(kit)}
+  function winterKit(on){if(!kit)buildKit();kit.visible=on;try{const lvl=I.lvl||0;Et.wheels.forEach(w=>w.visible=on?false:lvl<6)}catch(_){}}
+  // ---- precipitation: heavy snow, falling fall leaves, spring petals ----
+  const SN=6500,snowG=new Mt(),sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*170;sp[i*3+1]=Math.random()*70;sp[i*3+2]=(Math.random()-.5)*170}snowG.setAttribute('position',new Ze(sp,3));
+  const flk=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=32;const c=cv.getContext('2d');const g_=c.createRadialGradient(16,16,0,16,16,16);g_.addColorStop(0,'rgba(255,255,255,1)');g_.addColorStop(.5,'rgba(255,255,255,.8)');g_.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g_;c.fillRect(0,0,32,32);const t=new Do(cv);t.colorSpace=Cn;return t})();
+  const snow=new vi(snowG,new ri({color:'#ffffff',map:flk,size:.38,transparent:true,opacity:.95,depthWrite:false,alphaTest:.05,fog:true}));snow.frustumCulled=false;snow.visible=false;Ee.add(snow);
+  const LN=420,leafG=new Yt(.55,.4),leaves=new qt(leafG,new Fe({color:'#ffffff',side:Bt}),LN);leaves.frustumCulled=false;leaves.visible=false;Ee.add(leaves);
+  const LP=[];for(let i=0;i<LN;i++){LP.push({x:(Math.random()-.5)*130,y:Math.random()*40,z:(Math.random()-.5)*130,s:Math.random()*6,v:1+Math.random()*1.5});leaves.setColorAt(i,FALLC[i%FALLC.length])}
+  const GN=1600,litter=new qt(new Yt(.6,.45),new Fe({color:'#ffffff',side:Bt}),GN);litter.frustumCulled=false;litter.visible=false;Ee.add(litter);const lc={x:1e9,z:1e9};
+  for(let i=0;i<GN;i++)litter.setColorAt(i,FALLC[(i*3)%FALLC.length]);
+  const M4=new dt(),Q4=new fn(),E4=new Dn(),V3=new C(),S3=new C(1,1,1);
+  function scatter(){lc.x=T.x;lc.z=T.z;for(let i=0;i<GN;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*150;E4.set(-Math.PI/2,0,Math.random()*6.28);Q4.setFromEuler(E4);M4.compose(V3.set(T.x+Math.cos(a)*r,.13+Math.random()*.03,T.z+Math.sin(a)*r),Q4,S3);litter.setMatrixAt(i,M4)}litter.instanceMatrix.needsUpdate=true}
+  const tropical=()=>{try{if(T.x<15000)return false;const d=typeof destAt==='function'?destAt(T.x,T.z):null;const k=d&&(d.key||d);return['jam','bra','mars','moon'].includes(k)}catch(_){return T.x>15000}};
+  // ---- season chip (tap to change season) ----
+  const ch=document.createElement('button');ch.id='tsSeason';ch.type='button';ch.className='trlhide';ch.style.cssText='position:fixed;left:8px;top:calc(176px + env(safe-area-inset-top));z-index:41;border:1px solid #5FF7FF88;background:#03101bc4;color:#e8fbff;border-radius:12px;padding:5px 9px;font:800 11px system-ui;letter-spacing:.08em;cursor:pointer';
+  function chip(){ch.textContent=ICO[S.i]+' '+NAMES[S.i]}document.body.appendChild(ch);
+  ch.addEventListener('click',e=>{e.stopPropagation();S.i=(S.i+1)%4;S.t=0;save();applySeason();announce()});
+  function announce(){const msg=['🌸 SPRING · blossoms on the trees · fresh green parks','☀️ SUMMER · full green canopy · long sunny drives','🍁 FALL · red & orange leaves blowing across the roads','❄️ WINTER · heavy snow · roads are slippery · SKI + LIGHT-TRACK MODE deployed'][S.i];try{wn(msg)}catch(_){}}
+  let last=0,scanT=0,prevVh=null;
+  Ji.push((n,d_)=>{const now=n,dt=Math.min(.1,d_||.016);last=now;if(document.getElementById('loading'))return;
+   if(!S.ready){S.ready=true;setTimeout(()=>{scan();applySeason()},2500);return}
+   scanT+=dt;if(scanT>15){scanT=0;const nf=S.fol.length,ng=S.grounds.length;scan();if(S.fol.length!==nf||S.grounds.length!==ng)applySeason()}
+   S.t+=dt;if(S.t>S.len){S.t=0;S.i=(S.i+1)%4;applySeason();announce()}if(((S.t*10)|0)%50===0)save();
+   const hot=tropical(),cam=He.position;
+   // snow
+   const sOn=S.i===3&&!hot;snow.visible=sOn;if(sOn){snow.position.set(cam.x,cam.y-20,cam.z);const a=snowG.attributes.position.array;for(let i=0;i<SN;i++){let y=a[i*3+1]-(7+(i%5))*dt;a[i*3]+=Math.sin(now*.7+i)*dt*1.2;if(y<0)y+=70;a[i*3+1]=y}snowG.attributes.position.needsUpdate=true}
+   if(trackMat&&kit&&kit.visible)trackMat.map.offset.y-=(T.v||0)*dt*.25;
+   // falling leaves (fall) and petals (spring)
+   const lOn=(S.i===2||S.i===0)&&!hot&&T.x<15000;leaves.visible=lOn;if(lOn){for(let i=0;i<LN;i++){const p=LP[i];p.y-=p.v*dt;p.x+=(1.6+Math.sin(now+p.s))*dt*1.5;p.z+=Math.cos(now*.7+p.s)*dt;if(p.y<0||Math.abs(p.x)>70||Math.abs(p.z)>70){p.x=(Math.random()-.5)*130;p.z=(Math.random()-.5)*130;p.y=20+Math.random()*25}
+     E4.set(now*2+p.s,now*1.3+p.s,0);Q4.setFromEuler(E4);M4.compose(V3.set(cam.x+p.x,Math.max(.3,cam.y-12)+p.y,cam.z+p.z),Q4,S3);leaves.setMatrixAt(i,M4)}leaves.instanceMatrix.needsUpdate=true;
+    if(leaves.userData.mode!==S.i){leaves.userData.mode=S.i;for(let i=0;i<LN;i++)leaves.setColorAt(i,S.i===0?tmp.set(i%3?'#ffb7d5':'#ffffff'):FALLC[i%FALLC.length]);leaves.instanceColor.needsUpdate=true}}
+   // fallen leaves littering the ground in fall
+   const gOn=S.i===2&&!hot&&T.x<15000;litter.visible=gOn;if(gOn&&Math.hypot(T.x-lc.x,T.z-lc.z)>70)scatter();
+   // slippery winter roads: the car keeps sliding in its old direction
+   if(S.i===3&&!hot&&I.mode==='drive'&&T.y<1&&!V4.active){if(prevVh!=null){let d=T.vh-prevVh;d=Math.atan2(Math.sin(d),Math.cos(d));T.vh=prevVh+d*.28}prevVh=T.vh}else prevVh=null;
+  });
+  chip();
+ })()}catch(err){console.warn('[V5r] seasons',err)}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
