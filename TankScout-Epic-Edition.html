@@ -8193,7 +8193,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   const hide=()=>{card.style.opacity=0;card.style.pointerEvents='none';card.style.transform='translateX(-50%) scale(.92)'};
   card.addEventListener('click',e=>{if(e.target.id==='tsStoryGo'){hide();try{window.__tsO.startArena(true)}catch(err){wn('Final Boss unavailable — try again')}}if(e.target.id==='tsStoryNo')hide()});
   // lock the Mars portal until 10 snaps
-  window.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-k=mars]');if(!b)return;const n=I.snaps||0;if(n>=NEED)return;e.stopImmediatePropagation();e.preventDefault();try{Wt('bump')}catch(_){}
+  window.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-k=mars]');if(!b)return;const n=I.snaps||0;if(n>=NEED||window.__tsMarsTicket)return;e.stopImmediatePropagation();e.preventDefault();try{Wt('bump')}catch(_){}
    show('<div style="font:900 11px system-ui;letter-spacing:.24em;color:#ffd24d">🔒 HYPER-ROUTE TO MARS · LOCKED</div><div style="font:800 15px system-ui;margin-top:6px">Log '+NEED+' price snaps to open it</div><div style="margin-top:6px;font-size:12px;color:#ffe6a0">'+n+' / '+NEED+' snaps · stop · snap · submit</div>',0,3800)},true);
   setInterval(()=>{try{document.querySelectorAll('[data-k=mars]').forEach(b=>{const n=I.snaps||0;let t=b.querySelector('.tsLock');if(n>=NEED){if(t)t.remove();return}if(!t){t=document.createElement('small');t.className='tsLock';t.style.cssText='display:block;color:#ffd24d;font-weight:800';b.appendChild(t)}t.textContent='🔒 '+n+'/'+NEED+' snaps to open the hyper-route'})}catch(_){}},600);
   Ji.push(()=>{try{const n=I.snaps||0;if(!told&&n>=NEED){told=true;try{Wt('warp')}catch(_){}show('<div style="font:900 11px system-ui;letter-spacing:.24em;color:#2bff7a">📡 INCOMING TRANSMISSION // TANKSCOUT HQ</div><div style="font:900 17px system-ui;margin-top:6px">HYPER-ROUTE TO MARS · OPEN</div><div style="margin-top:6px;font-size:12px;color:#ffe6a0">10 regions logged, Agent. Take the Portal to the Mars Colony and confront the Final Boss.</div>',0,7000)}
@@ -8281,6 +8281,167 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
 
  // ================= V5r · landscape (horizontal) layout: shrink the quick-tools panel and tuck chips out of the way =================
  try{const st=document.createElement('style');st.id='tsLandscape';st.textContent='@media (orientation:landscape) and (max-height:520px){#tsQuick{transform:scale(.66);transform-origin:top left}#tsSeason{top:auto!important;bottom:calc(112px + env(safe-area-inset-bottom));left:8px;font-size:10px;padding:4px 7px}#objw{max-height:44px!important}#toast{font-size:clamp(13px,2.6vw,18px)!important}}';document.head.appendChild(st)}catch(_){}
+
+ // ================= V5s · SETTINGS (graphics · music · sound · text size) · GUIDED FIRST SNAP · STARTER MISSIONS · PLACES DISCOVERED · FOUNDING SCOUT =================
+ try{(()=>{
+  const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(_){}}};
+  const S5=window.__tsS5={gfx:LS.get('ts_gfx','high'),mus:+LS.get('ts_vol_mus',80),sfx:+LS.get('ts_vol_sfx',90),txt:LS.get('ts_txt','m')};
+  const css=document.createElement('style');css.textContent=`
+  .ts5chip{position:fixed;left:8px;z-index:41;border:1px solid #ffd24d88;background:#03101bc4;color:#fff4c8;border-radius:12px;padding:5px 9px;font:800 11px system-ui;letter-spacing:.08em;cursor:pointer}
+  #ts5set,#ts5mis{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;width:min(340px,92vw);max-height:84vh;overflow:auto;background:#050d18f2;border:1px solid #5FF7FF66;border-radius:16px;padding:14px 16px;color:#e8fbff;font:600 13px system-ui;box-shadow:0 0 40px #000a;display:none}
+  #ts5set h3,#ts5mis h3{margin:0 0 10px;font:900 12px system-ui;letter-spacing:.24em;color:#5FF7FF}
+  #ts5set .row{margin:10px 0}#ts5set .lb{font:800 11px system-ui;letter-spacing:.12em;color:#9fd8ff;margin-bottom:5px}
+  #ts5set .seg{display:flex;gap:6px}#ts5set .seg button{flex:1;padding:7px 4px;border-radius:9px;border:1px solid #5FF7FF55;background:#0b1a2a;color:#e8fbff;font:800 12px system-ui;cursor:pointer}
+  #ts5set .seg button.on{background:#5FF7FF;color:#04101c}
+  #ts5set input[type=range]{width:100%;accent-color:#5FF7FF}
+  .ts5note{font:600 11px system-ui;color:#ffe6a0;opacity:.9;margin-top:8px;line-height:1.35}
+  .ts5btn{display:block;width:100%;margin-top:10px;padding:10px;border-radius:11px;border:0;font:900 13px system-ui;letter-spacing:.08em;cursor:pointer;background:#ffd24d;color:#1a1300}
+  .ts5btn.sec{background:#0b1a2a;color:#e8fbff;border:1px solid #5FF7FF55}
+  #ts5mis .m{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #ffffff14}
+  #ts5mis .m b{display:block;font:800 13px system-ui}#ts5mis .m small{color:#9fd8ff}
+  #ts5mis .m .ck{width:20px;height:20px;border-radius:6px;border:2px solid #ffd24d;flex:none;text-align:center;line-height:16px;font-weight:900;color:#04101c}
+  #ts5mis .m.done .ck{background:#2bff7a;border-color:#2bff7a}#ts5mis .m.done b{color:#2bff7a}
+  #ts5ptr{position:fixed;z-index:305;pointer-events:none;display:none;font:900 12px system-ui;color:#1a1300;text-align:center}
+  #ts5ptr .h{font-size:38px;line-height:1;filter:drop-shadow(0 0 8px #ffd24d);animation:ts5bob .8s ease-in-out infinite alternate}
+  #ts5ptr .l{background:#ffd24d;border-radius:8px;padding:3px 8px;white-space:nowrap;box-shadow:0 0 14px #ffd24d}
+  @keyframes ts5bob{from{transform:translateY(0)}to{transform:translateY(9px)}}
+  #ts5card{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:310;width:min(360px,92vw);background:#06140cf4;border:2px solid #2bff7a;border-radius:18px;padding:16px;text-align:center;color:#eafff0;font:600 13px system-ui;box-shadow:0 0 50px #2bff7a55;display:none}
+  #ts5card .k{font:900 11px system-ui;letter-spacing:.24em;color:#2bff7a}#ts5card .t{font:900 21px system-ui;margin:8px 0 6px;color:#fff}
+  .ts5found{margin-top:12px;padding:11px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,#ffd24d,#ff9a1f);color:#1a1300;font:900 14px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 22px #ffb21c88}
+  html.ts5txt-l #hud,html.ts5txt-l #objw,html.ts5txt-l #dlg,html.ts5txt-l #toast,html.ts5txt-l #rules,html.ts5txt-l #mcard,html.ts5txt-l #ts5card,html.ts5txt-l #ts5mis,html.ts5txt-l #ts5set{zoom:1.15}
+  html.ts5txt-xl #hud,html.ts5txt-xl #objw,html.ts5txt-xl #dlg,html.ts5txt-xl #toast,html.ts5txt-xl #rules,html.ts5txt-xl #mcard,html.ts5txt-xl #ts5card,html.ts5txt-xl #ts5mis,html.ts5txt-xl #ts5set{zoom:1.3}
+  html.ts5txt-s #hud,html.ts5txt-s #objw,html.ts5txt-s #dlg,html.ts5txt-s #toast,html.ts5txt-s #rules{zoom:.9}
+  `;document.head.appendChild(css);
+  const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+
+  // ---------- installable (Add to Home Screen) ----------
+  try{const add=(n,a)=>{const m=document.createElement('meta');m.name=n;m.content=a;document.head.appendChild(m)};add('theme-color','#04101c');add('apple-mobile-web-app-capable','yes');add('mobile-web-app-capable','yes');add('apple-mobile-web-app-title','TankScout');
+   if(location.protocol==='https:'&&!document.querySelector('link[rel=manifest]')){const man={name:'TankScout · The Fuel Hunters',short_name:'TankScout',start_url:location.href.split('#')[0],display:'fullscreen',orientation:'any',background_color:'#04101c',theme_color:'#04101c'};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l)}}catch(_){}
+
+  // ---------- AUDIO: separate music + sound buses ----------
+  try{const AN=window.AudioNode;if(AN&&!AN.prototype.__ts5){const orig=AN.prototype.connect;AN.prototype.__ts5=1;const buses=new WeakMap();
+   const busOf=ctx=>{let b=buses.get(ctx);if(!b){const m=ctx.createGain(),s=ctx.createGain();orig.call(m,ctx.destination);orig.call(s,ctx.destination);b={m,s};buses.set(ctx,b);setVol()}return b};
+   AN.prototype.connect=function(d,...a){try{if(d&&d===(this.context&&this.context.destination)){const b=busOf(this.context);const isMus=(window.DynamicsCompressorNode&&this instanceof DynamicsCompressorNode)||(window.MediaElementAudioSourceNode&&this instanceof MediaElementAudioSourceNode);return orig.call(this,isMus?b.m:b.s,...a)}}catch(_){}return orig.call(this,d,...a)};
+   S5.buses=buses;}}catch(err){console.warn('[V5s] audio',err)}
+  function setVol(){try{const ctx=typeof Tn!=='undefined'?Tn:null;if(!ctx||!S5.buses)return;const b=S5.buses.get(ctx);if(!b)return;const f=v=>Math.pow(v/100,1.6);b.m.gain.setTargetAtTime(f(S5.mus),ctx.currentTime,.05);b.s.gain.setTargetAtTime(f(S5.sfx),ctx.currentTime,.05)}catch(_){}}
+  // narration/video elements follow the music slider
+  setInterval(()=>{try{document.querySelectorAll('audio,video').forEach(a=>{if(a.__ts5base==null)a.__ts5base=a.volume;a.volume=Math.max(0,Math.min(1,a.__ts5base*Math.pow(S5.mus/100,1.2)))});setVol()}catch(_){}},800);
+
+  // ---------- TEXT SIZE ----------
+  const applyTxt=()=>{const h=document.documentElement;['s','l','xl'].forEach(k=>h.classList.toggle('ts5txt-'+k,S5.txt===k))};applyTxt();
+
+  // ---------- GRAPHICS · LOW hides far detail, sharpens as you get closer ----------
+  const L5={list:[],i:0,lastFog:-1,base:0,scanT:0};
+  function scan(){L5.list=[];try{Ee.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSprite)return;let p=o;while(p){if(p===vt)return;p=p.parent}const g=o.geometry;if(!g)return;if(!g.boundingSphere)try{g.computeBoundingSphere()}catch(_){return}const r=g.boundingSphere?g.boundingSphere.radius:999;if(!(r<45))return;const m=o.material;if(m&&m.fog===false)return;L5.list.push(o)})}catch(_){}}
+  function restoreAll(){L5.list.forEach(o=>{if(o.__ts5h){o.layers.mask=o.__ts5h;o.__ts5h=0}})}
+  const DPR=Math.min(devicePixelRatio||1,1.6);
+  function applyGfx(){try{Ps.setPixelRatio(S5.gfx==='low'?Math.min(1,DPR):DPR);Ps.setSize(innerWidth,innerHeight)}catch(_){}if(S5.gfx!=='low'){restoreAll();try{He.far=7e3;He.updateProjectionMatrix()}catch(_){}if(L5.lastFog>0&&Ee.fog&&Ee.fog.density===L5.lastFog)Ee.fog.density=L5.base;L5.lastFog=-1}else{scan()}}
+  addEventListener('resize',()=>{if(S5.gfx==='low')setTimeout(()=>{try{Ps.setPixelRatio(Math.min(1,DPR))}catch(_){}},50)});
+  Ji.push((t,dt)=>{if(S5.gfx!=='low')return;try{
+   if(Ee.fog&&Ee.fog.density!==undefined){const d=Ee.fog.density;if(d!==L5.lastFog){L5.base=d;L5.lastFog=d*1.75;Ee.fog.density=L5.lastFog}}
+   if(He.far>3200){He.far=3200;He.updateProjectionMatrix()}
+   L5.scanT+=dt||0;if(L5.scanT>12){L5.scanT=0;scan()}
+   const cx=He.position.x,cy=He.position.y,cz=He.position.z,n=L5.list.length;if(!n)return;const step=Math.min(n,700);
+   for(let k=0;k<step;k++){L5.i=(L5.i+1)%n;const o=L5.list[L5.i],e=o.matrixWorld.elements,dx=e[12]-cx,dy=e[13]-cy,dz=e[14]-cz,s=Math.max(Math.abs(e[0])+Math.abs(e[1])+Math.abs(e[2]),1e-3),r=o.geometry.boundingSphere.radius*s;
+    const far=520+r*14,d2=dx*dx+dy*dy+dz*dz;
+    if(d2>far*far){if(!o.__ts5h&&o.layers.mask&1){o.__ts5h=o.layers.mask;o.layers.mask=0}}else if(o.__ts5h){o.layers.mask=o.__ts5h;o.__ts5h=0}}
+  }catch(_){}});
+
+  // ---------- SETTINGS PANEL ----------
+  const setP=el(`<div id="ts5set"><h3>⚙ SETTINGS</h3>
+   <div class="row"><div class="lb">GRAPHICS</div><div class="seg" data-s="gfx"><button data-v="low">LOW · smooth</button><button data-v="high">HIGH · full detail</button></div>
+   <div class="ts5note" style="color:#9fd8ff">Low hides far-away detail and brings it in clearer as you get closer. Best for older phones and long drives.</div></div>
+   <div class="row"><div class="lb">MUSIC <span data-o="mus"></span></div><input type="range" min="0" max="100" data-r="mus"></div>
+   <div class="row"><div class="lb">SOUND FX <span data-o="sfx"></span></div><input type="range" min="0" max="100" data-r="sfx"></div>
+   <div class="row"><div class="lb">TEXT SIZE</div><div class="seg" data-s="txt"><button data-v="s">S</button><button data-v="m">M</button><button data-v="l">L</button><button data-v="xl">XL</button></div></div>
+   <div class="ts5note">⛽ Prices in-game are simulated · real prices live in the TankScout app.</div>
+   <button class="ts5btn sec" data-a="guide">↻ REPLAY THE GUIDED START</button>
+   <button class="ts5found" style="width:100%" data-a="found">★ BECOME A FOUNDING SCOUT</button>
+   <button class="ts5btn sec" data-a="close">CLOSE</button></div>`);
+  document.body.appendChild(setP);
+  const syncSet=()=>{setP.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S5[sg.dataset.s]===b.dataset.v)));setP.querySelectorAll('[data-r]').forEach(r=>{r.value=S5[r.dataset.r];setP.querySelector('[data-o='+r.dataset.r+']').textContent=S5[r.dataset.r]+'%'})};
+  setP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sg=b.closest('.seg');if(sg){const k=sg.dataset.s;S5[k]=b.dataset.v;LS.set(k==='gfx'?'ts_gfx':'ts_txt',S5[k]);if(k==='gfx')applyGfx();if(k==='txt')applyTxt();syncSet();return}
+   if(b.dataset.a==='close')setP.style.display='none';if(b.dataset.a==='found')founding();if(b.dataset.a==='guide'){setP.style.display='none';G.start(true)}});
+  setP.addEventListener('input',e=>{const r=e.target.closest('[data-r]');if(!r)return;S5[r.dataset.r]=+r.value;LS.set(r.dataset.r==='mus'?'ts_vol_mus':'ts_vol_sfx',r.value);setVol();syncSet()});
+  function founding(){try{window.open('https://tankscout.ca','_blank','noopener')}catch(_){}}
+  const chipSet=el('<button type="button" class="ts5chip trlhide" id="ts5chipSet">⚙ SETTINGS</button>'),chipMis=el('<button type="button" class="ts5chip trlhide" id="ts5chipMis">🎯 MISSIONS</button>');
+  document.body.appendChild(chipMis);document.body.appendChild(chipSet);
+  chipSet.addEventListener('click',()=>{syncSet();misP.style.display='none';setP.style.display=setP.style.display==='block'?'none':'block'});
+  const place=()=>{try{const sc=document.getElementById('tsSeason');let top=206,left=8;if(sc&&sc.offsetParent!==null){const r=sc.getBoundingClientRect();top=r.bottom+6;left=r.left}chipMis.style.top=top+'px';chipMis.style.left=left+'px';chipSet.style.top=(top+chipMis.offsetHeight+6)+'px';chipSet.style.left=left+'px';const vis=I.mode==='drive'||I.mode==='ride'||I.mode==='tube';const tv=document.getElementById('title');const show=!(tv&&getComputedStyle(tv).display!=='none'&&tv.offsetParent!==null);chipMis.style.display=chipSet.style.display=(show&&(I.mode==='drive'||I.mode==='ride'))?'block':'none'}catch(_){}};setInterval(place,700);
+
+  // ---------- notes + Founding Scout on start / end screens ----------
+  const addEnd=()=>{try{const t=document.getElementById('title');if(t&&!t.querySelector('.ts5note')){const n=el('<div class="ts5note" style="text-align:center;margin-top:10px">⛽ Prices in-game are simulated · real prices live in the TankScout app</div>');t.appendChild(n)}
+   ['endc','tsEnd'].forEach(id=>{const e=document.getElementById(id);if(e&&!e.querySelector('.ts5found')){const b=el('<button type="button" class="ts5found">★ BECOME A FOUNDING SCOUT</button>');b.addEventListener('click',ev=>{ev.stopPropagation();founding()});e.appendChild(b);e.appendChild(el('<div class="ts5note" style="text-align:center">Prices in-game are simulated · real prices in the TankScout app</div>'))}})}catch(_){}};addEnd();setInterval(addEnd,3000);
+
+  // ---------- small helpers ----------
+  const card=el('<div id="ts5card"></div>');document.body.appendChild(card);
+  const showCard=(h,btns)=>{card.innerHTML=h+'<div>'+btns.map((b,i)=>`<button class="ts5btn ${i?'sec':''}" data-i="${i}">${b[0]}</button>`).join('')+'</div>';card.style.display='block';card.onclick=e=>{const b=e.target.closest('button');if(!b)return;card.style.display='none';try{btns[+b.dataset.i][1]()}catch(_){}}};
+  const ptr=el('<div id="ts5ptr"><div class="l"></div><div class="h">👇</div></div>');document.body.appendChild(ptr);
+  const dlgOpen=()=>{const d=document.getElementById('dlg');return d&&getComputedStyle(d).display!=='none'&&d.offsetParent!==null&&getComputedStyle(d).opacity>.1};
+  const ring=new nt();{const y='#ffd24d';const tor=new Y(new Qt(11,.7,8,48),new Fe({color:y,toneMapped:false}));tor.rotation.x=Math.PI/2;tor.position.y=.4;ring.add(tor);
+   const disc=new Y(new st(11,11,.1,40,1,true),new Fe({color:y,transparent:true,opacity:.18,side:Bt,depthWrite:false,toneMapped:false}));disc.position.y=.3;ring.add(disc);
+   const beam=new Y(new st(1.2,1.2,60,12,1,true),new Fe({color:y,transparent:true,opacity:.35,side:Bt,depthWrite:false,toneMapped:false,blending:jt}));beam.position.y=30;ring.add(beam);ring.userData.tor=tor;ring.userData.beam=beam}
+  ring.visible=false;Ee.add(ring);
+
+  // ---------- GUIDED FIRST 5 MINUTES ----------
+  const G=window.__tsGuide={on:false,stage:'',s0:0,st:null,start(force){if(!force&&(LS.get('ts_guided','')==='done'||(I.snaps||0)>0||I.sector!==0||I.done))return;this.on=true;this.stage='go';this.s0=I.snaps||0;this.pick();try{wn('⛽ FIRST SNAP · follow the yellow circle to the price sign')}catch(_){}try{hn()}catch(_){}},
+   pick(){const ids=Is.filter(s=>s.sec===I.sector&&!I.reported.has(s.id));const src=ids.length?ids:Is.filter(s=>s.sec===I.sector);src.sort((a,b)=>Math.hypot(a.x-T.x,a.z-T.z)-Math.hypot(b.x-T.x,b.z-T.z));const s0=src[0];this.st=s0?(Zs(s0.id)||s0):null},
+   end(){this.on=false;this.stage='';ring.visible=false;ptr.style.display='none';LS.set('ts_guided','done');try{hn()}catch(_){}}};
+  const _hn=hn;hn=function(){if(G.on&&G.stage==='go'&&G.st){if((I.snaps||0)>G.s0){G.stage='choice';ring.visible=false;ptr.style.display='none';I.target=null;Es('Drivers helping drivers save · your call: next pump or explore');
+     setTimeout(()=>{try{Wt('up')}catch(_){}showCard('<div class="k">✓ PRICE SHARED WITH THE NETWORK</div><div class="t">DRIVERS HELPING DRIVERS SAVE</div><div>That one snap just helped every driver near '+G.st.where+' (simulated in-game).<br><br>Now it\'s your call, scout. Hit the next pump, or go explore the city for a bit. Free will.</div><div class="ts5note">Prices in-game are simulated · real prices live in the TankScout app.</div>',[['⛽ NEXT PUMP',()=>{G.s0=I.snaps||0;G.pick();G.stage='go';G.second=true;hn()}],['🌆 EXPLORE THE CITY',()=>{G.end();try{wn('🌆 FREE ROAM · open 🎯 MISSIONS any time for ideas')}catch(_){}}]])},3600);return}
+    const t=G.st;I.target={kind:'st',s:t,x:t.x,z:t.z,r:22};Es((G.second?'NEXT PUMP':'FIRST SNAP')+' · drive into the yellow circle at '+t.name+' · '+t.where);try{z('sec').textContent='GUIDED START'}catch(_){}return}
+   if(G.on&&G.stage==='go'&&G.second&&(I.snaps||0)>G.s0){G.end();return}
+   if(G.on&&G.stage==='choice'){I.target=null;return}
+   return _hn.apply(this,arguments)};
+  // second pump finished → release
+  Ji.push((t,dt)=>{try{if(G.on&&G.second&&G.stage==='go'&&(I.snaps||0)>G.s0&&I.mode==='drive'){G.end();wn('🌆 NICE WORK · the city is yours · open 🎯 MISSIONS any time')}}catch(_){}});
+  let gWait=0;
+  Ji.push((t,dt)=>{try{
+   if(!G.on&&!G.tried){if(I.mode==='drive'&&!dlgOpen()){gWait+=dt||0;if(gWait>1.2){G.tried=true;G.start(false)}}else gWait=0}
+   if(!G.on||G.stage!=='go'||!G.st){if(ptr.style.display!=='none'&&!(G.on&&G.stage==='go'))ptr.style.display='none';return}
+   const s=G.st;ring.visible=I.mode==='drive';ring.position.set(s.x,0,s.z);const k=1+.08*Math.sin(t*4);ring.userData.tor.scale.set(k,k,k);ring.userData.beam.material.opacity=.25+.15*Math.sin(t*3);
+   let target=null,label='';const ph=document.getElementById('phone'),open=ph&&ph.classList.contains('show');
+   if(open){const ocr=document.getElementById('ocrw'),sub=document.getElementById('submit'),sh=document.getElementById('shutter');const phs=document.getElementById('phs');const cls=phs?phs.className:'';
+    if(/upload|done/.test(cls)){target=null}else if(sub&&sub.offsetParent!==null&&ocr&&getComputedStyle(ocr).display!=='none'&&sub.getBoundingClientRect().width>0){target=sub;label='SUBMIT TO THE NETWORK'}else if(sh&&sh.offsetParent!==null){target=sh;label='TAP TO SNAP THE PRICE SIGN'}}
+   else if(I.mode==='drive'){const d=Math.hypot(T.x-s.x,T.z-s.z);if(d<22){if(I.rule===2){target=document.getElementById('act');label='CAMERA · SNAP THE SIGN'}else{label='STOP IN THE CIRCLE';target=null;try{Es('Stop safely inside the yellow circle')}catch(_){}}}}
+   if(target){const r=target.getBoundingClientRect();ptr.style.display='block';ptr.querySelector('.l').textContent=label;const w=ptr.offsetWidth,h=ptr.offsetHeight;ptr.style.left=Math.max(4,Math.min(innerWidth-w-4,r.left+r.width/2-w/2))+'px';ptr.style.top=Math.max(4,r.top-h-2)+'px'}else ptr.style.display='none';
+  }catch(_){}});
+
+  // ---------- STARTER MISSIONS + PLACES DISCOVERED ----------
+  let M=null;try{M=JSON.parse(LS.get('ts_missions','null'))}catch(_){}M=M||{};M.places=M.places||[];
+  const saveM=()=>LS.set('ts_missions',JSON.stringify(M));
+  if(M.mars)window.__tsMarsTicket=true;
+  const MIS=[['snap','⛽ Snap your first price','Stop at a pump, snap the sign, submit it'],['tour','🚇 Ride the Tourist Loop','Board at a downtown tube port'],['jump','🌳 Hit a High Park jump','Catch big air off a park ramp'],['rally','🏁 High Park Rally podium','Finish a lap: 🥇 wins an all-expense-paid trip to the Mars Colony'],['vip','🕶 Shake the VIPs','Air boost or duck into a tunnel or tube to lose them']];
+  const done=(k,msg)=>{if(M[k])return;M[k]=Date.now();saveM();try{Wt('up')}catch(_){}try{I.pts+=250;Ii()}catch(_){}try{wn('🎯 MISSION COMPLETE · '+msg+' · +250 PTS')}catch(_){}updMis()};
+  const PL=()=>(window.__tsMapExtra||[]).filter(p=>p&&isFinite(p.x)&&isFinite(p.z)&&p.lb);
+  const misP=el('<div id="ts5mis"></div>');document.body.appendChild(misP);
+  function updMis(){const pl=PL(),n=M.places.length,N=Math.max(pl.length,n);const c=MIS.filter(m=>M[m[0]]).length;chipMis.textContent='🎯 MISSIONS '+c+'/'+MIS.length+' · 📍 '+n+'/'+N;
+   let best=+LS.get('ts_hp_best',0)||0;const R=rivals();
+   misP.innerHTML='<h3>🎯 STARTER MISSIONS</h3>'+MIS.map(m=>`<div class="m ${M[m[0]]?'done':''}"><div class="ck">${M[m[0]]?'✓':''}</div><div><b>${m[1]}</b><small>${m[2]}</small></div></div>`).join('')+
+   `<div class="ts5note" style="color:#9fd8ff">HIGH PARK RALLY · rival lap times · 🥇 ${R[0].toFixed(1)}s · 🥈 ${R[1].toFixed(1)}s · 🥉 ${R[2].toFixed(1)}s${best?' · your best '+best.toFixed(1)+'s':''}${M.mars?'<br>🚀 MARS COLONY TICKET · open HOLO GPS → Mars':''}</div>`+
+   `<h3 style="margin-top:14px">📍 PLACES DISCOVERED · ${n}/${N}</h3><div class="ts5note" style="color:#cfe9ff">${M.places.length?M.places.map(x=>'✅ '+x).join('<br>'):'Drive near landmarks to discover them.'}<br><span style="color:#ffd24d">${Math.max(0,N-n)} more hidden around the city…</span></div><button class="ts5btn sec" data-a="close">CLOSE</button>`}
+  misP.addEventListener('click',e=>{if(e.target.closest('[data-a=close]'))misP.style.display='none'});
+  chipMis.addEventListener('click',()=>{updMis();setP.style.display='none';misP.style.display=misP.style.display==='block'?'none':'block'});
+  function rivals(){let L=2600;try{L=window.__tsQ.hp.curve.getLength()}catch(_){}return[L/30,L/24,L/18]}
+  // lap results arrive as the rally toast · score the podium
+  const _wn=wn;wn=function(m){try{const r=/🏁 LAP ([\d.]+)s/.exec(m||'');if(r)setTimeout(()=>podium(+r[1]),900)}catch(_){}return _wn.apply(this,arguments)};
+  function podium(t){const R=rivals();let place=R.findIndex(x=>t<=x);if(place<0){try{_wn('🏁 '+t.toFixed(1)+'s · off the podium · 🥉 needs '+R[2].toFixed(1)+'s · use the N2O pads')}catch(_){}return}
+   done('rally','High Park Rally podium');
+   if(place===0){const first=!M.mars;M.mars=1;window.__tsMarsTicket=true;saveM();
+    showCard('<div class="k">🥇 1ST PLACE · HIGH PARK RALLY</div><div class="t">YOU WON A TRIP TO THE MARS COLONY</div><div>'+t.toFixed(1)+'s beats every rival. All expenses paid, scout. Blast off any time: open HOLO GPS → Mars.</div>',[['🚀 AWESOME',()=>{}]]);try{if(first){I.pts+=2000;Ii()}}catch(_){}}
+   else if(place===1){try{I.pts+=1000;Ii()}catch(_){}showCard('<div class="k">🥈 2ND PLACE · HIGH PARK RALLY</div><div class="t">SILVER · +1000 PTS</div><div>'+t.toFixed(1)+'s. Beat '+R[0].toFixed(1)+'s for 1st and the Mars Colony trip.</div>',[['🏁 GO AGAIN',()=>{}]])}
+   else{try{I.pts+=500;Ii()}catch(_){}showCard('<div class="k">🥉 3RD PLACE · HIGH PARK RALLY</div><div class="t">BRONZE · +500 PTS</div><div>'+t.toFixed(1)+'s. Beat '+R[0].toFixed(1)+'s for 1st and the Mars Colony trip.</div>',[['🏁 GO AGAIN',()=>{}]])}}
+  window.__tsPodium=podium;let chk=0,airT=0;
+  Ji.push((t,dt)=>{try{dt=dt||0;
+   if(!M.snap&&(I.snaps||0)>0)done('snap','first price snapped · drivers helping drivers save');
+   if(!M.tour&&typeof V4!=='undefined'&&V4.active&&V4.active.ride&&/TOURIST/i.test(V4.active.ride.name||(V4.active.ride.def&&V4.active.ride.def.name)||''))done('tour','Tourist Loop ride');
+   if(!M.vip&&window.__tsLost&&window.__tsLost.lost)done('vip','VIPs shaken');
+   if(!M.jump&&I.mode==='drive'&&T.x>-1990&&T.x<-1490&&T.z>105&&T.z<598){if((T.y||0)>3.2)airT+=dt;else airT=0;if(airT>.35)done('jump','High Park jump')}
+   chk+=dt;if(chk>.5){chk=0;const pl=PL();let add=0;for(const p of pl){if(M.places.includes(p.lb))continue;const dx=p.x-T.x,dz=p.z-T.z;if(dx*dx+dz*dz<75*75){M.places.push(p.lb);add++;try{_wn('📍 PLACE DISCOVERED · '+p.lb+' · '+M.places.length+'/'+pl.length)}catch(_){}}}if(add){saveM()}updChip()}
+  }catch(_){}});
+  function updChip(){const pl=PL();const c=MIS.filter(m=>M[m[0]]).length;chipMis.textContent='🎯 MISSIONS '+c+'/'+MIS.length+' · 📍 '+M.places.length+'/'+Math.max(pl.length,M.places.length)}
+  setTimeout(()=>{updChip();if(S5.gfx==='low')applyGfx()},1500);
+ })()}catch(err){console.warn('[V5s] settings/guide/missions',err)}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
