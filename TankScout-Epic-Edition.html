@@ -8097,7 +8097,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const AX=-1020,AZ=780;const ai=A(new st(1,1,1.4,40),SM('#7aa85a',{roughness:1}),AX,.3,AZ);ai.scale.set(150,1,40);
     const rw=A(new Yt(220,18),SM('#2b2e33'),AX,1.05,AZ);rw.rotation.x=-Math.PI/2;for(let i=0;i<10;i++)A(new Je(8,.05,1),SM('#f2f2f2'),AX-95+i*21,1.1,AZ);
     A(new Je(34,8,14),new $t({color:'#cfeeff',transparent:true,opacity:.6,metalness:.4,emissive:'#ffd89a',emissiveIntensity:.25}),AX+40,4.5,AZ-24);
-    for(const dx of[-20,0,20]){const pl=new nt();const f=new Y(new st(1.2,1.2,14,10),SM('#f4f6f8'));f.rotation.z=Math.PI/2;pl.add(f);const w=new Y(new Je(2.4,.3,18),SM('#f4f6f8'));w.position.y=.8;pl.add(w);const tl=new Y(new Je(2.2,3,.3),SM('#1a3a8a'));tl.position.set(-6.5,1.8,0);pl.add(tl);for(const s of[-1,1]){const p_=new Y(new st(.2,.2,3,6),GL('#5FF7FF'));p_.rotation.z=Math.PI/2;p_.position.set(1.6,.8,s*4.5);pl.add(p_)}pl.position.set(AX+40+dx,2.4,AZ-8);g.add(pl)}
+    
     V4.label('✈ BILLY BISHOP ISLAND AIRPORT',AX,22,AZ,{bg:'#5FF7FF'});lm(AX,AZ,'🛩','ISLAND AIRPORT','Billy Bishop Toronto City Airport · west end of the islands');
     Ji.push(t=>{if(Q.fw)Q.fw.rotation.z=t*.25;if(Q.veil)Q.veil.material.opacity=.09+.04*Math.sin(t*.8)})}
   }catch(e){console.warn('[V5q] landmarks 2',e)}
@@ -8113,13 +8113,13 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const glow=Ci('#5FF7FF',18,.35);glow.position.y=-2;j.add(glow);j.userData.glow=glow;j.scale.setScalar(1.3);g.add(j);return j};
    // path: rest on pad → vertical lift → hover & turn → transition to forward flight → away; then the reverse to land
    const vtol=(px,pz,hd,len)=>{const j=delta(),o={j,px,pz,hd,t:Math.random()*len,len};SKY[px+','+pz]=o;return o};
-   const V=[vtol(-985,772,Math.PI,34),vtol(-1055,772,0,34),vtol(-1560,-640,Math.PI/2,40)];V[1].t=17;
+   const V=[];[[-1130,806],[-1090,806],[-1050,806],[-1010,806],[-970,806],[-930,806],[-1110,752],[-1060,752]].forEach(([x,z],i)=>{const o=vtol(x,z,i%2?0:Math.PI,34);o.t=i*4.3;V.push(o)});V.push(vtol(-1560,-640,Math.PI/2,40));
    const step=(o,dt)=>{o.t=(o.t+dt)%o.len;const t=o.t,j=o.j,dx=Math.cos(o.hd),dz=-Math.sin(o.hd);let x=o.px,y=2.6,z=o.pz,vis=true,glow=.35;
     if(t<3){}else if(t<9){y=2.6+(t-3)/6*42;glow=.8}else if(t<11){y=44.6}else if(t<17){const k=t-11;x+=dx*k*k*9;z+=dz*k*k*9;y=44.6+k*k*1.4;glow=.6;vis=k<5.6}
     else if(t<o.len-12){vis=false}else if(t<o.len-6){const k=o.len-6-t;x+=dx*-k*k*9;z+=dz*-k*k*9;y=44.6+k*k*1.4;glow=.6}else{y=2.6+Math.max(0,(o.len-t)-0)/6*42;glow=.8}
     j.visible=vis;j.position.set(x,y,z);j.rotation.y=o.hd+(t>=o.len-6||t<3?0:0);j.rotation.z=t>11&&t<17?.12:0;j.userData.glow.material.opacity=glow*(.8+.2*Math.sin(t*20))};
    for(const o of V){const pd=A(new st(10,10,.5,32),SM('#2a2e34'),o.px,.9,o.pz);const r=A(new Qt(10.4,.35,6,40),GL('#ff3b5c'),o.px,1.2,o.pz);r.rotation.x=Math.PI/2}
-   V4.label('🛫 VTOL ARROWS · vertical take-off jets',-1020,30,772,{bg:'#ff3b5c'});
+   V4.label('🛫 ARROW VTOL LAUNCH PADS · Billy Bishop 2051',-1030,30,806,{bg:'#ff3b5c'});
    // laser-blade helicopters
    const heli=(blades,body,lab)=>{const h=new nt();const bm=new $t({color:body,metalness:.6,roughness:.25});const b=new Y(new kn(2.6,16,12),bm);b.scale.set(1.7,.9,1);h.add(b);const cp=new Y(new kn(1.9,12,8),new $t({color:'#1a3a5a',metalness:.7,roughness:.05}));cp.position.set(2.4,.4,0);cp.scale.set(1,.7,.9);h.add(cp);
     const tb=new Y(new st(.35,.6,8,8),bm);tb.rotation.z=Math.PI/2;tb.position.set(-7,.4,0);h.add(tb);const tf=new Y(new Je(1.6,2.4,.2),bm);tf.position.set(-10.6,1.4,0);h.add(tf);
@@ -8130,7 +8130,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const L1=Ci(blades[0],6,.9),L2=Ci(blades[1]||blades[0],6,.9);L1.position.set(0,-1.6,1.6);L2.position.set(0,-1.6,-1.6);h.add(L1);h.add(L2);
     if(lab){const t=Dt(lab,{size:28,color:'#ffffff',bg:'#a0101a',w:384,h:60,scale:11});t.position.y=7;h.add(t)}
     h.scale.setScalar(1.3);h.userData={rot,tr,L1,L2};g.add(h);return h};
-   const amb=heli(['#ff2a3a','#2a6aff','#ff2a3a','#2a6aff'],'#f4f6f8','🚁 AIR AMBULANCE'),tour=heli(['#3a8aff','#3a8aff','#3a8aff'],'#1a2a3a',null),pol=heli(['#2a6aff','#ff2a3a','#2a6aff','#ff2a3a'],'#0f1824','🚁 POLICE AIR UNIT');
+   const amb=heli(['#ff2a3a','#2a6aff','#ff2a3a','#2a6aff'],'#f4f6f8','🚁 AIR AMBULANCE'),tour=heli(['#3a8aff','#3a8aff','#3a8aff'],'#1a2a3a',null),pol=heli(['#2a6aff','#ff2a3a','#2a6aff','#ff2a3a'],'#0f1824','🚁 POLICE AIR UNIT');Q.helis={amb,tour,pol};
    // Pearson's helipad air taxi gets blue passenger laser blades
    try{(Q.evR||[]).forEach(b=>{b.material=new Fe({color:'#3a8aff',transparent:true,opacity:.85,toneMapped:false});b.scale.set(1.6,1,1)})}catch(_){}
    // Ontario Line: white tied-arch bridge where the line drops into the Don Valley (Lower Don style)
@@ -8262,6 +8262,9 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   });
   chip();
  })()}catch(err){console.warn('[V5r] seasons',err)}
+
+ // ================= V5r · landscape (horizontal) layout: shrink the quick-tools panel and tuck chips out of the way =================
+ try{const st=document.createElement('style');st.id='tsLandscape';st.textContent='@media (orientation:landscape) and (max-height:520px){#tsQuick{transform:scale(.66);transform-origin:top left}#tsSeason{top:auto!important;bottom:calc(112px + env(safe-area-inset-bottom));left:8px;font-size:10px;padding:4px 7px}#objw{max-height:44px!important}#toast{font-size:clamp(13px,2.6vw,18px)!important}}';document.head.appendChild(st)}catch(_){}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
