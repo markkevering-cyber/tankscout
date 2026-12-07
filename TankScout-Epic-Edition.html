@@ -7076,7 +7076,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    if(kind==='s2'){A(new kn(.17,12,8,0,Math.PI*2,0,Math.PI/2),SM('#0a0a0a'),0,1.8,0);A(new Je(.08,.2,.04),SM('#0a0a0a'),0,1.74,-.17);A(new Je(.24,.1,.08),SM('#1a120c'),0,1.66,.1)}
    if(kind==='cmd'||kind==='s3'){A(new st(.19,.25,.12,14),CAMO,0,1.95,0);A(new st(.3,.3,.03,16),CAMO,0,1.89,0)}
    if(kind==='cmd'){A(new kn(.17,10,8),SM('#f4f4f4'),0,1.62,.06).scale.set(1,1.1,.8)}
-   if(kind==='s3'){const hair=SM('#7a0f2e',{roughness:.45,emissive:'#2a0410'});A(new Je(.4,.8,.12),hair,0,1.55,-.12);A(new Je(.1,.6,.2),hair,-.17,1.62,-.02);A(new Je(.1,.6,.2),hair,.17,1.62,-.02);A(new Qt(.05,.012,4,10),goldM_,-.17,1.7,.02);A(new Qt(.05,.012,4,10),goldM_,.17,1.7,.02)}
+   if(kind==='s3'){const hair=SM('#7a0f2e',{roughness:.45,emissive:'#2a0410'});A(new Je(.4,.8,.12),hair,0,1.55,-.12);A(new Je(.1,.6,.2),hair,-.17,1.62,-.02);A(new Je(.1,.6,.2),hair,.17,1.62,-.02);A(new Qt(.05,.012,4,10),goldM_,-.17,1.7,.02);A(new Qt(.05,.012,4,10),goldM_,.17,1.7,.02);const br=SM('#4a0a1c',{roughness:.6});for(let i=0;i<4;i++)A(new Je(.025,.025,.27),br,-.152,1.76+i*.032,-.01);A(new kn(.012,6,4),goldM_,.05,1.75,.155)}
    G.userData.P=P;return G}
   // =================================== JAMMU & KASHMIR ===================================
   try{const DK=D('kas');if(DK&&DK.g){const g=DK.g,X=DK.cx,Z=DK.cz;hideCones(g);
@@ -7294,7 +7294,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
     const dome=A(new kn(HQ.R,56,28,0,Math.PI*2,0,Math.PI/2),domeM,HQ.cx,0,HQ.cz);dome.visible=false;dome.renderOrder=5;const ringB=A(new Qt(HQ.R,.8,8,96),GL('#7fdcff'),HQ.cx,.6,HQ.cz);ringB.rotation.x=Math.PI/2;ringB.visible=false;
     HQ.dome=dome;HQ.domeM=domeM;HQ.ring=ringB;HQ.a=0;HQ.hold=0;HQ.on=false;
     // Scout 3 greets you at HQ · her wrist-linked 2051 drone swarm powers the light barrier
-    {const s3=scoutFig('s3');s3.position.set(hx(684),0,hz(-108));s3.rotation.y=-Math.PI/2;s3.scale.setScalar(1.7);g.add(s3);const lb=Dt('SCOUT 3 · DRONE TECH',{size:26,color:'#fff',bg:'#7a0f2e',w:420,h:56,scale:9});lb.position.set(hx(684),4.9,hz(-108));g.add(lb);
+    {const s3=scoutFig('s3');s3.position.set(hx(684),0,hz(-108));s3.rotation.y=-Math.PI/2;s3.scale.setScalar(1.7);g.add(s3);const lb=Dt('SCOUT 3 · EARLY BIRD · DRONE SPECIALIST · ALWAYS GOT YOUR BACK',{size:26,color:'#fff',bg:'#7a0f2e',w:1000,h:56,scale:17});lb.position.set(hx(684),4.9,hz(-108));g.add(lb);
      const wr=Ci('#2bff7a',1.6,.9);s3.userData.P.wrist.add(wr);const holo=new Y(new Qt(.35,.03,4,24),GL('#5FF7FF'));holo.rotation.x=Math.PI/2;holo.position.set(0,-.62,0);s3.userData.P.aL.add(holo);
      const dr=[];for(let i=0;i<22;i++){const d=new nt();const b=new Y(new Je(.9,.22,.9),SM('#20262c',{metalness:.6,roughness:.3}));d.add(b);for(const[a,c]of[[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]]){const r=new Y(new st(.32,.32,.03,10),SM('#5a6670'));r.position.set(a,.14,c);d.add(r)}const l=Ci(i%3?'#5FF7FF':'#2bff7a',2.4,.9);l.position.y=-.2;d.add(l);d.position.set(s3.position.x,3,s3.position.z);g.add(d);dr.push({d,p:rnd()*6.28,k:i})}
      HQ.s3={fig:s3,holo,drones:dr,greet:false}}
