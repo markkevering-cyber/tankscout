@@ -7742,11 +7742,11 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    const traffic=[];for(let i=0;i<10;i++){const c=new Y(new Je(4,1.4,2),SM(['#e8242b','#f4f4f4','#1a1a1a','#2a6aff','#ffd24d'][i%5],{metalness:.6,roughness:.3}));g.add(c);traffic.push({o:c,x:X0+Math.random()*L,d:i%2?1:-1,z:Z+(i%2?3.5:-3.5),v:14+Math.random()*8})}Q.traffic=traffic;
    lm((X0+X1)/2,Z,'🌉','PRINCE EDWARD VIADUCT','Prince Edward Viaduct 2051 · Luminous Veil · TTC subway on the lower deck');lm(VX,470,'🌳','DON VALLEY','Don Valley · river, trails and the Ontario Line')}
   // ---------- ONTARIO LINE (Exhibition → Queen St → Don Valley under the viaduct → Science Centre) ----------
-  {const ptsXYZ=[[-1330,30,560],[-1230,32,500],[-1120,34,455],[-900,34,455],[-700,34,455],[-575,32,455],[-536,22,440],[-531,7,405],[-531,6,330],[-531,7,262],[-531,14,214]];
+  {const ptsXYZ=[[-1336,22,702],[-1338,27,632],[-1330,30,560],[-1230,32,500],[-1120,34,455],[-900,34,455],[-700,34,455],[-575,32,455],[-536,22,440],[-531,7,405],[-531,6,330],[-531,7,262],[-531,14,214]];
    const curve=new Nr(ptsXYZ.map(p=>new C(...p)),false,'centripetal');const len=curve.getLength();Q.ol={curve,len};
    A(new zr(curve,Math.floor(len/4),.9,8,false),SM('#2a3038',{metalness:.6,roughness:.4}),0,0,0);const top=[];for(let i=0;i<=200;i++){const p=curve.getPointAt(i/200);top.push(new C(p.x,p.y+1.1,p.z))}A(new zr(new Nr(top),300,.2,6,false),GL('#ff8a1e'),0,0,0);
    for(let i=0;i<=Math.floor(len/30);i++){const p=curve.getPointAt(i*30/len);const onRoad=(Math.abs(p.z-455)<10&&p.x>-1130&&p.x<-560);if(onRoad||p.y<4)continue;A(new st(.8,1.1,p.y-1,8),SM('#c9c6bd'),p.x,(p.y-1)/2,p.z)}
-   const stn=[['EXHIBITION · CNE',0],['QUEEN · DOWNTOWN',.35],['DON VALLEY · VIADUCT',.82],['SCIENCE CENTRE',1]];stn.forEach(([n,u])=>{const p=curve.getPointAt(u);A(new Je(14,.6,8),SM('#e8e8e8'),p.x,p.y-1.2,p.z+5.5);const cp=A(new Je(14,.3,8),new $t({color:'#bfe9ff',transparent:true,opacity:.35}),p.x,p.y+5,p.z+5.5);const l=Dt('🟠 ONTARIO LINE · '+n,{size:24,color:'#fff',bg:'#e2650c',w:560,h:52,scale:13});l.position.set(p.x,p.y+11,p.z);g.add(l);lm(p.x,p.z,'🟠','OL · '+n.split(' · ')[0],'Ontario Line · '+n)});
+   const stn=[['ONTARIO PLACE · SCIENCE CENTRE',0],['EXHIBITION · CNE',.085],['QUEEN · DOWNTOWN',.41],['DON VALLEY · VIADUCT',.84],['DON MILLS',1]];stn.forEach(([n,u])=>{const p=curve.getPointAt(u);A(new Je(14,.6,8),SM('#e8e8e8'),p.x,p.y-1.2,p.z+5.5);const cp=A(new Je(14,.3,8),new $t({color:'#bfe9ff',transparent:true,opacity:.35}),p.x,p.y+5,p.z+5.5);const l=Dt('🟠 ONTARIO LINE · '+n,{size:24,color:'#fff',bg:'#e2650c',w:560,h:52,scale:13});l.position.set(p.x,p.y+11,p.z);g.add(l);lm(p.x,p.z,'🟠','OL · '+n.split(' · ')[0],'Ontario Line · '+n)});
    MAPX.push({pts:ptsXYZ.map(p=>[p[0],p[2]]),col:'#ff8a1e',w:3});MAPX.push({pts:[[-604,330],[-458,330]],col:'#5FF7FF',w:4});
    const mk=()=>{const T_=new nt();for(let c=0;c<4;c++){const b=new Y(new Je(3,2.8,10),SM('#f4f6f8',{metalness:.5,roughness:.25}));b.position.z=-c*10.6;T_.add(b);const s=new Y(new Je(3.05,.45,10),GL('#ff8a1e'));s.position.set(0,-.6,-c*10.6);T_.add(s);const w=new Y(new Je(3.1,.9,8.6),SM('#0b1a24',{emissive:'#36a8c8',emissiveIntensity:.9}));w.position.set(0,.55,-c*10.6);T_.add(w)}const n=new Y(new kn(1.5,12,8),SM('#f4f6f8',{metalness:.5,roughness:.25}));n.scale.set(1,.9,2.2);n.position.z=4.6;T_.add(n);const ug=Ci('#ff8a1e',8,.5);ug.position.y=-1.6;T_.add(ug);g.add(T_);return T_};
    Q.olT=[{o:mk(),u:.05,d:1},{o:mk(),u:.6,d:-1}]}
@@ -8015,6 +8015,142 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    const path=new Nr([new C(-520,.2,578),new C(-560,.2,572),new C(-600,.2,572)]);A(new zr(path,30,.5,6,false),GL('#5FF7FF'),0,0,0);
    V4.label('🔁 TOURIST LOOP ⇄ 🌊 HARBOUR SUBSEA LOOP',-560,18,572,{bg:'#5FF7FF'});
   }catch(e){console.warn('[V5q] harbour transfer',e)}
+  // ---------- MORE TORONTO LANDMARKS: Aga Khan Museum · Luminous Veil · Four Seasons Centre · Union Station hub · Hockey Hall of Fame · Scotiabank Arena · Maple Leaf Gardens · Railway Museum & Roundhouse · Exhibition Place · Ontario Place · Centre Island & island airport ----------
+  try{const white=SM('#f1f2f0',{roughness:.55}),stone=SM('#cdbf9f',{roughness:.85}),brick=SM('#8a4a32',{roughness:.9}),glassC=()=>new $t({color:'#cfeeff',transparent:true,opacity:.35,metalness:.5,roughness:.05,depthWrite:false,side:Bt}),warm=new $t({color:'#ffe0a0',emissive:'#ffb040',emissiveIntensity:.8,roughness:.4});
+   const signT=(txt,col,bg,w)=>{const cv=document.createElement('canvas');cv.width=w||768;cv.height=110;const c=cv.getContext('2d');if(bg){c.fillStyle=bg;c.fillRect(0,0,cv.width,110)}c.fillStyle=col;c.font='800 70px system-ui,Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,cv.width/2,58);const t=new Do(cv);t.colorSpace=Cn;return t};
+   const plate=(txt,col,bg,x,y,z,w,h,ry)=>{const m=A(new Yt(w,h),new Fe({map:signT(txt,col,bg),transparent:!bg,toneMapped:false,side:Bt}),x,y,z);m.rotation.y=ry||0;return m};
+   // Aga Khan Museum · white granite, angled, reflecting pools in a formal garden (top of the Don Valley, north of the viaduct)
+   {const X=-405,Z=205;clear(X-50,X+50,Z-34,Z+80);col(X-34,Z-20,X+34,Z+20);
+    A(new Je(68,16,40),white,X,8,Z);A(new Je(46,10,30),white,X+4,20,Z-2);const cr=A(new Je(18,9,18),new $t({color:'#e8f0f4',metalness:.5,roughness:.15,emissive:'#9adfff',emissiveIntensity:.15}),X-10,27,Z-4);cr.rotation.y=Math.PI/4;
+    A(new Je(14,10,.3),new $t({color:'#2a3440',emissive:'#ffd89a',emissiveIntensity:.5}),X+4,6,Z+20.2);
+    for(const s of[-1,1]){const pl=A(new Yt(26,40),new $t({color:'#1a3450',roughness:.05,metalness:.7}),X+s*18,.1,Z+48);pl.rotation.x=-Math.PI/2}
+    for(let i=0;i<10;i++)for(const s of[-1,1]){A(new st(.3,.4,3,6),SM('#5a3e28'),X+s*36,1.5,Z+30+i*5);A(new kn(1.8,7,5),SM('#4f8a3a'),X+s*36,4,Z+30+i*5)}
+    V4.label('AGA KHAN MUSEUM',X,36,Z,{bg:'#ffffff'});lm(X,Z,'🕌','AGA KHAN','Aga Khan Museum · white granite, reflecting pools, formal garden')}
+   // The Luminous Veil on the Prince Edward Viaduct · glowing faint purple for everyone we couldn't help
+   {const n=60,im=new qt(new Je(.18,9,.18),new Fe({color:'#b56bff',transparent:true,opacity:.45,toneMapped:false,depthWrite:false}),n*2),M=new dt();let k=0;for(let i=0;i<n;i++)for(const s of[-1,1]){M.makeTranslation(-600+i*(142/(n-1)),24+4.5,330+s*8.6);im.setMatrixAt(k++,M)}g.add(im);
+    for(const s of[-1,1])A(new Je(142,.25,.25),new Fe({color:'#d8a8ff',transparent:true,opacity:.6,toneMapped:false}),-529,33.2,330+s*8.6);
+    const gl=Ci('#b56bff',120,.12);gl.position.set(-529,30,330);g.add(gl);Q.veil=gl;
+    V4.label('💜 THE LUMINOUS VEIL · glowing for everyone we couldn\'t help',-529,44,330,{bg:'#d8a8ff'})}
+   // Four Seasons Centre for the Performing Arts · a see-through opera house: the lit stage faces the Tourist Loop
+   {const X=-922,Z=480;clear(X-30,X+30,Z-24,Z+24);col(X-28,Z-20,X+28,Z+20);
+    A(new Je(56,26,40),glassC(),X,13,Z);A(new Je(56,1,40),SM('#2a2f36'),X,26.5,Z);A(new Je(40,10,30),SM('#3a2f2a'),X+8,31,Z);
+    A(new Je(2,24,30),SM('#20100a'),X+22,12,Z);const stg=A(new Je(1,10,18),new $t({color:'#ffd27a',emissive:'#ffb030',emissiveIntensity:1.1}),X+20.8,8,Z);
+    for(let t=0;t<4;t++){const b=A(new st(16-t*.4,16-t*.4,1,24,1,true,Math.PI*.15,Math.PI*.7),warm,X+4,4+t*5,Z);b.rotation.y=Math.PI/2}
+    const stairs=A(new Je(18,.6,6),SM('#e8e8e8'),X-14,10,Z-14);stairs.rotation.z=.4;
+    for(let i=0;i<6;i++)A(new Je(.4,26,.4),SM('#9aa6b2',{metalness:.7}),X-28,13,Z-17+i*7);
+    const sl=Ci('#ffd27a',60,.35);sl.position.set(X,12,Z);g.add(sl);
+    plate('FOUR SEASONS CENTRE','#ffffff',null,X-28.3,23,Z,30,4.2,-Math.PI/2);lm(X,Z,'🎭','FOUR SEASONS','Four Seasons Centre for the Performing Arts · glass opera house');
+    const R_=V4.rides&&V4.rides.tourist;if(R_)R_.zones=[{test:p=>Math.hypot(p.x-X,p.z-Z)<85&&p.y<100,cap:'<b>FOUR SEASONS CENTRE</b>Glass opera house · the stage glows for the Tourist Loop',fov:66}].concat(R_.zones||[])}
+   // Union Station · grand colonnade, glass train hall, the hub where GO, maglev, UP Express, streetcars and the Tourist Loop meet
+   {const X=-640,Z=576;clear(X-32,X+32,Z-12,Z+22);col(X-28,Z-9,X+28,Z+9);
+    A(new Je(56,16,18),stone,X,8,Z);A(new Je(58,2,20),SM('#bfb08f'),X,17,Z);A(new Je(30,4,14),stone,X,20,Z);
+    for(let i=0;i<14;i++)A(new st(.9,1,13,10),SM('#e2d6bc'),X-24+i*3.7,6.5,Z-9.8);
+    const hall=A(new st(9,9,50,20,1,true,0,Math.PI),glassC(),X,16,Z+14);hall.rotation.z=Math.PI/2;
+    plate('UNION STATION','#3a2e1e',null,X,15,Z-10.2,30,3.4,Math.PI);
+    const tr=new nt();for(let i=0;i<5;i++){const c=new Y(new Je(14,4.4,3.2),new $t({color:i===0?'#f4f6f8':'#e8eef0',metalness:.4,roughness:.3}));c.position.x=-i*14.8;tr.add(c);const s_=new Y(new Je(14.1,.8,3.26),GL('#8EE02A'));s_.position.set(-i*14.8,-.6,0);tr.add(s_);const w=new Y(new Je(13,.6,3.28),GL('#bff6ff'));w.position.set(-i*14.8,1,0);tr.add(w)}
+    tr.position.set(-900,2.4,594);g.add(tr);Q.goT=tr;A(new Je(520,.2,6),SM('#4a4038'),-690,.12,594);for(const s of[-1,1])A(new Je(520,.15,.2),SM('#9aa'),-690,.25,594+s*1.4);
+    const st2=Dt('🚉 UNION · GO · UP EXPRESS · MAGLEV · STREETCARS · TOURIST LOOP',{size:28,color:'#061006',bg:'#8EE02A',w:1024,h:64,scale:44});st2.position.set(X,30,Z);g.add(st2);
+    lm(X,Z,'🚉','UNION STATION','Union Station · GO, maglev, UP Express, streetcars & Tourist Loop hub');
+    let gt=0;Ji.push((t,d)=>{gt=(gt+(d||.016))%46;const k=gt<14?gt/14:gt<22?1:gt<36?1+(gt-22)/14:2;const x=k<=1?-1000+400*(1-(1-k)*(1-k)):k<2?-600+520*((k-1)*(k-1)):-80;tr.position.x=x;tr.visible=x<-440})}
+   // Hockey Hall of Fame · ornate old bank hall at Front & Yonge
+   {const X=-712,Z=566;clear(X-12,X+12,Z-9,Z+9);col(X-10,Z-7,X+10,Z+7);A(new Je(20,12,14),stone,X,6,Z);A(new kn(5,14,8,0,Math.PI*2,0,Math.PI/2),SM('#7aa08a',{metalness:.5}),X,12,Z);for(let i=0;i<4;i++)A(new st(.6,.6,10,8),SM('#e2d6bc'),X-6+i*4,5,Z-7.4);
+    plate('HOCKEY HALL OF FAME','#ffffff','#1a2a4a',X,14.5,Z-7.3,16,2.2,Math.PI);lm(X,Z,'🏒','HOCKEY HOF','Hockey Hall of Fame · Front & Yonge')}
+   // Scotiabank Arena (the old Air Canada Centre) · transparent glass bowl on the waterfront
+   {const X=-820,Z=620;clear(X-34,X+34,Z-24,Z+24);col(X-30,Z-20,X+30,Z+20);A(new Je(70,.6,50),SM('#9aa3aa'),X,.3,Z);
+    const bowl=A(new st(26,28,22,32),glassC(),X,11,Z);bowl.scale.z=.72;const rf=A(new st(27,27,1.5,32),SM('#3a3f46',{metalness:.6}),X,22.6,Z);rf.scale.z=.72;
+    const ice=A(new Je(26,.3,12),new $t({color:'#e8f6ff',emissive:'#9adfff',emissiveIntensity:.4}),X,1.2,Z);for(let t=0;t<3;t++){const r=A(new Qt(16+t*3,1,6,32),new $t({color:'#c8303a',emissive:'#5a0a10'}),X,3+t*4,Z);r.rotation.x=Math.PI/2;r.scale.y=.72}
+    const scr=A(new Je(30,9,.4),new $t({color:'#111',emissive:'#3a6aff',emissiveIntensity:.6}),X,14,Z-18.6);
+    plate('SCOTIABANK ARENA','#ffffff','#b0101a',X,21,Z-19,24,2.6,Math.PI);V4.label('SCOTIABANK ARENA · the old Air Canada Centre',X,32,Z,{bg:'#ff3b5c'});lm(X,Z,'🏟','ARENA','Scotiabank Arena (Air Canada Centre) · glass bowl on the waterfront')}
+   // Maple Leaf Gardens · Carlton & Church
+   {const X=-655,Z=352;clear(X-20,X+20,Z-20,Z+20);col(X-18,Z-18,X+18,Z+18);A(new Je(36,14,36),new $t({map:rep(tex(64,64,(c,w,h)=>{c.fillStyle='#b5764a';c.fillRect(0,0,w,h);c.fillStyle='#9a5e38';for(let y=0;y<h;y+=6)c.fillRect(0,y,w,1)}),6,2),roughness:.9}),X,7,Z);
+    const dm=A(new kn(20,24,10,0,Math.PI*2,0,Math.PI/2),SM('#d8d2c6'),X,14,Z);dm.scale.y=.32;plate('MAPLE LEAF GARDENS','#ffffff','#163a8a',X,9,Z+18.3,24,3,0);lm(X,Z,'🍁','MLG','Maple Leaf Gardens · Carlton & Church')}
+   // Toronto Railway Museum · Roundhouse Park with turntable, water tower, little station, and a futuristic mini train for kids circling the grounds
+   {const X=-960,Z=592;clear(X-44,X+44,Z-40,Z+44);const deck=A(new st(46,46,.6,48),SM('#6f9a4a',{roughness:1}),X,.3,Z);
+    for(let i=0;i<16;i++){const a=Math.PI*.05+i*(Math.PI*1.25/16);const b=A(new Je(10,6,9),brick,X+Math.cos(a)*26,3,Z-Math.sin(a)*26);b.rotation.y=a+Math.PI/2;A(new Je(10.6,.5,9.6),SM('#4a4e54'),X+Math.cos(a)*26,6.2,Z-Math.sin(a)*26).rotation.y=a+Math.PI/2}
+    const tt=A(new st(9,9,.5,32),SM('#8a8070'),X,.6,Z);const br=A(new Je(18,.6,2),SM('#3a3a3a'),X,.9,Z);Q.turn=br;
+    A(new st(2,2,8,10),SM('#5a4a3a'),X+30,4,Z+20);A(new st(3.4,3.4,4,12),SM('#3a8a4a'),X+30,10,Z+20);
+    A(new Je(8,4,6),brick,X-28,2,Z+24);const cone=A(new yi(3.6,5,12),SM('#c8ccd2',{metalness:.6}),X-28,6.5,Z+21);
+    const loop=new Qt(40,.25,6,96);const tk=A(loop,SM('#6a5a4a'),X,.7,Z);tk.rotation.x=Math.PI/2;
+    const mini=new nt();g.add(mini);for(let i=0;i<5;i++){const c=new Y(new Je(2.4,1.2,1.4),i===0?new $t({color:'#f4f6f8',metalness:.5,roughness:.2}):SM(['#8EE02A','#5FF7FF','#ff4fd8','#ffd24d'][i%4]));c.userData.i=i;mini.add(c);const gl=new Y(new Je(2.5,.2,1.45),GL('#5FF7FF'));gl.position.y=-.5;c.add(gl)}Q.mini=mini;
+    Ji.push((t)=>{if(Q.turn)Q.turn.rotation.y=t*.15;mini.children.forEach(c=>{const a=t*.35-c.userData.i*.075;c.position.set(X+Math.cos(a)*40,1.5,Z+Math.sin(a)*40);c.rotation.y=-a})});
+    V4.label('🚂 TORONTO RAILWAY MUSEUM · ROUNDHOUSE PARK',X,18,Z,{bg:'#ffd24d'});lm(X,Z,'🚂','ROUNDHOUSE','Toronto Railway Museum · roundhouse, turntable, mini futuristic train for kids')}
+   // Exhibition Place · Princes' Gates
+   {const X=-1290,Z=556;clear(X-22,X+22,Z-10,Z+10);A(new Je(10,18,8),stone,X,9,Z);A(new Je(6,10,6),stone,X,23,Z);for(const s of[-1,1]){A(new Je(26,8,4),stone,X,4,Z+s*14);for(let i=0;i<5;i++)A(new st(.7,.7,9,8),SM('#e2d6bc'),X-3,4.5,Z+s*(6+i*4))}
+    V4.label('EXHIBITION PLACE · CNE · PRINCES\' GATES',X,36,Z,{bg:'#ffd24d'});lm(X,Z,'🎡','EXHIBITION','Exhibition Place · CNE grounds · Ontario Line terminus bridge')}
+   // Ontario Place 2051 · Cinesphere, pods on stilts, new Science Centre, glass spa domes, marina · Ontario Line bridge lands here
+   {const W1=A(new st(1,1,1.2,40),SM('#6fa84a',{roughness:1}),-1330,.4,705);W1.scale.set(70,1,34);const W2=A(new st(1,1,1.2,40),SM('#6fa84a',{roughness:1}),-1440,.4,700);W2.scale.set(45,1,36);
+    const cs=A(new kn(14,28,16,0,Math.PI*2,0,Math.PI/1.6),new $t({color:'#f4f6f8',metalness:.6,roughness:.3,emissive:'#ffffff',emissiveIntensity:.08}),-1300,1,712);
+    {const n=160,im=new qt(new kn(.28,6,4),new Fe({color:'#fff6d8',toneMapped:false}),n),M=new dt();for(let i=0;i<n;i++){const y=1-(i/(n-1))*1.2,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.39996;M.makeTranslation(-1300+Math.cos(a)*r*14.2,1+Math.max(0,y)*14.2,712+Math.sin(a)*r*14.2);im.setMatrixAt(i,M)}g.add(im)}
+    for(let i=0;i<4;i++){const px=-1365+i*16;A(new Je(13,6,13),white,px,13,738);for(const[dx,dz]of[[-4,-4],[4,4],[-4,4],[4,-4]])A(new st(.5,.5,10,6),SM('#9aa6b2'),px+dx,5,738+dz)}
+    {const OX=-1235,OZ=668;A(new Je(40,16,26),white,OX,12,OZ);for(let i=0;i<10;i++){const w=A(new Je(6,5,.3),new $t({color:'#bfe9ff',emissive:'#ffe0a0',emissiveIntensity:.5}),OX-17+i*3.8,12+((i%2)*3-1.5),OZ-13.2);w.rotation.z=(i%2?.4:-.4)}for(const[dx,dz]of[[-16,-10],[16,10],[-16,10],[16,-10]])A(new st(.8,.8,6,8),SM('#9aa6b2'),OX+dx,3,OZ+dz);V4.label('ONTARIO SCIENCE CENTRE · AT ONTARIO PLACE',OX,30,OZ,{bg:'#5FF7FF'})}
+    for(const[x,z,r]of[[-1450,690,12],[-1428,712,10],[-1462,716,9]]){A(new kn(r,18,10,0,Math.PI*2,0,Math.PI/2),glassC(),x,1,z)}
+    for(let i=0;i<14;i++){A(new Je(2,1.2,5),SM(i%2?'#ffffff':'#e8f0f4'),-1300+(i%7)*9,.8,758+((i/7)|0)*10);A(new st(.08,.08,8,4),SM('#ddd'),-1300+(i%7)*9,5,758+((i/7)|0)*10)}A(new Je(70,.4,2),SM('#8a6a4a'),-1273,.5,763);
+    V4.label('ONTARIO PLACE 2051 · CINESPHERE · PODS · MARINA',-1330,34,705,{bg:'#5FF7FF'});lm(-1330,705,'🌐','ONTARIO PLACE','Ontario Place · Cinesphere, pods, marina, new Science Centre · Ontario Line bridge');
+    // Ontario Line harbour bridge (cable-stayed) from Exhibition to Ontario Place
+    A(new Je(10,.8,140),SM('#d8dde2',{metalness:.5}),-1336,19.5,632);A(new st(1,1.4,48,10),SM('#eef2f5',{metalness:.5}),-1336,24,632);for(let i=-3;i<=3;i++){if(!i)continue;const c=A(new Je(.15,.15,Math.hypot(i*18,26)),SM('#ccc'),-1336,34,632+i*9);c.rotation.x=Math.atan2(26,i*18)}}
+   // Centre Island & the island airport (west end)
+   {const IX=-560,IZ=815;const isl=A(new st(1,1,1.4,48),SM('#5f9e3a',{roughness:1}),IX,.3,IZ);isl.scale.set(340,1,52);const bch=A(new st(1,1,1.2,48),SM('#e8d8a8',{roughness:1}),IX,.2,IZ);bch.scale.set(346,1,58);
+    let sd=9;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const tr=[];for(let i=0;i<150;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());tr.push([IX+Math.cos(a)*r*320,IZ+Math.sin(a)*r*44])}
+    const im1=new qt(new st(.4,.6,4,5),SM('#5a3e28'),tr.length),im2=new qt(new kn(3.2,7,5),SM('#3f8a34',{roughness:1}),tr.length),M=new dt();tr.forEach(([x,z],i)=>{M.makeTranslation(x,2.5,z);im1.setMatrixAt(i,M);M.makeTranslation(x,6,z);im2.setMatrixAt(i,M)});g.add(im1);g.add(im2);
+    const fw=new nt();fw.position.set(IX+60,0,IZ-10);g.add(fw);const wh=new Y(new Qt(12,.4,6,40),GL('#ff4fd8'));wh.position.y=14;fw.add(wh);for(let i=0;i<8;i++){const sp=new Y(new Je(.2,24,.2),SM('#ddd'));sp.position.y=14;sp.rotation.z=i*Math.PI/8;fw.add(sp)}A(new Je(1,14,1),SM('#ccc'),IX+60,7,IZ-10);Q.fw=wh;
+    A(new Je(30,.8,6),SM('#8a6a4a'),IX,.6,IZ-56);V4.label('🏝 CENTRE ISLAND · beaches, Centreville, ferries',IX,24,IZ,{bg:'#8EE02A'});lm(IX,IZ,'🏝','CENTRE ISLAND','Toronto Islands · Centre Island · Centreville');
+    const AX=-1020,AZ=780;const ai=A(new st(1,1,1.4,40),SM('#7aa85a',{roughness:1}),AX,.3,AZ);ai.scale.set(150,1,40);
+    const rw=A(new Yt(220,18),SM('#2b2e33'),AX,1.05,AZ);rw.rotation.x=-Math.PI/2;for(let i=0;i<10;i++)A(new Je(8,.05,1),SM('#f2f2f2'),AX-95+i*21,1.1,AZ);
+    A(new Je(34,8,14),new $t({color:'#cfeeff',transparent:true,opacity:.6,metalness:.4,emissive:'#ffd89a',emissiveIntensity:.25}),AX+40,4.5,AZ-24);
+    for(const dx of[-20,0,20]){const pl=new nt();const f=new Y(new st(1.2,1.2,14,10),SM('#f4f6f8'));f.rotation.z=Math.PI/2;pl.add(f);const w=new Y(new Je(2.4,.3,18),SM('#f4f6f8'));w.position.y=.8;pl.add(w);const tl=new Y(new Je(2.2,3,.3),SM('#1a3a8a'));tl.position.set(-6.5,1.8,0);pl.add(tl);for(const s of[-1,1]){const p_=new Y(new st(.2,.2,3,6),GL('#5FF7FF'));p_.rotation.z=Math.PI/2;p_.position.set(1.6,.8,s*4.5);pl.add(p_)}pl.position.set(AX+40+dx,2.4,AZ-8);g.add(pl)}
+    V4.label('✈ BILLY BISHOP ISLAND AIRPORT',AX,22,AZ,{bg:'#5FF7FF'});lm(AX,AZ,'🛩','ISLAND AIRPORT','Billy Bishop Toronto City Airport · west end of the islands');
+    Ji.push(t=>{if(Q.fw)Q.fw.rotation.z=t*.25;if(Q.veil)Q.veil.material.opacity=.09+.04*Math.sin(t*.8)})}
+  }catch(e){console.warn('[V5q] landmarks 2',e)}
+  // ---------- SKIES 2051: Arrow-style VTOL delta jets (Billy Bishop & Pearson), laser-blade helicopters (blue = passenger, red/blue = emergency), Ontario Line arch bridge, Port Lands park ----------
+  try{const SKY={};Q.sky=SKY;
+   // original delta-wing VTOL design inspired by the unscrapped-Arrow dream: white, red stripe, glowing lift fans
+   const delta=()=>{const j=new nt();const w=new $t({color:'#f4f6f8',metalness:.55,roughness:.25}),red=new $t({color:'#d8262e',emissive:'#5a0a10',metalness:.4});
+    const f=new Y(new st(1.3,1.7,26,14),w);f.rotation.z=Math.PI/2;j.add(f);const n=new Y(new yi(1.3,9,14),w);n.rotation.z=-Math.PI/2;n.position.x=17.4;j.add(n);
+    const cp=new Y(new kn(1.2,12,8),new $t({color:'#1a3a5a',metalness:.7,roughness:.05}));cp.scale.set(2.6,.8,.9);cp.position.set(8,1.3,0);j.add(cp);
+    const sh=new oi();sh.moveTo(6,0);sh.lineTo(-12,13);sh.lineTo(-13,13);sh.lineTo(-13,-13);sh.lineTo(-12,-13);sh.lineTo(6,0);const wg=new Y(new Mi(sh,{depth:.5,bevelEnabled:false}),w);wg.rotation.x=Math.PI/2;wg.position.y=-.4;j.add(wg);
+    const fs=new oi();fs.moveTo(0,0);fs.lineTo(-9,8);fs.lineTo(-11,8);fs.lineTo(-11,0);fs.lineTo(0,0);const fin=new Y(new Mi(fs,{depth:.35,bevelEnabled:false}),w);fin.position.set(-1,1,-.17);j.add(fin);
+    for(const s of[-1,1]){const st_=new Y(new Je(20,.12,.6),red);st_.position.set(-3,-.1,s*5.5);st_.rotation.y=s*.62;j.add(st_);const lf=new Y(new st(2.2,2.2,.3,20),GL('#5FF7FF'));lf.position.set(-5,-.8,s*6);j.add(lf);const ex=new Y(new st(.9,.9,.4,12),GL('#ff8a2a'));ex.rotation.z=Math.PI/2;ex.position.set(-13.3,0,s*1);j.add(ex)}
+    const glow=Ci('#5FF7FF',18,.35);glow.position.y=-2;j.add(glow);j.userData.glow=glow;j.scale.setScalar(1.3);g.add(j);return j};
+   // path: rest on pad → vertical lift → hover & turn → transition to forward flight → away; then the reverse to land
+   const vtol=(px,pz,hd,len)=>{const j=delta(),o={j,px,pz,hd,t:Math.random()*len,len};SKY[px+','+pz]=o;return o};
+   const V=[vtol(-985,772,Math.PI,34),vtol(-1055,772,0,34),vtol(-1560,-640,Math.PI/2,40)];V[1].t=17;
+   const step=(o,dt)=>{o.t=(o.t+dt)%o.len;const t=o.t,j=o.j,dx=Math.cos(o.hd),dz=-Math.sin(o.hd);let x=o.px,y=2.6,z=o.pz,vis=true,glow=.35;
+    if(t<3){}else if(t<9){y=2.6+(t-3)/6*42;glow=.8}else if(t<11){y=44.6}else if(t<17){const k=t-11;x+=dx*k*k*9;z+=dz*k*k*9;y=44.6+k*k*1.4;glow=.6;vis=k<5.6}
+    else if(t<o.len-12){vis=false}else if(t<o.len-6){const k=o.len-6-t;x+=dx*-k*k*9;z+=dz*-k*k*9;y=44.6+k*k*1.4;glow=.6}else{y=2.6+Math.max(0,(o.len-t)-0)/6*42;glow=.8}
+    j.visible=vis;j.position.set(x,y,z);j.rotation.y=o.hd+(t>=o.len-6||t<3?0:0);j.rotation.z=t>11&&t<17?.12:0;j.userData.glow.material.opacity=glow*(.8+.2*Math.sin(t*20))};
+   for(const o of V){const pd=A(new st(10,10,.5,32),SM('#2a2e34'),o.px,.9,o.pz);const r=A(new Qt(10.4,.35,6,40),GL('#ff3b5c'),o.px,1.2,o.pz);r.rotation.x=Math.PI/2}
+   V4.label('🛫 VTOL ARROWS · vertical take-off jets',-1020,30,772,{bg:'#ff3b5c'});
+   // laser-blade helicopters
+   const heli=(blades,body,lab)=>{const h=new nt();const bm=new $t({color:body,metalness:.6,roughness:.25});const b=new Y(new kn(2.6,16,12),bm);b.scale.set(1.7,.9,1);h.add(b);const cp=new Y(new kn(1.9,12,8),new $t({color:'#1a3a5a',metalness:.7,roughness:.05}));cp.position.set(2.4,.4,0);cp.scale.set(1,.7,.9);h.add(cp);
+    const tb=new Y(new st(.35,.6,8,8),bm);tb.rotation.z=Math.PI/2;tb.position.set(-7,.4,0);h.add(tb);const tf=new Y(new Je(1.6,2.4,.2),bm);tf.position.set(-10.6,1.4,0);h.add(tf);
+    const rot=new nt();rot.position.y=2.6;h.add(rot);blades.forEach((c,i)=>{const bl=new Y(new Je(15,.12,.5),new Fe({color:c,transparent:true,opacity:.85,toneMapped:false}));bl.rotation.y=i*Math.PI/blades.length;rot.add(bl)});
+    const disc=new Y(new st(7.5,7.5,.05,32),new Fe({color:blades[0],transparent:true,opacity:.12,toneMapped:false,depthWrite:false}));rot.add(disc);
+    const tr=new nt();tr.position.set(-10.6,1.4,.3);h.add(tr);for(let i=0;i<2;i++){const tb2=new Y(new Je(.12,3,.2),new Fe({color:blades[blades.length-1],toneMapped:false}));tb2.rotation.z=i*Math.PI/2;tr.add(tb2)}
+    for(const s of[-1,1]){const sk=new Y(new Je(6,.2,.2),SM('#888'));sk.position.set(0,-2.4,s*1.6);h.add(sk)}
+    const L1=Ci(blades[0],6,.9),L2=Ci(blades[1]||blades[0],6,.9);L1.position.set(0,-1.6,1.6);L2.position.set(0,-1.6,-1.6);h.add(L1);h.add(L2);
+    if(lab){const t=Dt(lab,{size:28,color:'#ffffff',bg:'#a0101a',w:384,h:60,scale:11});t.position.y=7;h.add(t)}
+    h.scale.setScalar(1.3);h.userData={rot,tr,L1,L2};g.add(h);return h};
+   const amb=heli(['#ff2a3a','#2a6aff','#ff2a3a','#2a6aff'],'#f4f6f8','🚁 AIR AMBULANCE'),tour=heli(['#3a8aff','#3a8aff','#3a8aff'],'#1a2a3a',null),pol=heli(['#2a6aff','#ff2a3a','#2a6aff','#ff2a3a'],'#0f1824','🚁 POLICE AIR UNIT');
+   // Pearson's helipad air taxi gets blue passenger laser blades
+   try{(Q.evR||[]).forEach(b=>{b.material=new Fe({color:'#3a8aff',transparent:true,opacity:.85,toneMapped:false});b.scale.set(1.6,1,1)})}catch(_){}
+   // Ontario Line: white tied-arch bridge where the line drops into the Don Valley (Lower Don style)
+   {const cx=-600,cz=455,span=96;const pts=[];for(let i=0;i<=24;i++){const u=i/24;pts.push(new C(cx-span/2+span*u,34+Math.sin(u*Math.PI)*26,cz))}const arc=new Nr(pts);for(const s of[-1,1]){const m=new Y(new zr(arc,48,1.1,8,false),SM('#f1f3f5',{metalness:.4}));m.position.z=s*5;g.add(m)}
+    for(let i=1;i<24;i++){const p=pts[i];for(const s of[-1,1]){const h_=p.y-34;if(h_<1)continue;A(new Je(.15,h_,.15),SM('#ccc'),p.x,34+h_/2,cz+s*5)}}for(let i=2;i<23;i+=4){const p=pts[i];A(new Je(1,1,10),SM('#f1f3f5'),p.x,p.y,cz)}
+    V4.label('ONTARIO LINE · DON RIVER ARCH BRIDGE',cx,66,cz,{bg:'#ff8a2a'})}
+   // Port Lands · Biidaasige Park: re-naturalized river mouth with meanders and red-and-white arch bridges
+   {const PX=-360,PZ=650;const land=A(new st(1,1,1.2,40),SM('#6f9a4a',{roughness:1}),PX,.3,PZ);land.scale.set(130,1,60);
+    const rv=new Nr([[-470,605],[-430,625],[-400,655],[-360,640],[-330,612],[-300,630],[-270,660],[-230,680]].map(([x,z])=>new C(x,.95,z)));const rib=new Y(new zr(rv,120,7,4,false),new $t({color:'#2f86b8',roughness:.1,metalness:.4}));rib.scale.y=.05;rib.position.y=.9;g.add(rib);
+    for(const[x,z,ry]of[[-400,655,.4],[-300,630,-.3]]){const bg=new nt();bg.position.set(x,0,z);bg.rotation.y=ry;g.add(bg);const deck=new Y(new Je(4,.5,30),SM('#d8d8d8'));deck.position.y=3;bg.add(deck);
+     for(const[s,c]of[[-1,'#f4f6f8'],[1,'#d8262e']]){const a=[];for(let i=0;i<=12;i++){const u=i/12;a.push(new C(s*2,3+Math.sin(u*Math.PI)*8,-15+30*u))}bg.add(new Y(new zr(new Nr(a),24,.35,6,false),SM(c)))}}
+    for(let i=0;i<40;i++){const a=i*2.4,r=20+((i*37)%50);A(new kn(2.2,6,5),SM(i%3?'#5a8a2a':'#7aa83a',{roughness:1}),PX+Math.cos(a)*r*2,2,PZ+Math.sin(a)*r*.7)}
+    V4.label('🌿 BIIDAASIGE PARK · PORT LANDS',PX,22,PZ,{bg:'#8EE02A'});lm(PX,PZ,'🌿','PORT LANDS','Biidaasige Park · re-naturalized Don River mouth, red & white arch bridges')}
+   Ji.push((t,d)=>{const dt=Math.min(.1,d||.016);V.forEach(o=>step(o,dt));
+    const fl=Math.sin(t*12)>0;
+    amb.position.set(-760+Math.cos(t*.12)*230,120+Math.sin(t*.5)*6,440+Math.sin(t*.12)*200);amb.rotation.y=-t*.12-Math.PI/2;
+    tour.position.set(-880+Math.cos(-t*.18)*90,150,545+Math.sin(-t*.18)*90);tour.rotation.y=t*.18+Math.PI/2;
+    pol.position.set(-1000+Math.cos(t*.09)*420,140,200+Math.sin(t*.09)*320);pol.rotation.y=-t*.09-Math.PI/2;
+    [amb,tour,pol].forEach(h=>{h.userData.rot.rotation.y=t*22;h.userData.tr.rotation.z=t*30;h.userData.L1.material.opacity=fl?1:.15;h.userData.L2.material.opacity=fl?.15:1})});
+  }catch(e){console.warn('[V5q] skies',e)}
   // ---------- TOURIST LOOP · LANDMARK ROUTE (Front → Bay → Queen → Yonge · Bloor past the ROM · Spadina swing past the AGO) ----------
   try{clear(-800,-690,574,594);clear(-824,-798,450,586);clear(-812,-700,438,460);clear(-712,-694,410,450);clear(-880,-740,262,288);clear(-986,-956,300,380);
    const R_=V4.rides&&V4.rides.tourist;if(R_){const near=(x,z,r)=>p=>Math.hypot(p.x-x,p.z-z)<r&&p.y>20&&p.y<90;
