@@ -7627,7 +7627,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   const fire=(v)=>{const b=POOL.find(p=>p.t<=0);if(!b)return;const side=(Math.random()<.5?-1:1)*(3.2+Math.random()*4.5),fwd=Math.random()*10-2;
    A.set(v.x+Math.sin(v.h)*2.6,1.35,v.z+Math.cos(v.h)*2.6);const rx=Math.cos(T.h),rz=-Math.sin(T.h);B.set(T.x+rx*side+Math.sin(T.h)*fwd,.15+Math.random()*1.4,T.z+rz*side+Math.cos(T.h)*fwd);
    D.subVectors(B,A);const L=D.length()+18;D.normalize();B.copy(A).addScaledVector(D,L);B.y=Math.max(0,B.y);
-   b.g.position.copy(A).addScaledVector(D,L/2);b.g.quaternion.setFromUnitVectors(up,D);b.g.scale.set(1,L,1);b.g.visible=true;b.t=.28;b.hit.position.copy(B);b.hit.visible=true;try{Wt('zap')}catch(_){}};
+   b.g.position.copy(A).addScaledVector(D,L/2);b.g.quaternion.setFromUnitVectors(up,D);b.g.scale.set(1,L,1);b.g.visible=true;b.t=.28;b.hit.position.copy(B);b.hit.visible=true;try{Wt('zap')}catch(_){}try{window.__tsEscortBlock&&window.__tsEscortBlock(A,D,L)}catch(_){}};
   window.__tsVipFire=fire;
   Ji.push((now,dt)=>{try{dt=Math.min(dt||.016,.1);POOL.forEach(p=>{if(p.t>0){p.t-=dt;const a=Math.max(0,p.t/.28);p.core.material.opacity=a;p.glow.material.opacity=.45*a;p.hit.material.opacity=.9*a;p.hit.scale.setScalar(6*(1.4-a*.4));if(p.t<=0){p.g.visible=false;p.hit.visible=false}}});
    if(!pa||I.mode!=='drive')return;qi.forEach(v=>{if(!v.active||v.stun>0||!v.g.visible)return;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d>110||d<8)return;v._lz=(v._lz||1+Math.random()*2)-dt;if(v._lz<=0){v._lz=1.4+Math.random()*2.2;fire(v)}})}catch(_){}});
@@ -7651,6 +7651,22 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    P5.roadLights=all.length;seen=cn.length};
   Ji.push(()=>{if(++tick%45)return;if(document.getElementById('loading'))return;if(cn.length!==seen){try{build()}catch(e){console.warn('[V5p] road lights',e);seen=cn.length}}});
  })()}catch(err){console.warn('[V5p] road lights',err)}
+
+ // ================= V5p · SCOUT 3 DRONE ESCORT · whenever the VIPs chase you, anywhere in the world, her drones fly alongside and knock their lasers away =================
+ try{(()=>{const E={on:false,drones:[],flash:[],toastT:0};window.__tsEscort=E;
+  const mk=i=>{const d=new nt();const b=new Y(new Je(.9,.22,.9),new $t({color:'#20262c',metalness:.6,roughness:.3}));d.add(b);const ring=new Y(new Qt(.75,.05,6,24),new Fe({color:i%2?'#5FF7FF':'#2bff7a',toneMapped:false}));ring.rotation.x=Math.PI/2;d.add(ring);
+   for(const[a,c]of[[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]]){const r=new Y(new st(.32,.32,.03,10),new Fe({color:'#7a0f2e',toneMapped:false,transparent:true,opacity:.8}));r.position.set(a,.14,c);d.add(r)}
+   const l=Ci(i%2?'#5FF7FF':'#2bff7a',3,.9);l.position.y=-.25;d.add(l);const sh=new Y(new kn(1.1,16,10),new Fe({color:'#5FF7FF',transparent:true,opacity:0,blending:jt,depthWrite:false,toneMapped:false}));d.add(sh);d.userData={sh,ph:i*Math.PI/2,t:0,dart:null};d.visible=false;d.scale.setScalar(1.4);Ee.add(d);return d};
+  for(let i=0;i<4;i++)E.drones.push(mk(i));
+  const tmp=new C;
+  window.__tsEscortBlock=(A,D,L)=>{if(!E.on)return;const d=E.drones.reduce((b,x)=>(x.userData.dart?b:(!b||x.position.distanceTo(A)<b.position.distanceTo(A)?x:b)),null);if(!d)return;
+   const toCar=Math.hypot(T.x-A.x,T.z-A.z);tmp.copy(A).addScaledVector(D,Math.max(2,toCar-5));tmp.y=Math.max(1.6,tmp.y);d.userData.dart={p:tmp.clone(),t:.35};d.userData.sh.material.opacity=.75;d.userData.sh.scale.setScalar(.6)};
+  Ji.push((t,dt)=>{try{dt=Math.min(dt||.016,.1);const chasing=(typeof pa!=='undefined'&&pa)&&qi.some(v=>v.active&&v.g.visible)&&I.mode==='drive'&&!V4.active;
+   if(chasing&&!E.on){E.on=true;E.drones.forEach((d,i)=>{d.visible=true;d.position.set(T.x,(T.y||0)+8,T.z)});if(E.toastT<=0){E.toastT=40;try{wn('🛡 SCOUT 3 · DRONE ESCORT DEPLOYED · "I’ve got your back, TankScout."')}catch(_){}}}
+   if(!chasing&&E.on){E.on=false;E.drones.forEach(d=>d.visible=false)}E.toastT-=dt;if(!E.on)return;
+   E.drones.forEach((d,i)=>{const u=d.userData;if(u.dart){u.dart.t-=dt;d.position.lerp(u.dart.p,1-Math.exp(-dt*22));if(u.dart.t<=0)u.dart=null}else{const a=t*1.6+u.ph,r=4.2+Math.sin(t*2+i)*.6;tmp.set(T.x+Math.cos(a)*r,(T.y||0)+2.4+Math.sin(t*3+i)*.5,T.z+Math.sin(a)*r);d.position.lerp(tmp,1-Math.exp(-dt*6))}
+    d.rotation.y=t*4;u.sh.material.opacity=Math.max(0,u.sh.material.opacity-dt*2.2);u.sh.scale.setScalar(.6+(.75-u.sh.material.opacity)*1.6)})}catch(_){}});
+ })()}catch(err){console.warn('[V5p] drone escort',err)}
 
  // ================= V5q · DOWNTOWN LANDMARKS · SUPERTALL SKYLINE (2051) · DON VALLEY + FUTURE PRINCE EDWARD VIADUCT · ONTARIO LINE · map layer =================
  try{(()=>{const Q={};window.__tsQ=Q;
