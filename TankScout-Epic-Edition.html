@@ -150,9 +150,9 @@ body.desk #bl,body.desk #br,body.desk #bg,body.desk #bb{display:none}
 <button class="gb" id="g4">🎯 CURRENT MISSION<small id="g4s"></small></button>
 <button class="cta sec" id="g5">BEACON OFF</button><button class="cta sec" id="gcl">CLOSE</button></div>
 <div id="phone"><div class="notch"></div><div class="bar"><span>TankScout Cam</span><span>&#9679;&#9679;&#9679; 5G</span></div><div id="phloc"></div>
-<div id="phs" class="cam"><div id="box"></div><div id="phhint"></div><div class="mode">PRICE SIGN</div><button id="shutter" aria-label="Snap"></button>
-<div id="ocrw"><div id="ocr"></div><div class="btns"><button id="retake">RETAKE</button><button id="submit">SUBMIT → NETWORK</button></div></div>
-<div id="upw"><div class="t">Uploading to the TankScout network…</div><div style="background:#1a2a1e;border-radius:4px"><div id="upb"></div></div></div>
+<div id="phs" class="cam"><div id="box"></div><div id="phhint"></div><div class="mode">PRICE SIGN · SIMULATED CAMERA</div><button id="shutter" aria-label="Snap"></button>
+<div id="ocrw"><div id="ocr"></div><div class="btns"><button id="retake">RETAKE</button><button id="submit">SUBMIT REPORT</button></div></div>
+<div id="upw"><div class="t">Logging your report in-game… (simulated · nothing leaves your device)</div><div style="background:#1a2a1e;border-radius:4px"><div id="upb"></div></div></div>
 <div id="phdone"></div></div><div id="phflash"></div></div>
 <div id="title">
  <div class="k1">AN ORIGINAL CANADIAN GAME · TANKSCOUT.CA</div>
@@ -5371,7 +5371,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   {key:'ny',name:'NEW YORK',flag:'🗽',cx:20000,cz:0,sky:'#0a1430',fog:'#0d1a3a',fd:5e-4,ground:'#1d2530',pal:['#3e4a5c','#55657a','#2f3a4a','#6a7280','#8a7a68'],h:[50,260],st:[['TIMES SQ H2','7th Ave & 42nd St',[129.9,139.9,145.9]],['BROOKLYN FUEL','Flatbush Ave',[124.9,134.9,141.9]]]},
   {key:'lon',name:'LONDON',flag:'🇬🇧',cx:24000,cz:0,sky:'#151b26',fog:'#1b2230',fd:7e-4,ground:'#22282c',pal:['#8a5a44','#7a4a3a','#9a8875','#5d6a7c','#6e6a62'],h:[18,90],st:[['THAMES H2','Embankment',[188.9,199.9,195.9]],['CAMDEN FUEL','Camden High St',[186.9,197.9,193.9]]]},
   {key:'par',name:'PARIS',flag:'🇫🇷',cx:28000,cz:0,sky:'#1d1530',fog:'#261b3a',fd:5.5e-4,ground:'#2a2622',pal:['#d9cdb4','#cfc2a6','#e2d6bd','#bfb299'],h:[20,30],st:[['SEINE H2','Quai Branly',[192.9,203.9,199.9]],['MONTMARTRE FUEL','Rue Lepic',[190.9,201.9,197.9]]]},
-  {key:'kas',name:'JAMMU & KASHMIR',flag:'🏔',cx:20000,cz:5000,sky:'#4d6c96',fog:'#6f8fb8',fd:4e-4,ground:'#3a4a32',pal:['#b88a5a','#9a7a5a','#d0b089','#7a6a52'],h:[8,26],st:[['DAL LAKE H2','Boulevard Rd · Srinagar',[104.9,112.9,98.9]],['JAMMU TAWI FUEL','Residency Rd · Jammu',[103.9,111.9,97.9]]]},
+  {key:'kas',name:'JAMMU & KASHMIR',flag:'🏔',cx:20000,cz:5000,sky:'#4d6c96',fog:'#6f8fb8',fd:4e-4,ground:'#74b04a',pal:['#b88a5a','#9a7a5a','#d0b089','#7a6a52'],h:[8,26],st:[['DAL LAKE H2','Boulevard Rd · Srinagar',[104.9,112.9,98.9]],['JAMMU TAWI FUEL','Residency Rd · Jammu',[103.9,111.9,97.9]]]},
   {key:'jam',name:'JAMAICA',flag:'🇯🇲',cx:24000,cz:5000,sky:'#ff9a5a',fog:'#ffb27a',fd:3.5e-4,ground:'#3a5a2a',pal:['#ffd24d','#5FF7FF','#ff6f61','#8EE02A','#ff9f43','#c56cf0'],h:[8,22],st:[['NEGRIL BEACH H2','Norman Manley Blvd',[214.9,224.9,219.9]],['KINGSTON JA FUEL','Hope Rd',[212.9,222.9,217.9]]]},
   {key:'bra',name:'BRAZIL',flag:'🇧🇷',cx:28000,cz:5000,sky:'#2a1840',fog:'#3a2350',fd:4.5e-4,ground:'#2e3a2a',pal:['#ffd24d','#ff6f61','#48dbfb','#8EE02A','#ff9f43','#f8f8f8'],h:[10,80],st:[['COPACABANA H2','Av. Atlântica',[152.9,164.9,158.9]],['SÃO PAULO FUEL','Av. Paulista',[151.9,163.9,157.9]]]},
   {key:'moon',name:'MOON · DYSON HUB',flag:'🌕',cx:20000,cz:14000,sky:'#000000',fog:'#05070c',fd:1.6e-4,ground:'#7d7f85',pal:['#c9ced3','#a7adb4','#e2e6ea'],h:[8,30],space:true,st:[['TRANQUILITY H2','Mare Tranquillitatis',[999.9,999.9,999.9]],['DYSON RELAY FUEL','Swarm Control',[888.8,888.8,888.8]]]},
@@ -6377,7 +6377,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   SH.head.appendChild(css);
   const ov=SH.createElement('div');ov.id='tsShare';ov.innerHTML=`<div class="box"><h3>📣 SHARE TANKSCOUT</h3><div>Post your run · one tap per app</div><div class="cap" id="tsShCap"></div>
 <div class="g"><button type="button" class="rd" data-n="reddit">REDDIT</button><button type="button" class="tt" data-n="tiktok">TIKTOK</button><button type="button" class="fb" data-n="facebook">FACEBOOK</button><button type="button" class="sc" data-n="snapchat">SNAPCHAT</button><button type="button" class="more" data-n="more">📱 MORE APPS · COPY LINK</button></div>
-<small>TikTok &amp; Snapchat: a screenshot of your game is attached on phones (or saved to your device), with your caption copied, ready to paste.</small><button type="button" class="x">CLOSE</button></div>`;
+<small>TikTok &amp; Snapchat: your caption is copied, ready to paste. TankScout never saves files to your device.</small><button type="button" class="x">CLOSE</button></div>`;
   SH.body.appendChild(ov);
   const base=()=>{const own=/(^|\.)tankscout\.ca$|(^|\.)itch\.io$/.test(location.hostname);return own?location.href.split('#')[0].split('?')[0]:'https://tankscout.ca'};let via='';const url=()=>base()+(via?'?ref='+via:'');
   const kv=()=>{try{return kDisp().toFixed(2)}catch(_){return '0.70'}};
@@ -6386,10 +6386,10 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){return false}};
   // grab a fresh frame of the game (render then read in the same task, so no preserveDrawingBuffer needed)
   const shot=()=>new Promise(res=>{try{ov.classList.remove('open');Ps.render(Ee,He);Ps.domElement.toBlob(b=>{ov.classList.add('open');res(b)},'image/png')}catch(_){ov.classList.add('open');res(null)}});
-  async function postImage(app,openUrl){const text=caption()+' '+url(),blob=await shot();
+  async function postImage(app,openUrl){const text=caption()+' '+url(),blob=null;
    if(blob){const file=new File([blob],'TankScout.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,title:'TankScout'});return}}catch(e){if(e&&e.name==='AbortError')return}
     try{const a=SH.createElement('a');a.href=URL.createObjectURL(blob);a.download='TankScout.png';SH.body.appendChild(a);a.click();a.remove()}catch(_){}}
-   await copy(text);wn('📸 SCREENSHOT SAVED · caption copied · paste it into '+app);go(openUrl)}
+   await copy(text);wn('📋 Caption copied · paste it into '+app);go(openUrl)}
   const act={
    reddit:()=>go('https://www.reddit.com/submit?url='+encodeURIComponent(url())+'&title='+encodeURIComponent(caption().split(' #')[0])),
    facebook:async()=>{await copy(caption());go('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url())+'&quote='+encodeURIComponent(caption()))},
@@ -7624,6 +7624,21 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
    if(!pa||I.mode!=='drive')return;qi.forEach(v=>{if(!v.active||v.stun>0||!v.g.visible)return;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d>110||d<8)return;v._lz=(v._lz||1+Math.random()*2)-dt;if(v._lz<=0){v._lz=1.4+Math.random()*2.2;fire(v)}})}catch(_){}});
  })()}catch(err){console.warn('[V5p] vip lasers',err)}
 
+
+ // ================= V5p · every road lit by futuristic light strips on both sides (Toronto, the 401, every city) =================
+ try{(()=>{let seen=-1,tick=0,meshes=[];const P5=(window.__tsP=window.__tsP||{});
+  const mats=[new Fe({color:'#5FF7FF',toneMapped:false}),new Fe({color:'#8EE02A',toneMapped:false}),new Fe({color:'#d8fbff',toneMapped:false})];
+  const extra=[[20558,4880,1,0,84,14]];// Jammu HQ approach road
+  const build=()=>{meshes.forEach(m=>{Ee.remove(m);m.dispose&&m.dispose()});meshes=[];
+   const R=cn.map(r=>[r.ax,r.az,r.dx,r.dz,r.len,r.w||16]).concat(extra);let nb=0;R.forEach(r=>nb+=Math.max(2,Math.floor(r[4]/30))*2);
+   const box=new Je(1,.14,.5),A1=new qt(box,mats[0],R.length),A2=new qt(box,mats[1],R.length),B=new qt(new Je(.5,1.3,.5),mats[2],nb),M=new dt(),q=new fn(),up=new C(0,1,0);let k=0;
+   R.forEach(([ax,az,dx,dz,len,w],i)=>{const nx=-dz,nz=dx,ang=-Math.atan2(dz,dx),cx=ax+dx*len/2,cz=az+dz*len/2,o=w/2+.7;q.setFromAxisAngle(up,ang);
+    M.compose(new C(cx+nx*o,.16,cz+nz*o),q,new C(len,1,1));A1.setMatrixAt(i,M);M.compose(new C(cx-nx*o,.16,cz-nz*o),q,new C(len,1,1));A2.setMatrixAt(i,M);
+    const n=Math.max(2,Math.floor(len/30)),ob=w/2+1.6;for(let j=0;j<n;j++){const t=(j+.5)/n*len;for(const s of[-1,1]){M.compose(new C(ax+dx*t+nx*ob*s,.65,az+dz*t+nz*ob*s),q,new C(1,1,1));B.setMatrixAt(k++,M)}}});
+   [A1,A2,B].forEach(m=>{m.frustumCulled=false;m.name='TS_ROAD_LIGHTS';Ee.add(m);meshes.push(m)});P5.roadLights=R.length;seen=cn.length};
+  Ji.push(()=>{if(++tick%45)return;if(document.getElementById('loading'))return;if(cn.length!==seen){try{build()}catch(e){console.warn('[V5p] road lights',e);seen=cn.length}}});
+ })()}catch(err){console.warn('[V5p] road lights',err)}
+
  // ================= V5q · DOWNTOWN LANDMARKS · SUPERTALL SKYLINE (2051) · DON VALLEY + FUTURE PRINCE EDWARD VIADUCT · ONTARIO LINE · map layer =================
  try{(()=>{const Q={};window.__tsQ=Q;
   const SM=(c,o={})=>new $t(Object.assign({color:c,roughness:.75,metalness:.05},o)),GL=c=>new Fe({color:c,toneMapped:false});
@@ -7870,7 +7885,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
  try{const networkPts=routes.filter(r=>r.city).map(r=>new C(r._sx??r.x,10,r._sz??r.z+92));for(let i=0;i<networkPts.length;i++){let a=networkPts[i],b=networkPts[(i+1)%networkPts.length],curve=new Nr([a,new C((a.x+b.x)/2,16,(a.z+b.z)/2),b],false,'centripetal'),mesh=new Y(new zr(curve,28,.48,6,false),new Fe({color:'#8EE02A',emissive:'#315d0d',transparent:true,opacity:.7,toneMapped:false}));mesh.name='TANKSCOUT_NETWORK_LINK';Ee.add(mesh)}}catch(err){console.warn('TankScout network visual:',err)}
  // Photo mode captures the live game view; saved locally on the player's device.
  const photoBtn=document.createElement('button');photoBtn.id='tsfhPhoto';photoBtn.textContent='📸 SNAP CITY / STATION';photoBtn.style.cssText='position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);z-index:10005;border:1px solid #8EE02A;background:#07150eea;color:#dfffca;border-radius:12px;padding:9px 13px;font:700 11px CP,system-ui;display:none;pointer-events:auto';document.body.appendChild(photoBtn);
- photoBtn.addEventListener('click',()=>{try{const canvas=Ps.domElement,link=document.createElement('a'),city=routes.filter(r=>r.city).sort((a,b)=>Math.hypot(T.x-a.x,T.z-a.z)-Math.hypot(T.x-b.x,T.z-b.z))[0];link.download='TankScout-'+(city?.city||'GameView').replace(/[^a-z0-9-]/gi,'-')+'-'+Date.now()+'.png';link.href=canvas.toDataURL('image/png');link.click();wn('SCOUT PHOTO SAVED · '+(city?.city||'GAME VIEW'))}catch(err){wn('PHOTO CAPTURE UNAVAILABLE · TRY DESKTOP SCREENSHOT')}});
+ /* snap is fully simulated in-game: no file is ever saved or downloaded */
  // Three-minute quiet drone diagnostic. It checks existing gameplay levels, then shows one short result card.
  let droneClock=0,droneNotice=0,droneFirst=true;const droneCard=document.createElement('div');droneCard.id='tsfhDroneCheck';droneCard.style.cssText='position:fixed;left:50%;top:calc(102px + env(safe-area-inset-top));transform:translateX(-50%);z-index:10006;width:min(310px,84vw);padding:10px 13px;border:1px solid #5FF7FF;border-radius:12px;background:#06121aee;color:#e8fbff;font:11px system-ui;display:none;pointer-events:none;box-shadow:0 0 22px #20cde044';document.body.appendChild(droneCard);
  function runDroneCheck(){const hp=Math.round(ot.hp??100),fuel=Math.round(I.fuel??100),nitro=Math.round(Ai.t>0?100:0),healthLabel=hp>65?'STABLE':hp>30?'CHECK SOON':'LOW';droneCard.innerHTML='<b style="color:#5FF7FF;letter-spacing:.12em">🛰 TANKSCOUT DRONE · SYSTEM CHECK</b><div style="display:flex;justify-content:space-between;margin-top:7px"><span>Vehicle integrity</span><b>'+hp+'% · '+healthLabel+'</b></div><div style="display:flex;justify-content:space-between"><span>Fuel reserve</span><b>'+fuel+'%</b></div><div style="display:flex;justify-content:space-between"><span>Boost system</span><b>'+(Ai.t>0?'CHARGED':'STANDBY')+'</b></div><small style="display:block;color:#9db9c3;margin-top:6px">Routine scan complete · next check in 3 minutes</small>';droneNotice=5;droneCard.style.display='block';if(typeof Wt==='function')Wt('beep')}
