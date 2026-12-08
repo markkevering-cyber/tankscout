@@ -6423,7 +6423,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   const SH=document,root=SH.documentElement;
   const fsEl=()=>SH.fullscreenElement||SH.webkitFullscreenElement;
   const canFS=!!(root.requestFullscreen||root.webkitRequestFullscreen);
-  async function enterFS(){try{if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(_){}return true}catch(_){return false}}
+  async function enterFS(){try{if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();return true}catch(_){return false}}
   async function exitFS(){try{if(SH.exitFullscreen)await SH.exitFullscreen();else if(SH.webkitExitFullscreen)SH.webkitExitFullscreen()}catch(_){}}
   const inApp=/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Reddit/i.test(navigator.userAgent);
   const noFS=()=>wn(inApp?'⛶ Full screen is blocked inside this app · tap ⋯ → Open in browser for full screen':'⛶ Full screen is not available here · on iPhone use Share → Add to Home Screen');
@@ -8288,7 +8288,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
  // ================= V5s · SETTINGS (graphics · music · sound · text size) · GUIDED FIRST SNAP · STARTER MISSIONS · PLACES DISCOVERED · FOUNDING SCOUT =================
  try{(()=>{
   const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(_){}}};
-  const S5=window.__tsS5={gfx:LS.get('ts_gfx','high'),mus:+LS.get('ts_vol_mus',80),sfx:+LS.get('ts_vol_sfx',90),txt:LS.get('ts_txt','m')};
+  const S5=window.__tsS5={gfx:LS.get('ts_gfx','auto'),mus:+LS.get('ts_vol_mus',80),sfx:+LS.get('ts_vol_sfx',90),txt:LS.get('ts_txt','m')};
   const css=document.createElement('style');css.textContent=`
   .ts5chip{position:fixed;left:8px;z-index:41;border:1px solid #ffd24d88;background:#03101bc4;color:#fff4c8;border-radius:12px;padding:5px 9px;font:800 11px system-ui;letter-spacing:.08em;cursor:pointer}
   #ts5set,#ts5mis{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;width:min(340px,92vw);max-height:84vh;overflow:auto;background:#050d18f2;border:1px solid #5FF7FF66;border-radius:16px;padding:14px 16px;color:#e8fbff;font:600 13px system-ui;box-shadow:0 0 40px #000a;display:none}
@@ -8338,7 +8338,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   function scan(){L5.list=[];try{Ee.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSprite)return;let p=o;while(p){if(p===vt)return;p=p.parent}const g=o.geometry;if(!g)return;if(!g.boundingSphere)try{g.computeBoundingSphere()}catch(_){return}const r=g.boundingSphere?g.boundingSphere.radius:999;if(!(r<45))return;const m=o.material;if(m&&m.fog===false)return;L5.list.push(o)})}catch(_){}}
   function restoreAll(){L5.list.forEach(o=>{if(o.__ts5h){o.layers.mask=o.__ts5h;o.__ts5h=0}})}
   const DPR=Math.min(devicePixelRatio||1,1.6);
-  function applyGfx(){try{Ps.setPixelRatio(S5.gfx==='low'?Math.min(1,DPR):DPR);Ps.setSize(innerWidth,innerHeight)}catch(_){}if(S5.gfx!=='low'){restoreAll();try{He.far=7e3;He.updateProjectionMatrix()}catch(_){}if(L5.lastFog>0&&Ee.fog&&Ee.fog.density===L5.lastFog)Ee.fog.density=L5.base;L5.lastFog=-1}else{scan()}}
+  function applyGfx(){try{const dp=devicePixelRatio||1;Ps.setPixelRatio(S5.gfx==='low'?Math.min(1,DPR):S5.gfx==='ultra'?Math.min(dp,2.25):S5.gfx==='auto'?(window.__tsDyn?window.__tsDyn.cur():DPR):DPR);Ps.setSize(innerWidth,innerHeight)}catch(_){}if(S5.gfx!=='low'){restoreAll();try{He.far=7e3;He.updateProjectionMatrix()}catch(_){}if(L5.lastFog>0&&Ee.fog&&Ee.fog.density===L5.lastFog)Ee.fog.density=L5.base;L5.lastFog=-1}else{scan()}}
   addEventListener('resize',()=>{if(S5.gfx==='low')setTimeout(()=>{try{Ps.setPixelRatio(Math.min(1,DPR))}catch(_){}},50)});
   Ji.push((t,dt)=>{if(S5.gfx!=='low')return;try{
    if(Ee.fog&&Ee.fog.density!==undefined){const d=Ee.fog.density;if(d!==L5.lastFog){L5.base=d;L5.lastFog=d*1.75;Ee.fog.density=L5.lastFog}}
@@ -8352,8 +8352,8 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
 
   // ---------- SETTINGS PANEL ----------
   const setP=el(`<div id="ts5set"><h3>⚙ SETTINGS</h3>
-   <div class="row"><div class="lb">GRAPHICS</div><div class="seg" data-s="gfx"><button data-v="low">LOW · smooth</button><button data-v="high">HIGH · full detail</button></div>
-   <div class="ts5note" style="color:#9fd8ff">Low hides far-away detail and brings it in clearer as you get closer. Best for older phones and long drives.</div></div>
+   <div class="row"><div class="lb">GRAPHICS</div><div class="seg" data-s="gfx"><button data-v="low">LOW</button><button data-v="auto">AUTO</button><button data-v="high">HIGH</button><button data-v="ultra">ULTRA</button></div>
+   <div class="ts5note" style="color:#9fd8ff">AUTO keeps the game smooth by adjusting sharpness on the fly. LOW hides far-away detail until you get closer. ULTRA is the sharpest, for strong phones like a Galaxy S24.</div></div>
    <div class="row"><div class="lb">MUSIC <span data-o="mus"></span></div><input type="range" min="0" max="100" data-r="mus"></div>
    <div class="row"><div class="lb">SOUND FX <span data-o="sfx"></span></div><input type="range" min="0" max="100" data-r="sfx"></div>
    <div class="row"><div class="lb">TEXT SIZE</div><div class="seg" data-s="txt"><button data-v="s">S</button><button data-v="m">M</button><button data-v="l">L</button><button data-v="xl">XL</button></div></div>
@@ -8370,7 +8370,7 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   const chipSet=el('<button type="button" class="ts5chip trlhide" id="ts5chipSet">⚙ SETTINGS</button>'),chipMis=el('<button type="button" class="ts5chip trlhide" id="ts5chipMis">🎯 MISSIONS</button>');
   document.body.appendChild(chipMis);document.body.appendChild(chipSet);
   chipSet.addEventListener('click',()=>{syncSet();misP.style.display='none';setP.style.display=setP.style.display==='block'?'none':'block'});
-  const place=()=>{try{const sc=document.getElementById('tsSeason');let top=206,left=8;if(sc&&sc.offsetParent!==null){const r=sc.getBoundingClientRect();top=r.bottom+6;left=r.left}chipMis.style.top=top+'px';chipMis.style.left=left+'px';chipSet.style.top=(top+chipMis.offsetHeight+6)+'px';chipSet.style.left=left+'px';const vis=I.mode==='drive'||I.mode==='ride'||I.mode==='tube';const tv=document.getElementById('title');const show=!(tv&&getComputedStyle(tv).display!=='none'&&tv.offsetParent!==null);chipMis.style.display=chipSet.style.display=(show&&(I.mode==='drive'||I.mode==='ride'))?'block':'none'}catch(_){}};setInterval(place,700);
+  const place=()=>{try{if(window.__tsLandHud&&window.__tsLandHud())return;const sc=document.getElementById('tsSeason');let top=206,left=8;if(sc&&sc.offsetParent!==null){const r=sc.getBoundingClientRect();top=r.bottom+6;left=r.left}chipMis.style.top=top+'px';chipMis.style.left=left+'px';chipSet.style.top=(top+chipMis.offsetHeight+6)+'px';chipSet.style.left=left+'px';const vis=I.mode==='drive'||I.mode==='ride'||I.mode==='tube';const tv=document.getElementById('title');const show=!(tv&&getComputedStyle(tv).display!=='none'&&tv.offsetParent!==null);chipMis.style.display=chipSet.style.display=(show&&(I.mode==='drive'||I.mode==='ride'))?'block':'none'}catch(_){}};setInterval(place,700);
 
   // ---------- notes + Founding Scout on start / end screens ----------
   const addEnd=()=>{try{const t=document.getElementById('title');if(t&&!t.querySelector('.ts5note')){const n=el('<div class="ts5note" style="text-align:center;margin-top:10px">⛽ Prices in-game are simulated · real prices live in the TankScout app</div>');t.appendChild(n)}
@@ -8477,7 +8477,13 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   // keep the ⋯ button parked where the tool grid starts; lift it above the grid while open
   const park=()=>{try{const q=document.getElementById('tsQuick');const drive=(I.mode==='drive'||I.mode==='ride');const tv=document.getElementById('title');const onTitle=tv&&tv.offsetParent!==null&&getComputedStyle(tv).display!=='none';
     const show=H6.mode==='clean'&&drive&&!onTitle&&q&&getComputedStyle(q).display!=='none';b.style.display=show?'block':'none';if(!show)return;
-    const r=q.getBoundingClientRect();if(!r.width)return;let top=H6.open?r.top-64:r.bottom-58;top=Math.max(70,top);b.style.left=Math.max(6,r.left+4)+'px';b.style.top=top+'px'}catch(_){}};
+    const r=q.getBoundingClientRect();if(!r.width)return;
+    if(innerWidth>innerHeight){// landscape: ⋯ sits beside the grid, the chips line up in one row above it
+     b.style.left=(r.right+8)+'px';b.style.top=Math.max(70,r.bottom-58)+'px';
+     let x=r.left,y=r.top-36;['tsSeason','ts5chipMis','ts5chipSet'].forEach(id=>{const e=document.getElementById(id);if(!e)return;e.style.setProperty('top',y+'px','important');e.style.setProperty('left',x+'px','important');e.style.setProperty('bottom','auto','important');e.style.setProperty('right','auto','important');if(id!=='tsSeason')e.style.display=(I.mode==='drive'||I.mode==='ride')?'block':'none';x+=e.offsetWidth+6});return}
+    ['tsSeason','ts5chipMis','ts5chipSet'].forEach(id=>{const e=document.getElementById(id);if(e&&e.style.getPropertyPriority('top')){['top','left','bottom','right'].forEach(k=>e.style.removeProperty(k))}});
+    let top=H6.open?r.top-64:r.bottom-58;top=Math.max(70,top);b.style.left=Math.max(6,r.left+4)+'px';b.style.top=top+'px'}catch(_){}};
+  window.__tsLandHud=()=>H6.mode==='clean'&&innerWidth>innerHeight;
   setInterval(()=>{addRow();park()},400);
   Ji.push((t,dt)=>{try{dt=dt||0;if(H6.mode!=='clean')return;
    if(H6.open){H6.idle+=dt;const busy=['ts5set','ts5mis'].some(id=>{const e=document.getElementById(id);return e&&e.style.display==='block'});if(busy)H6.idle=0;if(H6.idle>9)setOpen(false)}
@@ -8544,6 +8550,72 @@ body.ts-topbar #topbar{max-width:calc(100% - 158px);overflow:hidden}body.ts-topb
   }catch(err){console.warn('[V5v] gateways',err)}};
   setTimeout(fix,1800);
  })()}catch(err){console.warn('[V5v]',err)}
+
+ // ================= V5w · DYNAMIC RESOLUTION (AUTO graphics) · FRAME-RATE CAP 30/60/MAX · FPS METER =================
+ try{(()=>{
+  const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(_){}}};
+  const S5=window.__tsS5||{gfx:'auto'};
+  const F=window.__tsFps={cap:LS.get('ts_fpscap','60'),show:LS.get('ts_fpsshow','0')==='1',fps:60,frames:0,acc:0,last:performance.now()};
+  const dp=()=>devicePixelRatio||1;
+  // ---------- dynamic resolution: sharpness drops when frames slow down, climbs back when there is headroom
+  const D=window.__tsDyn={r:Math.min(dp(),1.6),min:.6,good:0,cur(){return this.r},max(){return Math.min(dp(),2)}};
+  const setR=r=>{D.r=Math.max(D.min,Math.min(D.max(),r));try{Ps.setPixelRatio(D.r);Ps.setSize(innerWidth,innerHeight)}catch(_){}};
+  addEventListener('resize',()=>{if(S5.gfx==='auto')setTimeout(()=>{try{Ps.setPixelRatio(D.r)}catch(_){}},60)});
+  const target=()=>F.cap==='30'?29:F.cap==='60'?56:Math.min(F.fpsTop||60,110)*.93;
+  Ji.push(()=>{const now=performance.now(),ms=now-F.last;F.last=now;if(ms>250||ms<=0)return;F.frames++;F.acc+=ms;
+   if(F.acc>=1000){F.fps=F.frames*1000/F.acc;F.frames=0;F.acc=0;F.fpsTop=Math.max(F.fpsTop||0,F.fps);if(meter.style.display!=='none')meter.textContent=Math.round(F.fps)+' FPS'+(S5.gfx==='auto'?' · '+Math.round(D.r/D.max()*100)+'%':'');
+    if(S5.gfx==='auto'&&!document.hidden&&(typeof I==='undefined'||I.mode!=='title')){const tg=target();
+     if(F.fps<tg-4){D.good=0;setR(D.r*(F.fps<tg*.7?.82:.9))}
+     else if(F.fps>=tg-1&&D.r<D.max()){if(++D.good>=3){D.good=0;setR(D.r*1.08)}}else D.good=0}}});
+  // ---------- frame-rate cap: steadier frames and a cooler, longer-lasting battery on 120 Hz phones
+  try{if(!window.__vstep&&!window.__tsCapWrapped){window.__tsCapWrapped=1;const raf=window.requestAnimationFrame.bind(window);let lastOk=0,lastT=-1,ok=true;
+   window.requestAnimationFrame=cb=>raf(function g(t){const cap=F.cap==='30'?30:F.cap==='60'?60:0;if(!cap)return cb(t);
+    if(t!==lastT){lastT=t;const iv=1000/cap;ok=(t-lastOk>=iv-2.5);if(ok)lastOk=(t-lastOk>iv*2)?t:lastOk+iv}
+    if(ok)return cb(t);return raf(g)})}}catch(_){}
+  // ---------- FPS meter
+  const meter=document.createElement('div');meter.className='trlhide';meter.style.cssText='position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:60;font:800 10px system-ui;color:#2bff7a;background:#000a;padding:2px 6px;border-radius:6px;pointer-events:none;letter-spacing:.06em';meter.style.display=F.show?'block':'none';meter.textContent='-- FPS';document.body.appendChild(meter);
+  // ---------- settings rows
+  const css=document.createElement('style');css.textContent='#ts5set .seg7{display:flex;gap:6px}#ts5set .seg7 button{flex:1;padding:7px 4px;border-radius:9px;border:1px solid #5FF7FF55;background:#0b1a2a;color:#e8fbff;font:800 12px system-ui;cursor:pointer}#ts5set .seg7 button.on{background:#5FF7FF;color:#04101c}';document.head.appendChild(css);
+  const add=()=>{const p=document.getElementById('ts5set');if(!p||p.querySelector('.seg7'))return;const g=p.querySelector('[data-s=gfx]');if(!g)return;const row=document.createElement('div');row.className='row';
+   row.innerHTML='<div class="lb">FRAME RATE</div><div class="seg7" data-k="cap"><button data-v="30">30 · battery</button><button data-v="60">60 · smooth</button><button data-v="max">MAX</button></div><div class="lb" style="margin-top:8px">SHOW FPS</div><div class="seg7" data-k="show"><button data-v="0">OFF</button><button data-v="1">ON</button></div><div class="ts5note" style="color:#9fd8ff">MAX runs as fast as your screen allows (up to 120 on 120 Hz phones). Game speed stays the same at any frame rate.</div>';
+   g.closest('.row').after(row);
+   const sync=()=>row.querySelectorAll('.seg7').forEach(sg=>sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',sg.dataset.k==='cap'?x.dataset.v===F.cap:x.dataset.v===(F.show?'1':'0'))));sync();
+   row.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;e.stopPropagation();const k=x.closest('.seg7').dataset.k;if(k==='cap'){F.cap=x.dataset.v;LS.set('ts_fpscap',F.cap);D.good=0}else{F.show=x.dataset.v==='1';LS.set('ts_fpsshow',F.show?'1':'0');meter.style.display=F.show?'block':'none'}sync()},true)};
+  setInterval(add,600);
+  setTimeout(()=>{if(S5.gfx==='auto')setR(D.r)},1600);
+ })()}catch(err){console.warn('[V5w] dynamic res',err)}
+
+ // ================= V5x · iPHONE FIX (canvas memory) · LANDSCAPE ON ANY PHONE · VIBRATION on bumps and laser fire =================
+ try{(()=>{
+  const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(_){}}};
+  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // ---------- iPhone/iPad: Safari caps total canvas memory, and the city's hundreds of sign and label canvases go past it.
+  // Once a canvas has been sent to the GPU and stays unchanged, its pixel copy is shrunk to 1×1. If the game draws on it again, the full size comes back first.
+  if(iOS){try{const R=new WeakMap();const keep=['font','fillStyle','strokeStyle','textAlign','textBaseline','lineWidth','globalAlpha','lineCap','lineJoin','shadowBlur','shadowColor','globalCompositeOperation','imageSmoothingEnabled'];
+   const revive=ctx=>{const c=ctx&&ctx.canvas,r=c&&R.get(c);if(!r)return;R.delete(c);try{if(r[2]&&r[2].image!==c)r[2].image=c}catch(_){}const st={};keep.forEach(k=>{try{st[k]=ctx[k]}catch(_){}});let tf=null;try{tf=ctx.getTransform()}catch(_){}c.width=r[0];c.height=r[1];keep.forEach(k=>{try{if(st[k]!==undefined)ctx[k]=st[k]}catch(_){}});try{if(tf)ctx.setTransform(tf)}catch(_){}};
+   const P=CanvasRenderingContext2D.prototype;['fillRect','clearRect','strokeRect','fillText','strokeText','drawImage','fill','stroke','putImageData','beginPath'].forEach(m=>{const o=P[m];if(typeof o!=='function')return;P[m]=function(){if(R.has(this.canvas))revive(this);return o.apply(this,arguments)}});
+   // each still canvas is turned into a compressed picture for the GPU; the canvas itself shrinks to 1×1 until the game draws on it again
+   const seen=new Map(),busy=new Set();let q=[];
+   const reviveTex=c=>{const r=R.get(c);if(r&&r[2]){try{r[2].image=c}catch(_){}}};
+   const oldRevive=revive;
+   setInterval(()=>{try{if(!q.length){Ee.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k of ['map','alphaMap','emissiveMap']){const t=m&&m[k];if(t&&t.isTexture)q.push(t)}});q=[...new Set(q)]}
+    let n=0;while(q.length&&n<8){const t=q.pop();const im=t.image;if(!(im instanceof HTMLCanvasElement)||im.isConnected||R.has(im)||busy.has(t)||im.width*im.height<4096)continue;const v=t.version,sv=seen.get(t);if(!sv||sv!==v){seen.set(t,v);continue}
+     n++;busy.add(t);const c=im;try{c.toBlob(b=>{if(!b){busy.delete(t);return}const img=new Image();img.onload=()=>{busy.delete(t);if(t.image!==c||t.version!==v||R.has(c))return;R.set(c,[c.width,c.height,t]);try{t.image=img}catch(_){}c.width=1;c.height=1};img.onerror=()=>busy.delete(t);img.src=URL.createObjectURL(b)},'image/png')}catch(_){busy.delete(t)}}}catch(_){}},700);
+   window.__tsCanvasFix=R;}catch(err){console.warn('[V5x] canvas',err)}}
+  // ---------- vibration
+  const H=window.__tsHaptic={on:LS.get('ts_vib','1')==='1',last:0};
+  let sw=null;if(iOS){try{const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';l.innerHTML='<input type="checkbox" switch>';document.body.appendChild(l);sw=l}catch(_){}}
+  const vib=p=>{if(!H.on)return;const now=performance.now();if(now-H.last<110)return;H.last=now;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(_){}try{if(sw)sw.click()}catch(_){}};
+  window.__tsVib=vib;
+  const _Wt=Wt;Wt=function(k){try{if(I.mode==='drive'||I.mode==='ride'){if(k==='bump')vib(45);else if(k==='zap')vib([18,40,18]);else if(k==='alarm')vib([30,60,30])}}catch(_){}return _Wt.apply(this,arguments)};
+  // settings row
+  const add=()=>{const p=document.getElementById('ts5set');if(!p||p.querySelector('.seg8'))return;const g=p.querySelector('[data-r=sfx]');if(!g)return;const row=document.createElement('div');row.className='row';
+   row.innerHTML='<div class="lb">VIBRATION · bumps and laser fire</div><div class="seg7 seg8"><button data-v="1">ON</button><button data-v="0">OFF</button></div>'+(iOS?'<div class="ts5note" style="color:#9fd8ff">On iPhone, Apple only allows a light tap, and only on newer iOS.</div>':'');
+   g.closest('.row').after(row);const sync=()=>row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',(x.dataset.v==='1')===H.on));sync();
+   row.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;e.stopPropagation();H.on=x.dataset.v==='1';LS.set('ts_vib',H.on?'1':'0');sync();if(H.on)vib(40)},true)};
+  setInterval(add,700);
+ })()}catch(err){console.warn('[V5x]',err)}
+ try{window.__tsCanvasStats=()=>{const out={tex:0,canv:0,up:0,big:0,bigUp:0,keys:{}};const seen=new Set();Ee.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k in m){const t=m[k];if(!t||!t.isTexture||seen.has(t))continue;seen.add(t);out.tex++;const im=t.image;if(im instanceof HTMLCanvasElement){out.canv++;let u=false;try{u=!!Ps.properties.get(t).__webglTexture}catch(_){}if(u)out.up++;if(im.width==256&&im.height==512){out.big++;if(u)out.bigUp++;out.keys[k+':'+o.type]=(out.keys[k+':'+o.type]||0)+1}}}});return out}}catch(_){}
 
  }catch(err){console.error('[TSFH V5] add-on layer failed; game still runs',err)}
 
