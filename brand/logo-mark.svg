@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="g">
+      <rect width="100" height="100" fill="#fff"/>
+      <rect x="45" y="0" width="10" height="24" fill="#000"/>
+      <rect x="45" y="76" width="10" height="24" fill="#000"/>
+      <rect x="0" y="45" width="24" height="10" fill="#000"/>
+      <rect x="76" y="45" width="24" height="10" fill="#000"/>
+    </mask>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#060B08"/>
+  <g fill="none" stroke="#8CE600" filter="url(#glow)">
+    <g mask="url(#g)">
+      <circle cx="50" cy="50" r="40" stroke-width="5"/>
+      <circle cx="50" cy="50" r="32.5" stroke-width="3.4"/>
+    </g>
+    <path d="M50 4v20M50 76v20M4 50h20M76 50h20" stroke-width="3.6" stroke-linecap="square"/>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="34" y="30" width="24" height="36" rx="4" fill="#8CE600"/>
+    <rect x="38.5" y="34.5" width="15" height="10" rx="1.6" fill="#060B08"/>
+    <rect x="32" y="64" width="28" height="6" rx="1.2" fill="#8CE600"/>
+    <path d="M54.5 50.5H43.5a3.6 3.6 0 0 0 0 7.2h8a3.6 3.6 0 0 1 0 7.2H38" fill="none" stroke="#060B08" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M57 58.5h4.2a2.8 2.8 0 0 0 2.8-2.8V41.5l-3.6-6" fill="none" stroke="#8CE600" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M59.4 31.6l4.2 1.4 2.4 8-3.6 1z" fill="#8CE600"/>
+  </g>
+</svg>
