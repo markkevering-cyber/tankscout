@@ -1,0 +1,21 @@
+name: TankScout 5-minute price check
+
+# Runs the website's automatic price check every 5 minutes, so pending reports and new
+# stations go live on time even when nobody has the map open. GitHub may start a scheduled
+# run a few minutes late when it is busy. Needs the repo secret TANKSCOUT_AUTO_REVIEW_KEY.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run the automatic check on tankscout.ca
+        env:
+          KEY: ${{ secrets.TANKSCOUT_AUTO_REVIEW_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Secret TANKSCOUT_AUTO_REVIEW_KEY is not set yet; skipping."; exit 0; fi
+          curl -sS -m 120 -X POST -H "x-auto-review-key: $KEY" https://tankscout.ca/api/auto-review
