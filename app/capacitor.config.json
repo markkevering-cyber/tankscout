@@ -1,0 +1,18 @@
+{
+  "appId": "ca.tankscout.fuelhunters",
+  "appName": "TankScout",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#060B08",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#060B08",
+      "showSpinner": false
+    }
+  }
+}

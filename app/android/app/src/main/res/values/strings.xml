@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TankScout</string>
+    <string name="title_activity_main">TankScout</string>
+    <string name="package_name">ca.tankscout.fuelhunters</string>
+    <string name="custom_url_scheme">ca.tankscout.fuelhunters</string>
+</resources>

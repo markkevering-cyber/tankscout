@@ -1,0 +1,19 @@
+{
+  "name": "tankscout-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TankScout: The Fuel Hunters, packaged as an Android app (Capacitor). The game itself is the repo's index.html, bundled offline.",
+  "scripts": {
+    "prep": "node scripts/prep-www.mjs",
+    "sync": "npm run prep && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}
