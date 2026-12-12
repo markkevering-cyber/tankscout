@@ -5701,8 +5701,8 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
  function stepFinale(dt){fin.t+=dt;const F=V5.fin,t=fin.t;
   if(fin.phase==='space'){Ee.background=new Ue('#000000');if(Ee.fog)Ee.fog.density=2e-5;vt.visible=false;T.x=FX;T.z=FZ;T.y=0;
    while(fin.script.length&&fin.script[0][0]<=t){const[,h,s]=fin.script.shift();say(h,s)}
-   placeSwarm(F,t);animFinale(F,t,dt);const sh=finShot(F,t);if(!fin.look)fin.look=sh[1].clone();const kk=1-Math.exp(-dt*1.6);fin.cam.lerp(sh[0],t<.1?1:kk);fin.look.lerp(sh[1],t<.1?1:kk);He.position.copy(fin.cam);He.lookAt(fin.look);He.fov=t<13?48:t<23?58:t>=36&&t<42?62:52;He.updateProjectionMatrix();
-   if(t>74){fin.phase='credits';startCredits()}}
+   placeSwarm(F,t);animFinale(F,t,dt);const sh=finShot(F,t);if(!fin.look)fin.look=sh[1].clone();const kk=1-Math.exp(-dt*1.6);fin.cam.lerp(sh[0],t<.1?1:kk);fin.look.lerp(sh[1],t<.1?1:kk);He.position.copy(fin.cam);He.lookAt(fin.look);try{if(window.__tsJ&&__tsJ.speed>0)__tsJ.forceCam=[fin.cam.x,fin.cam.y,fin.cam.z,fin.look.x,fin.look.y,fin.look.z]}catch(_){}He.fov=t<13?48:t<23?58:t>=36&&t<42?62:52;He.updateProjectionMatrix();
+   if(t>74){fin.phase='credits';try{if(window.__tsJ)__tsJ.forceCam=null}catch(_){}startCredits()}}
   else if(fin.phase==='saga'&&fin.saga){stepSaga(dt)}}
  function startCredits(){fin.script=[];capEl.style.opacity=0;capEl.innerHTML='';credEl.style.display='block';const roll=credEl.querySelector('.roll'),cities=DEST.length+9+6;
   roll.innerHTML=`<h1>TANKSCOUT</h1><div>THE FUEL HUNTERS · an original Canadian game · tankscout.ca</div><h2>MISSION COMPLETE</h2><div class="big">KARDASHEV TYPE II · DYSON SWARM ONLINE</div><h2>THE TYPE II BLUEPRINT</h2><div>Phase 1 · Moon foundry · autonomous 3D-printing &amp; refining bots</div><div>Phase 2 · Asteroid Belt feedstock · Mercury left intact</div><div>Phase 3 · Atom-style swarm near Mercury’s orbit</div><div>Phase 4 · Laser relay chain → microwave power for Earth</div><div>Swarm concept: the TankScout founder’s lunar-manufactured Dyson Swarm proposal</div>
@@ -5731,7 +5731,7 @@ try{if(V4&&V4.towerBatch&&!V4.__tbLog){const _tb=V4.towerBatch;V4.__tbLog=[];V4.
   const e=EPIS[S.i];if(!e)return;const k=S.t/10,s=k*k*(3-2*k);He.position.set(e[3][0]+(e[4][0]-e[3][0])*s,e[3][1]+(e[4][1]-e[3][1])*s,e[3][2]+(e[4][2]-e[3][2])*s);He.lookAt(e[5][0],e[5][1],e[5][2]);He.fov=58;He.updateProjectionMatrix();vt.visible=false;
   if(S.i===EPIS.length-1)placeSwarm(V5.fin,40+S.t);if(S.t>8.6)cardEl.style.opacity=0}
  function slowFade(){fin.phase='end';blackEl.style.transition='opacity 6s';blackEl.style.opacity=1;fin5.querySelector('.skip').style.display='none';setTimeout(()=>{sagaEl.style.display='none';try{vidEl.pause()}catch(_){}endEl.style.display='flex';requestAnimationFrame(()=>endEl.style.opacity=1)},6200)}
- function endFinale(){fin=null;fin5.style.display='none';document.body.classList.remove('ts-finale');if(V5.fin)V5.fin.g.visible=false;restoreSky();DEST.forEach(d=>d.g.visible=false);blackEl.style.transition='opacity 3s';
+ function endFinale(){try{if(window.__tsJ)__tsJ.forceCam=null}catch(_){}fin=null;fin5.style.display='none';document.body.classList.remove('ts-finale');if(V5.fin)V5.fin.g.visible=false;restoreSky();DEST.forEach(d=>d.g.visible=false);blackEl.style.transition='opacity 3s';
   T.x=-548;T.z=580;T.y=0;T.h=T.vh=-Math.PI/2;T.v=0;vt.visible=true;vt.position.set(T.x,0,T.z);I.mode='drive';wn('🌍 TYPE II CIVILIZATION · FREE ROAM · the network is yours')}
  endEl.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='roam')endFinale();if(a==='again'){endFinale();setTimeout(startFinale,300)}});
  fin5.querySelector('.skip').addEventListener('click',()=>{if(!fin)return;if(fin.phase==='space'){fin.t=46}else if(fin.phase==='credits'){credEl.getAnimations({subtree:true}).forEach(a=>a.finish())}else if(fin.phase==='saga'){if(fin.saga)fin.saga.i=EPIS.length;else{vidEl.pause();slowFade()}}});
