@@ -8,4 +8,4 @@ The Android app wraps the full game (the repo's `index.html`) with Capacitor and
 
 Upload-key secrets (repo → Settings → Secrets and variables → Actions): `TS_KEYSTORE_BASE64`, `TS_KEYSTORE_PASSWORD`, `TS_KEY_ALIAS`, `TS_KEY_PASSWORD`. Never commit the key file.
 
-App id: `ca.tankscout.fuelhunters`. Icons, splash and the 512px store icon (`store/play-icon-512.png`) come from the TankScout logo.
+App id: `com.tankscout.myapp`. Icons, splash and the 512px store icon (`store/play-icon-512.png`) come from the TankScout logo.

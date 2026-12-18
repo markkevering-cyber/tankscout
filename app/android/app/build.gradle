@@ -11,7 +11,7 @@ android {
     namespace = "ca.tankscout.fuelhunters"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ca.tankscout.fuelhunters"
+        applicationId "com.tankscout.myapp"
         minSdkVersion rootProject.ext.minSdkVersion
         // CI sets these: versionCode must go up for every Play upload.
         versionCode((System.getenv("TS_VERSION_CODE") ?: "1") as Integer)
