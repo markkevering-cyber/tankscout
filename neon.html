@@ -11374,7 +11374,7 @@ gl_FragColor=vec4(c,1.);`+fs.slice(k+24);Ay.needsUpdate=true}}catch(e){console.w
  Ji.push((tt,dd)=>{const dt=Math.min(.1,dd||.016);if(cool>0)cool-=dt;
   if(fire<=0&&cool<=0&&I.mode==='drive'&&!window.__tsfhV4?.active){let best=null,bd=34;for(const v of qi){if(!v.g||!v.g.visible||v.stun>0)continue;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d<bd){bd=d;best=v}}
    if(best){tgt=best;fire=.65;cool=7;best.stun=Math.max(best.stun||0,2.5);window.__tsLaser.shots++;tone();try{wn('⚡ LASER DEFENSE · VIP STUNNED 2.5 s')}catch(_){}}}
-  if(fire>0&&tgt){fire-=dt;let n=0;vt.updateMatrixWorld();for(const x of(on?[0]:[-.78,.78])){A.set(x,on?3.1:1.28,on?.2:.8).applyMatrix4(vt.matrixWorld);B.set(tgt.x,1.4,tgt.z);const L=A.distanceTo(B);Q.setFromUnitVectors(Z,S.copy(B).sub(A).normalize());
+  if(fire>0&&tgt){fire-=dt;let n=0;vt.updateMatrixWorld();const pods=!on&&window.__tsLaserPods&&__tsLaserPods();for(const x of(on?[0]:pods?[-.66,.66]:[-.78,.78])){A.set(x,on?3.1:(pods?.6:1.28),on?.2:(pods?2.66:.8)).applyMatrix4(vt.matrixWorld);B.set(tgt.x,1.4,tgt.z);const L=A.distanceTo(B);Q.setFromUnitVectors(Z,S.copy(B).sub(A).normalize());
     for(const k of[0,1]){M.compose(A,Q,S.set(k?3.2:1,k?3.2:1,L));beam.setMatrixAt(n,M);beam.setColorAt(n,k?cg:cc);n++}}
    beam.count=n;beam.instanceMatrix.needsUpdate=true;beam.instanceColor&&(beam.instanceColor.needsUpdate=true);beam.material.opacity=.55+.4*Math.sin(fire*60)}else if(beam.count){beam.count=0}});
  apply();
@@ -11405,6 +11405,152 @@ gl_FragColor=vec4(c,1.);`+fs.slice(k+24);Ay.needsUpdate=true}}catch(e){console.w
   window.__tsRealism&&(window.__tsRealism.shadows=true);
  }catch(e){console.warn('[shadows]',e)}},1900);
 }catch(_){}})();
+
+/* RAIN51 STITCH · join road islands + local streets for set-back building clusters (one merged draw; real road entries) */
+;(()=>{try{const go=()=>{try{
+ const onNewLand=(x,z)=>(z>1600)||(x<-3250&&z>600)||(x>2500&&z>600&&z<1600)||(z<-1230)||(x<-2780&&z<600)||(x>1790&&z<600);
+ const wet=(x,z)=>z>ln&&!onNewLand(x,z);
+ const nr=__tsNrRef();const B=[];Object.values(nr).forEach(l=>Array.isArray(l)&&l.forEach(b=>b&&B.push(b)));
+ const cell=60,grid=new Map();B.forEach((b,i)=>{const k=Math.floor(b.x/cell)+','+Math.floor(b.z/cell);(grid.get(k)||grid.set(k,[]).get(k)).push(i)});
+ const hitB=(x,z,m)=>{const gx=Math.floor(x/cell),gz=Math.floor(z/cell);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const L=grid.get((gx+a)+','+(gz+c));if(!L)continue;for(const i of L){const b=B[i];if(Math.abs(x-b.x)<(b.w||10)/2+m&&Math.abs(z-b.z)<(b.d||10)/2+m)return true}}return false};
+ const clear=(ax,az,bx,bz,m)=>{const L=Math.hypot(bx-ax,bz-az),n=Math.max(2,Math.ceil(L/5));for(let k=1;k<n;k++){const t=k/n,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(wet(x,z)||hitB(x,z,m))return false}return true};
+ const segs=()=>cn.map(r=>({ax:r.ax,az:r.az,bx:r.bx,bz:r.bz,w:r.w||16}));
+ const cp=(px,pz,s)=>{const dx=s.bx-s.ax,dz=s.bz-s.az,l=dx*dx+dz*dz||1;let t=((px-s.ax)*dx+(pz-s.az)*dz)/l;t=Math.max(0,Math.min(1,t));const x=s.ax+dx*t,z=s.az+dz*t;return[x,z,Math.hypot(px-x,pz-z)]};
+ const links=[];const addRoad=(ax,az,bx,bz,w)=>{const L=Math.hypot(bx-ax,bz-az);if(L<4)return;cn.push({name:'CONNECTOR',ax,az,bx,bz,w,kind:'art',len:L,dx:(bx-ax)/L,dz:(bz-az)/L,cross:[]});links.push([ax,az,bx,bz,w])};
+ // ---- 1. islands: union segments that touch, then link components by the shortest clear connection (≤ 700 m, same region)
+ let S=segs();const par=S.map((_,i)=>i),fd=i=>par[i]===i?i:(par[i]=fd(par[i]));
+ const touch=(a,b)=>Math.min(cp(a.ax,a.az,b)[2],cp(a.bx,a.bz,b)[2],cp(b.ax,b.az,a)[2],cp(b.bx,b.bz,a)[2])<14;
+ for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)if(fd(i)!==fd(j)&&touch(S[i],S[j]))par[fd(i)]=fd(j);
+ const cand=[];const samp=s=>{const L=Math.hypot(s.bx-s.ax,s.bz-s.az),n=Math.max(1,Math.ceil(L/40)),o=[];for(let k=0;k<=n;k++)o.push([s.ax+(s.bx-s.ax)*k/n,s.az+(s.bz-s.az)*k/n]);return o};
+ const SP=S.map(samp);
+ for(let i=0;i<S.length;i++)for(let j=0;j<S.length;j++){if(fd(i)===fd(j)||i>j)continue;let best=null;
+  for(const [x,z] of SP[i]){const q=cp(x,z,S[j]);if(q[2]<700&&(!best||q[2]<best[4]))best=[x,z,q[0],q[1],q[2]]}
+  if(best&&best[4]>10)cand.push([best[4],i,j,best])}
+ cand.sort((a,b)=>a[0]-b[0]);let joined=0;
+ for(const [d,i,j,b] of cand){if(fd(i)===fd(j))continue;if(!clear(b[0],b[1],b[2],b[3],1.5))continue;addRoad(b[0],b[1],b[2],b[3],12);par[fd(i)]=fd(j);joined++}
+ const comps=new Set(S.map((_,i)=>fd(i))).size;
+ // ---- 2. local streets for clusters of buildings still > 25 m from any road
+ S=segs();const nearRoad=(x,z)=>{let b=null;for(const s of S){const q=cp(x,z,s);const d=q[2]-s.w/2;if(!b||d<b[2])b=[q[0],q[1],d]}return b};
+ const far=B.filter(b=>{const q=nearRoad(b.x,b.z);return q&&q[2]-Math.max(b.w||10,b.d||10)/2>25&&!wet(b.x,b.z)});
+ const cg=new Map();far.forEach(b=>{const k=Math.floor(b.x/90)+','+Math.floor(b.z/90);(cg.get(k)||cg.set(k,[]).get(k)).push(b)});
+ let streets=0,served=0;
+ for(const L of cg.values()){const cx=L.reduce((a,b)=>a+b.x,0)/L.length,cz=L.reduce((a,b)=>a+b.z,0)/L.length;const q=nearRoad(cx,cz);if(!q)continue;
+  let dx=cx-q[0],dz=cz-q[1];const len=Math.hypot(dx,dz)||1;dx/=len;dz/=len;const reach=len+Math.min(60,L.length*8);
+  // try the straight street, then parallel offsets until it clears every building footprint
+  let ok=null;for(const off of[0,9,-9,16,-16,24,-24,32,-32]){const ox=-dz*off,oz=dx*off;const a=[q[0]+ox,q[1]+oz],b=[q[0]+ox+dx*reach,q[1]+oz+dz*reach];
+   const qa=nearRoad(a[0],a[1]);if(qa&&qa[2]>6)continue;if(clear(a[0],a[1],b[0],b[1],1.2)){ok=[a,b];break}}
+  if(!ok)continue;addRoad(ok[0][0],ok[0][1],ok[1][0],ok[1][1],9);streets++;served+=L.length}
+ // ---- one merged mesh for everything new
+ if(links.length){const P=[],U=[],N=[],IX=[];let v=0;
+  for(const [ax,az,bx,bz,w] of links){const L=Math.hypot(bx-ax,bz-az),dx=(bx-ax)/L,dz=(bz-az)/L,nx=-dz*w/2,nz=dx*w/2;
+   P.push(ax+nx,.069,az+nz, ax-nx,.069,az-nz, bx+nx,.069,bz+nz, bx-nx,.069,bz-nz);U.push(0,0,1,0,0,L/40,1,L/40);N.push(0,1,0,0,1,0,0,1,0,0,1,0);IX.push(v,v+2,v+1,v+1,v+2,v+3);v+=4}
+  const g=new Mt;g.setAttribute('position',new Ze(P,3));g.setAttribute('uv',new Ze(U,2));g.setAttribute('normal',new Ze(N,3));g.setIndex(IX);g.computeBoundingSphere();
+  const tex=Wp[0].clone();tex.wrapS=tex.wrapT=Hs;tex.needsUpdate=true;const m=new Y(g,new Be({map:tex,side:Bt,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.name='TSFH_CONNECTOR_STITCH_ROADS';m.receiveShadow=true;Ee.add(m)}
+ window.__tsStitch={islandLinks:joined,componentsAfter:comps,clusterStreets:streets,buildingsServed:served,farBuildings:far.length};
+}catch(e){console.warn('[stitch]',e)}};
+ const w=()=>{window.__tsDriveways?go():setTimeout(w,300)};setTimeout(w,1200);
+}catch(_){}})();
+
+/* RAIN51 GLB · optional ./roadster.glb body (GLTFLoader r187, loaded only if the file exists; procedural car stays as fallback) */
+;(()=>{const run=async()=>{try{
+ if(location.protocol==='file:')return;                                   // standalone/local: keep procedural car
+ const head=await fetch('./roadster.glb',{method:'HEAD',cache:'no-store'}).catch(()=>null);if(!head||!head.ok)return;
+ const mod=await import('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js/+esm');
+ const gltf=await new Promise((res,rej)=>new mod.GLTFLoader().load('./roadster.glb',res,undefined,rej));
+ const root=gltf.scene;root.name='TSFH_GLB_ROADSTER';root.traverse(o=>{if(/wheel/i.test(o.name||''))o.visible=false});root.traverse(o=>{if(o.isMesh)o.name='TSFH_GLB_'+(o.name||'part')});
+ // fit to the procedural body: longest horizontal axis -> car length (z), bottom on the body's floor
+ const bb={min:[-1.21,.16,-2.64],max:[1.21,1.22,2.64]};   // Roadster body footprint (beam cones/glows excluded)
+ const tb={min:[1e9,1e9,1e9],max:[-1e9,-1e9,-1e9]};root.updateMatrixWorld(true);root.traverse(o=>{if(!o.isMesh)return;o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;for(const cx of[b.min.x,b.max.x])for(const cy of[b.min.y,b.max.y])for(const cz of[b.min.z,b.max.z]){const v=new C(cx,cy,cz).applyMatrix4(o.matrixWorld);tb.min[0]=Math.min(tb.min[0],v.x);tb.min[1]=Math.min(tb.min[1],v.y);tb.min[2]=Math.min(tb.min[2],v.z);tb.max[0]=Math.max(tb.max[0],v.x);tb.max[1]=Math.max(tb.max[1],v.y);tb.max[2]=Math.max(tb.max[2],v.z)}});
+ const wrap=new nt();wrap.name='TSFH_GLB_WRAP';const lx=tb.max[0]-tb.min[0],lz=tb.max[2]-tb.min[2];if(lx>lz)root.rotation.y=Math.PI/2;
+ const L=Math.max(lx,lz),s=(bb.max[2]-bb.min[2])/L;root.scale.multiplyScalar(s);
+ const cx=(tb.min[0]+tb.max[0])/2,cz=(tb.min[2]+tb.max[2])/2;root.position.set(-cx*s,(bb.min[1]-tb.min[1]*s),-cz*s);if(lx>lz){root.position.set(-cz*s,(bb.min[1]-tb.min[1]*s),cx*s)}
+ wrap.add(root);
+ // futuristic Roadster livery: gunmetal clearcoat body, black-chrome trim, cyan glass, cyan-white headlights, red LED tails
+ root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{const nm=(m.name+' '+o.name).toLowerCase();
+  if(/tail|brake|rear.?light/.test(nm)){m.color&&m.color.set('#ff1630');m.emissive&&m.emissive.set('#ff1630');m.emissiveIntensity=2.4;m.toneMapped=false}
+  else if(/headlight/.test(nm)){m.color&&m.color.set('#cfe6ff');m.emissive&&m.emissive.set('#3d8bff');m.emissiveIntensity=2.2;m.toneMapped=false}
+  else if(/glass|window|wind/.test(nm)){m.color&&m.color.set('#0b2a33');m.transparent=true;m.opacity=.62;m.roughness=.04;m.metalness=.8;m.emissive&&m.emissive.set('#06343c')}
+  else if(/black|grey|gray|dark/.test(nm)){m.color&&m.color.set('#1a3d12');m.emissive&&m.emissive.set('#2f7a12');m.emissiveIntensity=.8;m.metalness=.9;m.roughness=.22}
+  else{m.color&&m.color.set('#5d6a77');m.metalness=.55;m.roughness=.16;if('clearcoat'in m){m.clearcoat=1;m.clearcoatRoughness=.06}if(m.emissive){m.emissive.set('#0e1c16')}}
+  m.envMapIntensity=3;m.needsUpdate=true});o.castShadow=true});
+ // neon light strips (one merged mesh): green sills, cyan roofline, in the Roadster's colours
+ {const sx=(bb.max[0]-bb.min[0])/2,z0=bb.min[2]*.82,z1=bb.max[2]*.82,y0=bb.min[1]+.3,yr=bb.min[1]+(bb.max[1]-bb.min[1])*.86;const P=[],Cc=[],cg=new Ue('#8EE02A'),cc=new Ue('#5FF7FF');
+  const add=(g,c)=>{const n=g.toNonIndexed(),p=n.attributes.position.array;for(let k=0;k<p.length;k++)P.push(p[k]);for(let k=0;k<p.length/3;k++)Cc.push(c.r,c.g,c.b)};
+  for(const x of[-sx-.02,sx+.02]){add(new Je(.08,.09,z1-z0).translate(x,y0,(z0+z1)/2),cg);add(new Je(.1,.1,(z1-z0)*.45).translate(x*.62,yr,(z0+z1)/2-.2),cc)}
+  add(new Je(sx*1.6,.06,.06).translate(0,y0+.12,bb.max[2]+.02),cg);add(new Je(sx*1.5,.06,.06).translate(0,y0+.5,bb.min[2]-.02),cg);
+  const g=new Mt;g.setAttribute('position',new Ze(P,3));g.setAttribute('color',new Ze(Cc,3));g.computeBoundingSphere();const strips=new Y(g,new Fe({vertexColors:true,toneMapped:false}));strips.name='TSFH_GLB_NEON';wrap.add(strips)}
+ {const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.clearRect(0,0,512,128);c.font='italic 900 72px system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#e8eef2';c.fillText('Tank',92,66);const w=c.measureText('Tank').width;c.fillStyle='#8EE02A';c.fillText('Scout',92+w,66);
+  c.fillStyle='#8EE02A';c.beginPath();const lx=46,ly=64;for(let k=0;k<11;k++){const a=-Math.PI/2+k*Math.PI*2/11,r=k%2?14:34;c.lineTo(lx+Math.cos(a)*r,ly+Math.sin(a)*r)}c.closePath();c.fill();
+  const tx=new Do(cv);tx.colorSpace=Cn;const sxd=(bb.max[0]-bb.min[0])/2+.035,L=(bb.max[2]-bb.min[2])*.42,H=L/4,yd=bb.min[1]+(bb.max[1]-bb.min[1])*.42;const P=[],U=[];
+  for(const side of[-1,1]){const g=new Yt(L,H).rotateY(side*Math.PI/2).translate(side*sxd,yd,0).toNonIndexed();P.push(...g.attributes.position.array);const u=g.attributes.uv.array;for(let k=0;k<u.length;k+=2)U.push(side<0?1-u[k]:u[k],u[k+1])}
+  const dg=new Mt;dg.setAttribute('position',new Ze(P,3));dg.setAttribute('uv',new Ze(U,2));dg.computeVertexNormals();dg.computeBoundingSphere();const dec=new Y(dg,new Fe({map:tx,transparent:true,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));dec.name='TSFH_GLB_DECAL';wrap.add(dec)}
+ vt.add(wrap);window.__tsGlbCar=wrap;
+ (window.__tsFH=window.__tsFH||[]).push(()=>{const bug=!!window.__tsBuggyOn;wrap.visible=!bug;if(!bug)vt.children.forEach(o=>{if(o.isMesh&&o.name!=='TSFH_LASER_EMITTERS'&&o.name!=='TSFH_BUGGY_BODY'&&o.visible)o.visible=false})});
+ try{wn('🏎 ROADSTER MODEL LOADED')}catch(_){}
+}catch(e){/* missing file, offline, or loader unavailable: keep the procedural roadster */}};setTimeout(run,2500)})();
+
+/* RAIN51 SUPERCAR · TankScout comic supercar: default player body (inside the car group; wings/wheels/camera hooks untouched) */
+;(()=>{try{setTimeout(()=>{try{
+ const kids=vt.children,oldBody=kids.find(o=>o.isMesh&&o.material&&o.material.type==='MeshPhysicalMaterial'),cab=kids.find(o=>o.isMesh&&o.geometry&&o.geometry.type==='ExtrudeGeometry');
+ if(!cab)return;const Ext=cab.geometry.constructor,shp=cab.geometry.parameters.shapes,Shape=(Array.isArray(shp)?shp[0]:shp).constructor;
+ const Phys=oldBody?oldBody.material.constructor:$t;
+ const sc=new nt();sc.name='TSFH_SUPERCAR';
+ const prof=(pts,depth,bev)=>{const sh=new Shape();pts.forEach(([z,y],i)=>i?sh.lineTo(-z,y):sh.moveTo(-z,y));sh.closePath();const g=new Ext(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2,steps:1});g.rotateY(Math.PI/2);g.translate(-depth/2,0,0);g.computeVertexNormals();return g};
+ // body: low wedge nose, vented hood line, flat waist under the canopy, sculpted rear haunches
+ const bodyG=prof([[2.62,.26],[2.68,.42],[2.42,.62],[1.6,.74],[.92,.86],[-1.1,.92],[-1.95,.95],[-2.58,.9],[-2.64,.46],[-2.42,.26]],1.84,.08);
+ const paint=new Phys({color:'#0a0d10',metalness:.9,roughness:.12,envMapIntensity:2.4});if('clearcoat'in paint){paint.clearcoat=1;paint.clearcoatRoughness=.06}
+ const body=new Y(bodyG,paint);body.name='TSFH_SC_BODY';body.castShadow=true;sc.add(body);
+ const glassG=prof([[1.02,.84],[.2,1.2],[-.62,1.18],[-1.2,.93]],1.46,.05);
+ const glass=new Y(glassG,new $t({color:'#06222a',metalness:.9,roughness:.04,transparent:true,opacity:.78,envMapIntensity:2.6,emissive:new Ue('#021216')}));glass.name='TSFH_SC_GLASS';sc.add(glass);
+ // dark aero: splitter, skirts, arches, diffuser fins, wing, grille, exhaust tubes (one merged draw)
+ const D=[],G=[];const put=(arr,g,c)=>{const n=g.index?g.toNonIndexed():g;n.computeVertexNormals();const p=n.attributes.position.array,nn=n.attributes.normal.array,col=new Ue(c);for(let i=0;i<p.length;i++){arr.P.push(p[i]);arr.N.push(nn[i])}for(let i=0;i<p.length/3;i++)arr.C.push(col.r,col.g,col.b)};
+ const dark={P:[],N:[],C:[]},neon={P:[],N:[],C:[]};const B=(w,h,d,x,y,z)=>new Je(w,h,d).translate(x,y,z);
+ put(dark,B(2.16,.05,.42,0,.22,2.5),'#08090b');for(const x of[-1,1])put(dark,B(.1,.12,2.5,x*.98,.28,0),'#08090b');
+ for(const x of[-1,1])for(const z of[-1.5,1.5])put(dark,new Qt(.6,.09,6,18,Math.PI).rotateY(Math.PI/2).translate(x*1.0,.46,z),'#0c0f12');
+ for(let i=-3;i<=3;i++)put(dark,B(.04,.2,.5,i*.22,.26,-2.42),'#08090b');
+ put(dark,B(2.1,.05,.38,0,1.18,-2.3),'#0b0e11');for(const x of[-.7,.7])put(dark,B(.06,.3,.12,x,1.02,-2.3),'#0b0e11');
+ put(dark,B(1.4,.32,.04,0,.6,-2.66),'#020304');
+ for(const x of[-.66,.66])put(dark,new st(.06,.07,.3,10).rotateX(Math.PI/2).translate(x,.6,2.56),'#15181b');
+ for(const x of[-.45,-.25,.25,.45])put(dark,new st(.065,.065,.18,10).rotateX(Math.PI/2).translate(x,.36,-2.66),'#1a1d20');
+ const darkM=new Mt;darkM.setAttribute('position',new Ze(dark.P,3));darkM.setAttribute('normal',new Ze(dark.N,3));darkM.setAttribute('color',new Ze(dark.C,3));darkM.computeBoundingSphere();
+ const aero=new Y(darkM,new $t({vertexColors:true,metalness:.7,roughness:.3}));aero.name='TSFH_SC_AERO';sc.add(aero);
+ // emissive signature: neon-green trim, cyan headlight blades, crimson tail bar, green exhaust rims (one merged draw)
+ const NG='#39ff14',CY='#00e5ff',RD='#ff1744';
+ put(neon,B(2.1,.03,.03,0,.2,2.71),NG);for(const x of[-1,1])put(neon,B(.03,.03,2.5,x*1.04,.22,0),NG);
+ for(const x of[-1,1])for(const z of[-1.5,1.5])put(neon,new Qt(.66,.022,4,22,Math.PI).rotateY(Math.PI/2).translate(x*1.06,.46,z),NG);
+ put(neon,B(1.6,.03,.03,0,.17,-2.66),NG);
+ for(const x of[-1,1]){put(neon,B(.62,.05,.04,0,0,0).rotateZ(x*.18).rotateY(x*.28).translate(x*.66,.6,2.47),CY)}
+ put(neon,B(1.92,.065,.04,0,.82,-2.67),RD);
+ for(const x of[-.66,.66])put(neon,new Qt(.07,.016,4,14).translate(x,.6,2.69),CY);
+ for(const x of[-.45,-.25,.25,.45])put(neon,new Qt(.07,.014,4,14).translate(x,.36,-2.76),NG);
+ const neonM=new Mt;neonM.setAttribute('position',new Ze(neon.P,3));neonM.setAttribute('normal',new Ze(neon.N,3));neonM.setAttribute('color',new Ze(neon.C,3));neonM.computeBoundingSphere();
+ const glow=new Y(neonM,new Fe({vertexColors:true,toneMapped:false}));glow.name='TSFH_SC_NEON';sc.add(glow);
+ // livery: one 512² canvas (TankScout logo strip + maple leaf), mapped on doors, hood and rear emblem plate (one draw)
+ const cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d');c.clearRect(0,0,512,512);
+ c.font='italic 900 92px system-ui,sans-serif';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='#39ff14';c.fillStyle='#eef3f6';c.fillText('Tank',30,64);const w=c.measureText('Tank').width;c.fillStyle='#39ff14';c.fillText('Scout',30+w,64);
+ c.fillStyle='#39ff14';c.fillRect(30,118,452,6);
+ const leaf=(cx,cy,R,fill)=>{c.beginPath();const P=[[0,-1],[.18,-.62],[.42,-.72],[.34,-.34],[.62,-.4],[.55,-.15],[.92,.02],[.5,.2],[.58,.42],[.18,.34],[.05,.62],[.05,.95],[-.05,.95],[-.05,.62],[-.18,.34],[-.58,.42],[-.5,.2],[-.92,.02],[-.55,-.15],[-.62,-.4],[-.34,-.34],[-.42,-.72],[-.18,-.62]];P.forEach(([x,y],i)=>i?c.lineTo(cx+x*R,cy+y*R):c.moveTo(cx+x*R,cy+y*R));c.closePath();c.fillStyle=fill;c.fill()};
+ leaf(256,352,140,'#39ff14');leaf(256,352,78,'#ff1744');
+ const tx=new Do(cv);tx.colorSpace=Cn;tx.anisotropy=4;const DP=[],DU=[];
+ const quad=(g,u0,v0,u1,v1,flip)=>{const n=g.toNonIndexed(),p=n.attributes.position.array,u=n.attributes.uv.array;for(let i=0;i<p.length;i++)DP.push(p[i]);for(let i=0;i<u.length;i+=2)DU.push(u0+(flip?1-u[i]:u[i])*(u1-u0),v0+u[i+1]*(v1-v0))};
+ for(const x of[-1,1])quad(new Yt(1.7,.36).rotateY(x*Math.PI/2).translate(x*1.012,.56,-.25),0,.75,1,1,x<0);
+ quad(new Yt(.95,.95).rotateX(-Math.PI/2-.16).translate(0,.81,1.72),.18,.04,.82,.58,false);
+ quad(new Yt(.9,.2).rotateY(Math.PI).translate(0,.6,-2.69),0,.75,1,1,false);
+ const dg=new Mt;dg.setAttribute('position',new Ze(DP,3));dg.setAttribute('uv',new Ze(DU,2));dg.computeVertexNormals();dg.computeBoundingSphere();
+ const liv=new Y(dg,new Fe({map:tx,transparent:true,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));liv.name='TSFH_SC_LIVERY';sc.add(liv);
+ sc.traverse(o=>{if(o.material)o.material.userData.coat=true});   // keep the supercar out of the Rain/Neon mesh batcher (it would strip clearcoat/neon)
+ vt.add(sc);
+ // wheels: dark performance rims + thin neon rim-lip rings riding on the game's own (swappable off-road) wheels
+ const ringG=new Qt(.4,.018,4,28).rotateY(Math.PI/2),ringM=new Fe({color:NG,toneMapped:false});ringM.userData.coat=true;
+ kids.forEach(g=>{if(g.isMesh||!g.children.length)return;let cyl=false;g.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CylinderGeometry')cyl=true});if(!cyl||Math.abs(g.position.z)<1||Math.abs(g.position.x)<.8||g.position.y>1)return;
+  const r=new Y(ringG,ringM);r.name='TSFH_SC_RIMRING';r.position.x=Math.sign(g.position.x)*.2;g.add(r)});
+ // who is visible: Buggy > roadster.glb (if one was loaded) > TankScout supercar; the old procedural body stays hidden
+ const old=()=>kids.filter(o=>o.isMesh&&!/^TSFH_(LASER|BUGGY)/.test(o.name)&&o!==sc);
+ let red=[],__rt=0;const scanRed=()=>{const L=[];vt.traverse(o=>{let p=o;while(p&&p!==vt){if(p===sc)return;p=p.parent}const m=o.userData.__scOrig||o.material;if(!m||Array.isArray(m)||!m.color)return;const c=m.color;let wz=o.position.z,q=o.parent;while(q&&q!==vt){wz+=q.position.z;q=q.parent}if(c.r>.5&&c.g<.35&&c.b<.4&&wz<-2)L.push(o)});red=L};
+ const emit=kids.find(o=>o.name==='TSFH_LASER_EMITTERS');window.__tsLaserPods=()=>sc.visible;const __scHide=new Fe({visible:false});const __scHideS=null;
+ (window.__tsFH=window.__tsFH||[]).push(()=>{const bug=!!window.__tsBuggyOn,glb=!!window.__tsGlbCar;const v=!bug&&!glb;if(--__rt<=0){__rt=90;scanRed()}sc.visible=v;if(v)old().forEach(o=>{if(o.visible)o.visible=false});if(emit&&v)emit.visible=false;red.forEach(o=>{if(v){if(!o.userData.__scOrig){o.userData.__scOrig=o.material;o.material=__scHide}}else if(o.userData.__scOrig){o.material=o.userData.__scOrig;o.userData.__scOrig=null}})});
+ window.__tsSupercar={parts:sc.children.length,draws:5};
+}catch(e){console.warn('[supercar]',e)}},1300)}catch(_){}})();
 ; function sculpt(w,h,d){
  const g=new st(.5,.5,h,8,3,false,Math.PI/8),a=g.attributes.position;
  for(let i=0;i<a.count;i++){let t=a.getY(i)/h+.5,k=t<.1?.69:t>.95?.78:t>.6?1:.86;
@@ -11441,7 +11587,7 @@ Ee.neonFrame=(list,cam,submit,frustum)=>{visible.length=0;
  else d=center.setFromMatrixPosition(o.matrixWorld).distanceTo(cam.position);
  const near=Math.max(0,d-r),name=o.name||'',isHero=hero.has(o);
  const route=window.__tsfhV4?.active?.ride?.group;let score=near/(1+Math.min(45,r)*.07)+Math.min(100,d)*.015;
- if(o===Fu||/ROADS|SKYLINE|TSFH_LASER|TSFH_BUGGY|TSFH_COUPE|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
+ if(o===Fu||/ROADS|SKYLINE|TSFH_LASER|TSFH_BUGGY|TSFH_COUPE|TSFH_GLB|TSFH_SC_|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
  else if(route&&o.parent===route&&near<700)score=-175;else if(route&&(g.attributes.aFac||/MERGED|SKYLINE|ROOF|BLDG|TOWER/i.test(name))&&near<1800)score=-160+near*.01;else if(cam.position.y<-15&&center.y<-15&&near<260)score=-165+near*.1;else if(isHero&&near<85)score=-150+near;
  else if(essential.has(o)&&near<110)score-=100;
  else if(g.type==='TubeGeometry'&&near<30)score-=12;
