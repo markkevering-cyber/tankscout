@@ -11649,8 +11649,8 @@ function pack(list,cam){ ranked.length=0;lists[0]=list.opaque;lists[1]=list.tran
  else d=center.setFromMatrixPosition(o.matrixWorld).distanceTo(cam.position);
  const near=Math.max(0,d-r),name=o.name||'',isHero=hero.has(o);
  const route=window.__tsfhV4?.active?.ride?.group;let score=near/(1+Math.min(45,r)*.07)+Math.min(100,d)*.015;
- if(o===Fu||o===vt.children[0]||/RAIN51|ROADS|CONNECTOR|SKYLINE|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
- else if(route&&o.parent===route&&near<700)score=-175;else if(route&&(g.attributes.aFac||/MERGED|SKYLINE|ROOF|BLDG|TOWER/i.test(name))&&near<1800)score=-160+near*.01;else if(isHero&&near<85)score=-150+near;
+ if(o===Fu||o===vt.children[0]||/RAIN51|ROADS|CONNECTOR|SKYLINE|TSFH_LASER|TSFH_BUGGY|TSFH_COUPE|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
+ else if(route&&o.parent===route&&near<700)score=-175;else if(route&&(g.attributes.aFac||/MERGED|SKYLINE|ROOF|BLDG|TOWER/i.test(name))&&near<1800)score=-160+near*.01;else if(cam.position.y<-15&&center.y<-15&&near<260)score=-165+near*.1;else if(isHero&&near<85)score=-150+near;
  else if(essential.has(o)&&near<110)score-=100;
  else if(g.type==='TubeGeometry'&&near<30)score-=12;
  else if(g.attributes.aFac||name.includes('MERGED'))score-=8;
@@ -11932,15 +11932,15 @@ Ee.addEventListener('childadded',()=>{
  const EP=[];const add=(gg)=>{const n=gg.toNonIndexed();EP.push(...n.attributes.position.array)};
  for(const x of[-.78,.78]){add(new st(.09,.11,.5,10).rotateX(Math.PI/2).translate(x,1.28,.55));add(new Je(.22,.14,.3).translate(x,1.2,.4))}
  const eg=new Mt;eg.setAttribute('position',new Ze(EP,3));eg.computeVertexNormals();const emit=new Y(eg,new Fe({color:'#8EE02A',toneMapped:false}));emit.name='TSFH_LASER_EMITTERS';vt.add(emit);
- const beam=new qt(new st(.07,.07,1,6,1,true).translate(0,.5,0).rotateX(Math.PI/2),new Fe({color:'#5FF7FF',transparent:true,opacity:.9,blending:jt,depthWrite:false,toneMapped:false}),4);beam.name='TSFH_LASER_BEAMS';beam.frustumCulled=false;beam.count=0;Ee.add(beam);
+ const beam=new qt(new st(.16,.16,1,8,1,true).translate(0,.5,0).rotateX(Math.PI/2),new Fe({color:'#5FF7FF',transparent:true,opacity:.9,blending:jt,depthWrite:false,toneMapped:false}),4);beam.name='TSFH_LASER_BEAMS';beam.frustumCulled=false;beam.count=0;Ee.add(beam);
  const M=new dt,Q=new fn,S=new C(),A=new C(),B=new C(),Z=new C(0,0,1),cg=new Ue('#8EE02A'),cc=new Ue('#5FF7FF');let cool=0,fire=0,tgt=null,zap=0;
  const tone=()=>{try{const ac=window.__tsAC||(window.__tsAC=new (window.AudioContext||window.webkitAudioContext)());const t=ac.currentTime,o=ac.createOscillator(),gn=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(240,t+.25);gn.gain.setValueAtTime(.05,t);gn.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(gn);gn.connect(ac.destination);o.start(t);o.stop(t+.32)}catch(_){}};
  window.__tsLaser={shots:0,ready:()=>{cool=0}};
  Ji.push((tt,dd)=>{const dt=Math.min(.1,dd||.016);if(cool>0)cool-=dt;
   if(fire<=0&&cool<=0&&I.mode==='drive'&&!window.__tsfhV4?.active){let best=null,bd=34;for(const v of qi){if(!v.g||!v.g.visible||v.stun>0)continue;const d=Math.hypot(v.x-T.x,v.z-T.z);if(d<bd){bd=d;best=v}}
-   if(best){tgt=best;fire=.38;cool=7;best.stun=Math.max(best.stun||0,2.5);window.__tsLaser.shots++;tone();try{wn('⚡ LASER DEFENSE · VIP STUNNED 2.5 s')}catch(_){}}}
+   if(best){tgt=best;fire=.65;cool=7;best.stun=Math.max(best.stun||0,2.5);window.__tsLaser.shots++;tone();try{wn('⚡ LASER DEFENSE · VIP STUNNED 2.5 s')}catch(_){}}}
   if(fire>0&&tgt){fire-=dt;let n=0;vt.updateMatrixWorld();for(const x of(on?[0]:[-.78,.78])){A.set(x,on?3.1:1.28,on?.2:.8).applyMatrix4(vt.matrixWorld);B.set(tgt.x,1.4,tgt.z);const L=A.distanceTo(B);Q.setFromUnitVectors(Z,S.copy(B).sub(A).normalize());
-    for(const k of[0,1]){M.compose(A,Q,S.set(k?2.4:1,k?2.4:1,L));beam.setMatrixAt(n,M);beam.setColorAt(n,k?cg:cc);n++}}
+    for(const k of[0,1]){M.compose(A,Q,S.set(k?3.2:1,k?3.2:1,L));beam.setMatrixAt(n,M);beam.setColorAt(n,k?cg:cc);n++}}
    beam.count=n;beam.instanceMatrix.needsUpdate=true;beam.instanceColor&&(beam.instanceColor.needsUpdate=true);beam.material.opacity=.55+.4*Math.sin(fire*60)}else if(beam.count){beam.count=0}});
  apply();
 }catch(e){console.warn('[garage]',e)}})();
