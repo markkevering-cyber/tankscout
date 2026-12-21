@@ -40,5 +40,8 @@ jobs:
           cp index.html build/index.html
           cp neon.html build/neon.html
           mkdir -p neonbuild && cp neon.html neonbuild/index.html
+          cp rain.html build/rain.html
+          mkdir -p rainbuild && cp rain.html rainbuild/index.html
           ./butler/butler push build "tankscoutca/tankscoutca-future-fuel-hunters-scarboro-2-the-3d-game-6ix-edition-global-tube-n:html" --userversion "$(date +%Y.%m.%d)-${GITHUB_SHA::7}"
           ./butler/butler push neonbuild "tankscoutca/tankscoutca-future-fuel-hunters-scarboro-2-the-3d-game-6ix-edition-global-tube-n:neon-html" --userversion "$(date +%Y.%m.%d)-${GITHUB_SHA::7}"
+          ./butler/butler push rainbuild "tankscoutca/tankscoutca-future-fuel-hunters-scarboro-2-the-3d-game-6ix-edition-global-tube-n:rain-html" --userversion "$(date +%Y.%m.%d)-${GITHUB_SHA::7}"

@@ -16,3 +16,12 @@ Log 10 regions (10 snaps total) to open the hyper-route to Mars and confront the
 - `itch.html` – tiny loader for itch.io that always opens the newest version
 
 Every update pushed to `main` goes live automatically.
+
+
+## Editions
+- Standard: https://markkevering-cyber.github.io/tankscout/
+- Neon Edition: https://markkevering-cyber.github.io/tankscout/neon.html
+- Rain Edition: https://markkevering-cyber.github.io/tankscout/rain.html
+
+## Credits
+- "Buggy" by Nick Slough, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via Poly Pizza. Converted to an in-game mesh (tyres and base removed).
