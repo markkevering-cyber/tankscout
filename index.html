@@ -11709,7 +11709,7 @@ function pack(list,cam){ ranked.length=0;lists[0]=list.opaque;lists[1]=list.tran
  else d=center.setFromMatrixPosition(o.matrixWorld).distanceTo(cam.position);
  const near=Math.max(0,d-r),name=o.name||'',isHero=hero.has(o);
  const route=window.__tsfhV4?.active?.ride?.group;let score=near/(1+Math.min(45,r)*.07)+Math.min(100,d)*.015;
- if(o===Fu||o===vt.children[0]||(o.isPoints&&o.frustumCulled===false)||(o.isInstancedMesh&&o.geometry&&o.geometry.type==='LatheGeometry')||/RAIN51|ROADS|CONNECTOR|SKYLINE|TSFH_LASER|TSFH_BUGGY|TSFH_COUPE|TSFH_GLB|TSFH_SC_|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
+ if(o===Fu||o===vt.children[0]||(o.isPoints&&o.frustumCulled===false)||(o.isInstancedMesh&&o.geometry&&o.geometry.type==='LatheGeometry')||/RAIN51|TSFH_GAS|ROADS|CONNECTOR|SKYLINE|TSFH_LASER|TSFH_BUGGY|TSFH_COUPE|TSFH_GLB|TSFH_SC_|NEON_HUB|NEON_CROWN|NEON_HOLO|NEON_FLEET/.test(name)||o===Oc||o===_a||o===va||o.material===Ay||o.instanceMatrix&&o.instanceMatrix===Oc.instanceMatrix)score=-500;
  else if(route&&o.parent===route&&near<700)score=-175;else if(route&&(g.attributes.aFac||/MERGED|SKYLINE|ROOF|BLDG|TOWER/i.test(name))&&near<1800)score=-160+near*.01;else if(cam.position.y<-15&&center.y<-15&&near<260)score=-165+near*.1;else if(isHero&&near<85)score=-150+near;
  else if(essential.has(o)&&near<110)score-=100;
  else if(g.type==='TubeGeometry'&&near<30)score-=12;
@@ -12429,6 +12429,60 @@ Ee.addEventListener('childadded',()=>{
   const b=document.createElement('button');b.type='button';b.id='tsFTBtn';b.textContent='🗺 FAST TRAVEL';b.addEventListener('click',e=>{e.stopPropagation();sheet.classList.add('on')});try{dock.insertBefore(b,dock.children[1]||null)}catch(_){dock.appendChild(b)}};
  addEntry();window.__tsFastTravel={DEST,go};
  console.log('[v41] golden master: landmarks + fast travel ready')}catch(e){console.warn('[v41]',e)}})();
+/* v41.2 · GAS STATIONS RESTORED: instanced forecourt pad, lit canopy (red/orange/cyan trim + underside lights), 4 steel pillars,
+   3 pump islands (pumps, screens, hoses) and kiosk at every TankScout station · 5 draw calls total, independent of the old per-mesh station parts */
+;(()=>{try{
+ const ST=Is.filter(s=>s&&s.trim&&s.trim.parent);if(!ST.length)return;const N=ST.length;
+ const M=new dt,Q=new fn,P=new C,S=new C,E3=new C,col=new Ue,UPY=new C(0,1,0);
+ const mk=(geo,mat,n,name)=>{const m=new qt(geo,mat,n);m.name=name;m.frustumCulled=false;m.matrixAutoUpdate=false;m.updateMatrix();return m};
+ const box=new Je(1,1,1);
+ const padM=new Be({color:'#ffffff',polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+ const litM=new Be({color:'#ffffff'}),glowM=new Fe({color:'#ffffff',toneMapped:false}),steelM=new Be({color:'#c3cad2',emissive:'#1c2228'}),hoseM=new Fe({color:'#15181c'});
+ const padG=new Yt(1,1);padG.rotateX(-Math.PI/2);
+ const pillG=new st(.32,.36,1,10);const hoseG=new Qt(.5,.06,5,12,Math.PI);
+ const PER_LIT=12,PER_GLOW=27,PER_PILL=4,PER_HOSE=6;
+ const pad=mk(padG,padM,N,'TSFH_GAS_STATION_PADS'),lit=mk(box,litM,N*PER_LIT,'TSFH_GAS_STATION_SOLID'),glow=mk(box,glowM,N*PER_GLOW,'TSFH_GAS_STATION_GLOW'),pill=mk(pillG,steelM,N*PER_PILL,'TSFH_GAS_STATION_PILLARS'),hose=mk(hoseG,hoseM,N*PER_HOSE,'TSFH_GAS_STATION_HOSES');
+ const put=(im,k,x,y,z,sx,sy,sz,ry,rx,c)=>{Q.setFromAxisAngle(UPY,ry||0);if(rx){const q2=new fn().setFromAxisAngle(new C(1,0,0),rx);Q.multiply(q2)}M.compose(P.set(x,y,z),Q,S.set(sx,sy,sz));im.setMatrixAt(k,M);if(c&&im.instanceColor!==undefined)im.setColorAt(k,col.set(c))};
+ const onRoad=(x,z)=>{try{return Du(x,z).d<0}catch(_){return false}};
+ const reach=(x,z,dx,dz,max)=>{for(let d=4;d<=max;d+=1)if(onRoad(x+dx*d,z+dz*d))return Math.max(8,d-.6);return max};
+ const fasc=[];
+ ST.forEach((st,i)=>{const X=st.x,Z=st.z;
+  // forecourt pad, trimmed so it stops flush at the road edge on every side
+  const ex1=reach(X,Z,1,0,24),ex0=reach(X,Z,-1,0,24),ez1=reach(X,Z,0,1,24),ez0=reach(X,Z,0,-1,24);
+  put(pad,i,X+(ex1-ex0)/2,.1,Z+(ez1-ez0)/2,ex1+ex0,1,ez1+ez0,0,0,'#8e949b');
+  let a=i*PER_LIT,b=i*PER_GLOW,p=i*PER_PILL,h=i*PER_HOSE;
+  // canopy slab + 3 pump islands + 3 pumps + pump caps + kiosk body + kiosk roof
+  put(lit,a++,X,6.6,Z,31,1.2,17,0,0,'#eef1f4');
+  for(const ix of[-8,0,8]){put(lit,a++,X+ix,.13,Z,1.7,.26,7.4,0,0,'#cfd3d8');put(lit,a++,X+ix,1.2,Z,1.1,1.9,.85,0,0,ix?'#d8342a':'#e8e3d6')}
+  for(const ix of[-8,0,8])put(lit,a++,X+ix,2.25,Z,1.25,.22,1,0,0,'#22272d');
+  put(lit,a++,X,2.3,Z-15,14,4.6,9,0,0,'#59616b');put(lit,a++,X,4.85,Z-15,15,.5,10,0,0,'#dfe3e7');
+  // canopy fascia (follows the verified/unverified trim colour), orange pinstripe, cyan LED edge, underside light panel + pucks
+  fasc.push({st,k:b,n:4,last:''});
+  put(glow,b++,X,7.0,Z+8.65,31.6,.8,.3,0,0,'#d23a2a');put(glow,b++,X,7.0,Z-8.65,31.6,.8,.3,0,0,'#d23a2a');put(glow,b++,X+15.65,7.0,Z,.3,.8,17.6,0,0,'#d23a2a');put(glow,b++,X-15.65,7.0,Z,.3,.8,17.6,0,0,'#d23a2a');
+  put(glow,b++,X,6.42,Z+8.72,31.7,.2,.2,0,0,'#ff8a1c');put(glow,b++,X,6.42,Z-8.72,31.7,.2,.2,0,0,'#ff8a1c');put(glow,b++,X+15.72,6.42,Z,.2,.2,17.7,0,0,'#ff8a1c');put(glow,b++,X-15.72,6.42,Z,.2,.2,17.7,0,0,'#ff8a1c');
+  put(glow,b++,X,6.04,Z+8.5,31,.12,.14,0,0,'#5ff7ff');put(glow,b++,X,6.04,Z-8.5,31,.12,.14,0,0,'#5ff7ff');put(glow,b++,X+15.5,6.04,Z,.14,.12,17,0,0,'#5ff7ff');put(glow,b++,X-15.5,6.04,Z,.14,.12,17,0,0,'#5ff7ff');
+  put(glow,b++,X,5.98,Z,29,.04,15,0,0,'#fff3d6');
+  for(const ix of[-8,0,8])for(const iz of[-4,4])put(glow,b++,X+ix,5.93,Z+iz,1.8,.06,1.8,0,0,'#ffffff');
+  // pump screens (both faces) + kiosk glass + kiosk fascia band
+  for(const ix of[-8,0,8]){put(glow,b++,X+ix+.57,1.55,Z,.04,.5,.6,0,0,'#5ff7ff');put(glow,b++,X+ix-.57,1.55,Z,.04,.5,.6,0,0,'#5ff7ff')}
+  put(glow,b++,X,1.9,Z-10.44,10,2.6,.1,0,0,'#7fe9ff');put(glow,b++,X,4.1,Z-10.42,14.2,.7,.12,0,0,'#ff8a1c');
+  // 4 steel pillars standing on the outer islands (lanes between islands stay open)
+  for(const ix of[-8,8])for(const iz of[-3.2,3.2]){put(pill,p++,X+ix,3.13,Z+iz,1,5.75,1,0,0);try{mn(X+ix-.45,Z+iz-.45,X+ix+.45,Z+iz+.45,'gas_pillar')}catch(_){}}
+  // hoses hanging off both sides of each pump
+  for(const ix of[-8,0,8]){put(hose,h++,X+ix+.6,1.05,Z,1,1,1,Math.PI/2,Math.PI);put(hose,h++,X+ix-.6,1.05,Z,1,1,1,-Math.PI/2,Math.PI)}
+ });
+ [pad,lit,glow,pill,hose].forEach(m=>{m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;try{m.computeBoundingSphere()}catch(_){}Ee.add(m)});
+ // retire the original per-mesh station parts (kept in the scene graph, just hidden); sign board, post, beam and logic untouched
+ const retire=()=>{let n=0;ST.forEach(st=>{const g=st.trim.parent;g.children.forEach(o=>{if(!o.isMesh||o===st.beam)return;const ty=o.geometry&&o.geometry.type,pr=o.geometry&&o.geometry.parameters||{};
+   const old=o===st.trim||ty==='ExtrudeGeometry'||(ty==='PlaneGeometry'&&(pr.width===44||pr.width===29))||(ty==='CylinderGeometry'&&pr.radiusTop===.5&&pr.height===6)||(typeof sr!=='undefined'&&o.geometry===sr.rounded)||(o.position.y<=1.2&&Math.abs(o.position.z-2.5)<.01&&Math.abs(Math.abs(o.position.x)-7)<.01);
+   if(old&&o.visible){o.visible=false;n++}})});return n};
+ retire();setTimeout(retire,7000);
+ // fascia colour follows the station's verified state (game still recolours st.trim)
+ let tk=0;Ji.push(()=>{if(++tk%20)return;let ch=false;for(const f of fasc){const c=f.st.trim.material.color.getHex();if(c===f.last)continue;f.last=c;col.setHex(c);for(let k=0;k<f.n;k++)glow.setColorAt(f.k+k,col);ch=true}if(ch)glow.instanceColor.needsUpdate=true});
+ window.__tsGas={n:N,meshes:[pad,lit,glow,pill,hose],retire};
+ console.log('[v41.2] gas stations restored',N,'stations · 5 draws')
+}catch(e){console.warn('[v41.2] gas stations',e)}})();
+
 /* RAIN51 END */
 ;dM();ba(2027,!0);eo(0);Ou(0,!1);Ii();requestAnimationFrame(vm);z("loading")&&z("loading").remove();})();
 /*! Bundled license information:
